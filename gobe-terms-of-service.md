@@ -1,6 +1,6 @@
 # GoBe — Terms of Service
 
-**Last updated:** 23 November 2026
+**Last updated:** 1 December 2026
 
 > This is the hosted version of GoBe's Terms of Service. It is generated from and kept in sync with the in-app version.
 
@@ -34,6 +34,8 @@ When using GoBe, you agree not to:
 - Use the App for any unlawful purpose.
 
 We may remove content or suspend or terminate accounts that we believe, in good faith, violate this section.
+
+There is no tolerance on GoBe for objectionable content or abusive users. You can report any message, page, guestbook entry, question or app, and block anyone, from inside the App; blocking someone also tells us about them. We review every report and remove content, and the accounts behind it, that break these rules.
 
 ## 5a. Groups, Invites & Your Page
 
