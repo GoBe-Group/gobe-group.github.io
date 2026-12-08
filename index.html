@@ -14,149 +14,226 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/assets/home/icon-180.png">
 <link rel="apple-touch-icon" href="/assets/home/icon-180.png">
+<link rel="preload" as="image" href="/assets/home/icon.jpg">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{--night:#0b0c11;--lime:#bceb55;--biro:#2331b8;--ink:#111114;
-  /* night to clear, eased in and out, so a fade never shows a line where it stops */
-  --scrim:rgb(11 12 17/1) 0%,rgb(11 12 17/.987) 8.1%,rgb(11 12 17/.951) 15.5%,rgb(11 12 17/.896) 22.5%,rgb(11 12 17/.825) 29%,
-    rgb(11 12 17/.741) 35.3%,rgb(11 12 17/.648) 41.2%,rgb(11 12 17/.55) 47.1%,rgb(11 12 17/.45) 52.9%,rgb(11 12 17/.352) 58.8%,
-    rgb(11 12 17/.259) 64.7%,rgb(11 12 17/.175) 71%,rgb(11 12 17/.104) 77.5%,rgb(11 12 17/.049) 84.5%,rgb(11 12 17/.013) 91.9%,rgb(11 12 17/0) 100%}
+  --out:cubic-bezier(.16,1,.3,1);      /* long, soft landings */
+  --inout:cubic-bezier(.65,0,.35,1);
+  /* night into the foil through dusk: eased, so a fade never shows where it stops, and tinted,
+     so the middle of the fade glows violet instead of going grey */
+  --dusk:rgb(11 12 17/1) 0%,rgb(12 12 21/.987) 8.1%,rgb(15 13 29/.951) 15.5%,rgb(20 15 41/.896) 22.5%,rgb(28 18 58/.825) 29%,
+    rgb(38 22 80/.741) 35.3%,rgb(52 28 106/.648) 41.2%,rgb(70 36 134/.55) 47.1%,rgb(92 48 160/.45) 52.9%,rgb(118 64 184/.352) 58.8%,
+    rgb(146 84 204/.259) 64.7%,rgb(174 108 220/.175) 71%,rgb(200 134 232/.104) 77.5%,rgb(222 160 240/.049) 84.5%,rgb(238 184 245/.013) 91.9%,rgb(246 200 248/0) 100%;
+  /* film grain: dithers the long gradients so they never band */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.8 0 0 0 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 
-/* the one button */
-.get{display:inline-block;padding:16px 28px;border-radius:999px;background:#fff;color:var(--ink);font:700 18px/1 Arial,Helvetica,sans-serif;
-  text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25);transition:transform .15s ease}
-.get:hover{transform:translateY(-2px)}
+/* the one button: a white pill a foil glint runs across */
+.get{position:relative;isolation:isolate;overflow:hidden;display:inline-block;padding:16px 28px;border-radius:999px;background:#fff;color:var(--ink);
+  font:700 18px/1 Arial,Helvetica,sans-serif;text-decoration:none;
+  box-shadow:0 1px 2px rgb(0 0 0/.2),0 6px 18px rgb(0 0 0/.28);transition:transform .5s var(--out),box-shadow .5s var(--out)}
+.get::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgb(255 150 225/.55) 45%,rgb(140 215 255/.55) 52%,rgb(160 255 205/.5) 59%,transparent 69%) 160% 0/260% 100% no-repeat;
+  transition:background-position 1.1s var(--out)}
+@media (hover:hover){
+  .get:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 2px 4px rgb(0 0 0/.2),0 14px 30px rgb(0 0 0/.38)}
+  .get:hover::after{background-position:-60% 0}
+}
+.get:active{transform:scale(.97);transition-duration:.15s}
 .get:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 
-/* the bar that comes in once you scroll past the icon */
-.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(18px,4vw,40px);background:var(--night);
-  opacity:0;transform:translateY(-100%);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
-.bar.on{opacity:1;transform:none;pointer-events:auto}
-.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:clamp(28px,6vh,56px);pointer-events:none;background:linear-gradient(to bottom,var(--scrim))}
-.logo{display:block;color:#fff;font:700 34px/1 Arial,Helvetica,sans-serif;letter-spacing:-.045em;transform:scaleX(.82);transform-origin:0 50%;text-decoration:none}
+/* the bar that slides in once you scroll past the icon: smoked glass, feathered at the bottom */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:10px clamp(18px,4vw,40px);translate:0 calc(-100% - 30px);pointer-events:none;transition:translate .7s var(--out)}
+.bar::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,rgb(11 12 17/.82),rgb(11 12 17/.6) 72%,rgb(11 12 17/0));
+  -webkit-mask-image:linear-gradient(to bottom,#000 65%,transparent);mask-image:linear-gradient(to bottom,#000 65%,transparent)}
+.bar.on{translate:none;pointer-events:auto}
+.bar.on::before{-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
+.brand{display:block;line-height:0;border-radius:8px}
+.brand img{display:block;height:40px;width:auto}
+.brand:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
 .bar .get{padding:12px 20px;font-size:15px}
 
 /* 1. the icon on the night field, with the apps people made floating round it */
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;
-  background:radial-gradient(ellipse at 50% 55%,#191a23 0%,#0b0c11 62%)}
-.hero .mark{position:absolute;top:clamp(22px,5vh,48px);left:50%;translate:-50% 0;transform:scaleX(.82);transform-origin:50% 50%;font-size:clamp(40px,6vh,58px)}
-.hero .center{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,5vh,44px);padding-top:4vh}
-.icon{width:clamp(190px,30vw,300px);aspect-ratio:1;border-radius:22.4%;display:block;
-  box-shadow:0 0 0 1px rgba(255,255,255,.22),0 30px 60px rgba(0,0,0,.55)}
-
-/* the iridescent glow round the icon: the foil's own rainbow, turning slowly */
-.glow{position:relative;z-index:-1;isolation:isolate;display:block;line-height:0}
-.glow::before,.glow::after{content:"";position:absolute;z-index:-1;border-radius:50%;
-  background:conic-gradient(#ff6fcf,#a07bff,#5fd4ff,#7dffc4,#ffd27a,#ff6fcf)}
-.glow::before{inset:-14%;filter:blur(clamp(26px,4vw,44px));opacity:.75;animation:turn 16s linear infinite}
-.glow::after{inset:-48%;filter:blur(clamp(60px,9vw,110px));opacity:.3;animation:turn 24s linear infinite reverse}
-.end .glow::before{filter:blur(22px)}
-.end .glow::after{inset:-40%;filter:blur(56px)}
-@keyframes turn{to{rotate:1turn}}
-.links{position:absolute;bottom:clamp(16px,3vh,28px);left:0;right:0;display:flex;justify-content:center;gap:clamp(22px,6vw,90px);z-index:5}
-.links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:14px}
+.hero{position:relative;z-index:2;margin-bottom:-3px;min-height:100svh;overflow:hidden;
+  background:#0b0c11 radial-gradient(80% 62% at 50% 50%,#171825 0%,#11121a 42%,#0b0c11 76%)}
+.hero::before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.06;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 92%);mask-image:linear-gradient(to bottom,#000 50%,transparent 92%)}
+.stage{position:absolute;inset:0;z-index:1;display:grid;place-items:center;transform-origin:50% 45%}
+.mark{position:absolute;top:clamp(22px,5vh,48px);left:50%;translate:-50% 0;z-index:6;height:clamp(54px,8vh,78px);width:auto;
+  filter:drop-shadow(0 0 22px rgb(70 100 255/.25))}
+.center{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,5vh,44px);padding-top:4vh}
+.links{position:absolute;bottom:clamp(16px,3vh,28px);left:0;right:0;z-index:5;display:flex;justify-content:center;gap:clamp(22px,6vw,90px)}
+.links a{color:rgb(255 255 255/.6);text-decoration:none;font-size:14px;transition:color .3s}
 .links a:hover{color:#fff}
 
-/* an app's face: its picture on the foil stash */
-.face{position:absolute;width:var(--s);aspect-ratio:1;z-index:2;animation:bob var(--t,7s) ease-in-out infinite;animation-delay:var(--d,0s)}
-.face>img.st{position:absolute;inset:0;width:100%;height:100%;transform:rotate(var(--r,0deg));filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
-.face>span{position:absolute;inset:17%;border-radius:30%;background:var(--bg,#fff) center/92% no-repeat;
-  box-shadow:0 0 0 2px rgba(255,255,255,.95),0 1px 3px rgba(0,0,0,.3);display:grid;place-items:center;font-size:calc(var(--s) * .36)}
-.face.far{filter:blur(2px);opacity:.8}
+/* the icon: foil that catches the light as it tilts */
+.orb{position:relative;width:clamp(190px,30vw,300px);aspect-ratio:1}
+.tilt{position:absolute;inset:0;border-radius:22.4%;will-change:transform}
+.ic{position:absolute;inset:0;border-radius:22.4%}
+.icon{display:block;width:100%;height:100%;border-radius:22.4%;
+  box-shadow:0 0 0 1px rgb(255 255 255/.22),0 2px 4px rgb(0 0 0/.25),0 26px 50px -6px rgb(0 0 0/.6)}
+.sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.sheen>.glare{position:absolute;left:-50%;top:-50%;width:200%;height:200%;transform:translate3d(-12%,-14%,0);will-change:transform;
+  background:radial-gradient(closest-side,rgb(255 255 255/.34),rgb(255 255 255/.14) 40%,rgb(255 255 255/.04) 65%,rgb(255 255 255/0) 82%)}
+.sheen>.irid{position:absolute;top:0;bottom:0;left:-100%;width:300%;opacity:.12;will-change:transform;
+  background:linear-gradient(115deg,#ff5ccd,#8c6cff,#46c8ff,#5affbe,#ffce6e,#ff5ccd,#8c6cff)}
 
+/* the halo: the foil's own colours as soft light, turning slowly round the icon */
+.aura{position:absolute;left:50%;top:50%;z-index:-1;width:280%;aspect-ratio:1;translate:-50% -50%;pointer-events:none}
+.halo{position:absolute;inset:0;will-change:transform;animation:breathe 6.8s ease-in-out infinite alternate}
+.halo::before{content:"";position:absolute;inset:26%;border-radius:50%;
+  background:radial-gradient(closest-side,rgb(255 255 255/.12),rgb(255 255 255/.04) 55%,rgb(255 255 255/0))}
+.halo>i{position:absolute;inset:0;animation:orbit var(--t,13.6s) linear infinite var(--dir,normal);animation-delay:var(--d,0s)}
+.halo>i::before{content:"";position:absolute;left:50%;top:50%;width:var(--z);aspect-ratio:1;border-radius:50%;opacity:var(--a,.6);
+  translate:calc(-50% + var(--o)) -50%;
+  background:radial-gradient(closest-side,rgb(var(--c)/1) 0%,rgb(var(--c)/.8) 18%,rgb(var(--c)/.52) 36%,rgb(var(--c)/.27) 54%,
+    rgb(var(--c)/.1) 72%,rgb(var(--c)/.025) 88%,rgb(var(--c)/0) 100%)}
+@keyframes orbit{to{rotate:1turn}}
+@keyframes breathe{to{transform:scale(1.07)}}
+
+/* an app's face: its picture on the foil stash */
+.face{position:absolute;z-index:2;width:var(--s);aspect-ratio:1;animation:bob var(--t,6.8s) ease-in-out infinite;animation-delay:var(--d,0s)}
+.face>img.st{position:absolute;inset:0;width:100%;height:100%;rotate:var(--r,0deg);filter:drop-shadow(0 6px 10px rgb(0 0 0/.45))}
+.face>span{position:absolute;inset:17%;border-radius:30%;background:var(--bg,#fff) center/92% no-repeat;display:grid;place-items:center;
+  box-shadow:0 0 0 2px rgb(255 255 255/.95),0 1px 3px rgb(0 0 0/.3);font-size:calc(var(--s) * .36)}
+.face.far{filter:blur(2px);opacity:.8}
+.js .hero:not(.still) .face{opacity:0}
 .f1{left:14%;top:22%}.f2{left:21%;top:64%}.f3{left:7%;top:46%}
 .f4{right:23%;top:18%}.f5{right:11%;top:40%}.f6{right:20%;top:66%}
-@keyframes bob{50%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes bob{50%{transform:translateY(-12px) rotate(2.5deg)}}
 
-/* the burst: each face starts as a chat bubble out of the icon, grows into its app, folds into its picture, and goes back */
-.hero .center>.glow{will-change:transform}
-.morph{position:absolute;left:50%;top:50%;translate:-50% -50%;overflow:hidden;z-index:3;opacity:0;pointer-events:none;
+/* the burst: each face leaves the icon as the chat line that asked for it, opens into the app,
+   folds into its picture round the app's own icon, floats, and swirls back in */
+.morph{position:absolute;left:50%;top:50%;z-index:3;translate:-50% -50%;overflow:hidden;opacity:0;pointer-events:none;
   font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
-.morph .bub,.morph .mini{position:absolute;left:50%;top:50%;translate:-50% -50%}
-.morph .bub{display:flex;align-items:baseline;gap:9px;white-space:nowrap;font-size:15px;line-height:1;letter-spacing:-.01em}
+.morph .bub{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:baseline;gap:8px;white-space:nowrap;
+  font-size:15px;line-height:1;letter-spacing:-.01em}
 .morph .bub b{color:var(--biro)}
-.morph .bub i{font-style:normal;font-weight:700;font-size:10px;opacity:.6}
-.morph .mini{width:176px;height:112px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;color:var(--mi,#111114)}
-.morph .mini strong{display:block;font-size:20px;line-height:1;letter-spacing:-.02em;transform:scaleX(.82);transform-origin:0 50%;white-space:nowrap}
-.morph .mini span{display:flex;justify-content:space-between;font-size:12px;padding:6px 8px;border-radius:6px;
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 35%,transparent)}
-.morph .mini span em{font-style:normal;font-weight:700}
-.hero.burst .face>img.st,.hero.burst .face>span{opacity:0}
+.morph .bub i{font-style:normal;font-weight:700;font-size:10px;opacity:.5}
+.morph .app{position:absolute;left:0;top:0;width:192px;height:124px;transform-origin:25px 25px}
+.morph .app strong{position:absolute;left:46px;top:17px;font-size:19px;line-height:1;letter-spacing:-.02em;white-space:nowrap;
+  transform:scaleX(.82);transform-origin:0 50%}
+.morph .rows{position:absolute;left:13px;right:13px;bottom:12px;display:flex;flex-direction:column;gap:6px}
+.morph .rows p{margin:0;display:flex;justify-content:space-between;font-size:12px;line-height:1;padding:6px 8px;border-radius:7px;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 32%,transparent)}
+.morph .rows em{font-style:normal;font-weight:700}
+.morph .th{position:absolute;left:50%;top:50%;display:grid;place-items:center;line-height:1;opacity:0;
+  background:var(--bg,#fff) center/92% no-repeat;box-shadow:0 0 0 2px #fff}
 
 /* 2. the words, big, on foil */
 .words{--fade:clamp(220px,42vh,460px);position:relative;clip-path:inset(0);background:#ececf1;
   padding:clamp(120px,20vh,220px) 0 calc(var(--fade) * .72);overflow:hidden}
-/* long, eased fades where the foil meets the night above and below it, instead of hard edges */
-.words::before,.words::after{content:"";position:absolute;left:0;right:0;height:var(--fade);z-index:1;pointer-events:none}
-.words::before{top:0;background:linear-gradient(to bottom,var(--scrim))}
-.words::after{bottom:0;background:linear-gradient(to top,var(--scrim))}
+/* long fades where the foil meets the night, above and below, through dusk */
+.words::before,.words::after{content:"";position:absolute;left:0;right:0;z-index:1;height:var(--fade);pointer-events:none}
+.words::before{top:0;background:linear-gradient(to bottom,var(--dusk))}
+.words::after{bottom:0;background:linear-gradient(to top,var(--dusk))}
 /* the night above and below lap 3px over the foil's edges: the fixed foil is clipped a whisker wider than
    the fades when an edge lands between pixels, which left a hairline of foil showing */
-.hero{z-index:2;margin-bottom:-3px}
-.sheet{position:fixed;inset:0;pointer-events:none;background:url(/assets/home/foil.jpg) center/cover;filter:hue-rotate(var(--hue,0deg))}
-.sheet::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;
-  background:linear-gradient(135deg,rgba(255,255,255,0) calc(var(--glint,42%) - 22%),rgba(255,255,255,.42) var(--glint,42%),rgba(255,255,255,0) calc(var(--glint,42%) + 22%))}
+.sheet{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:url(/assets/home/foil.jpg) center/cover}
+/* the rainbow that slides over the creases as the page moves, the way the foil does in the app when you tilt the phone */
+.sheet>.holo{position:absolute;top:0;bottom:0;left:0;width:calc(100% + 830px);opacity:.13;will-change:transform;
+  background:repeating-linear-gradient(105deg,#ff6fcf 0,#a07bff 160px,#5fd4ff 320px,#7dffc4 480px,#ffd27a 640px,#ff6fcf 800px)}
+.sheet>.glint{position:absolute;top:-30%;bottom:-30%;left:-36vw;width:36vw;will-change:transform;
+  background:linear-gradient(90deg,rgb(255 255 255/0),rgb(255 255 255/.14) 30%,rgb(255 255 255/.32) 50%,rgb(255 255 255/.14) 70%,rgb(255 255 255/0))}
 .say{position:relative;min-height:82svh;display:grid;place-items:center;padding:0 4vw}
-.big{display:grid;width:125%;margin-left:-12.5%;justify-self:start;transform:scaleX(.8);text-align:center;
-  font-size:clamp(66px,13.5vw,210px);line-height:.9;letter-spacing:-.035em;font-weight:400;margin-top:0;margin-bottom:0;
-  opacity:.25;translate:0 40px;transition:opacity .7s ease,translate .7s ease}
-.big.in{opacity:1;translate:0 0}
+.big{display:grid;width:125%;margin:0 0 0 -12.5%;justify-self:start;transform:scaleX(.8);text-align:center;
+  font-size:clamp(66px,13.5vw,210px);line-height:.9;letter-spacing:-.035em;font-weight:400}
 .big>span{grid-area:1/1;text-wrap:balance}
 .big>.soft{filter:blur(calc(1em * .05))}
 .big>.sharp{opacity:.55}
+/* each line comes into focus a word at a time */
+.js .big .w{display:inline-block;opacity:0;translate:0 .3em;filter:blur(.09em);
+  transition:opacity 1s var(--out),translate 1.3s var(--out),filter 1.1s var(--out);transition-delay:calc(var(--i) * 75ms)}
+.js .big.in .w{opacity:1;translate:none;filter:none}
 
 /* 3. the end: get it */
-.end{position:relative;margin-top:-3px;isolation:isolate;background:var(--night);color:#fff;min-height:70svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
-  padding:80px 20px 40px;text-align:center}
-.end .icon{width:clamp(110px,14vw,150px)}
+.end{position:relative;margin-top:-3px;isolation:isolate;background:var(--night);color:#fff;min-height:70svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:28px;padding:80px 20px 40px;text-align:center}
+.end::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--grain);opacity:.06;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%);mask-image:linear-gradient(to bottom,transparent,#000 45%)}
+.end .orb{width:clamp(110px,14vw,150px);margin-bottom:6px}
+.end .tilt{animation:float 6.8s ease-in-out infinite}
+.end .irid{animation:shimmer 6.8s ease-in-out infinite alternate}
+@keyframes float{50%{translate:0 -8px}}
+@keyframes shimmer{from{transform:translate3d(-14%,0,0)}to{transform:translate3d(14%,0,0)}}
 .end p{margin:0;font-size:clamp(20px,2.4vw,26px);letter-spacing:-.01em}
-.end small{margin-top:40px;color:rgba(255,255,255,.55);font-size:13px}
-.end small a{color:rgba(255,255,255,.75);text-decoration:none;margin:0 10px}
+.end small{margin-top:40px;color:rgb(255 255 255/.55);font-size:13px}
+.end small a{color:rgb(255 255 255/.75);text-decoration:none;margin:0 10px}
+.js .rv{opacity:0;translate:0 26px;transition:opacity 1s var(--out),translate 1.3s var(--out);transition-delay:calc(var(--i,0) * 110ms)}
+.js .rv.in{opacity:1;translate:none}
 
-/* phones: no night hero. A slim night bar stays on top and the page opens on the words. */
+/* the way in: the icon comes into focus, the halo opens, the wordmark is written on */
+.js .hero .ic{opacity:0;transform:scale(.86);filter:blur(14px)}
+.js .hero .halo-in{opacity:0;transform:scale(.55)}
+.js .hero .mark{clip-path:inset(-30% 102% -30% -4%)}
+.js .hero .cta,.js .hero .links{opacity:0;translate:0 14px}
+.hero.ready .ic{opacity:1;transform:none;filter:none;transition:opacity .9s var(--out),transform 1.5s var(--out),filter 1.1s var(--out)}
+.hero.ready .halo-in{opacity:1;transform:none;transition:opacity 1.8s var(--out) .1s,transform 2.4s var(--out) .05s}
+.hero.ready .mark{clip-path:inset(-30% -4% -30% -4%);transition:clip-path 1.5s var(--inout) .3s}
+.hero.ready .cta{opacity:1;translate:none;transition:opacity .9s var(--out) .55s,translate 1.2s var(--out) .55s}
+.hero.ready .links{opacity:1;translate:none;transition:opacity 1s var(--out) .85s,translate 1.2s var(--out) .85s}
+.halo-in{position:absolute;inset:0;will-change:transform}
+
+/* phones: no night hero. A slim glass bar stays on top and the page opens on the words. */
 @media (max-width:767px){
   .hero{display:none}
-  .bar{position:sticky;top:0;opacity:1;transform:none;pointer-events:auto;background:var(--night);
-    padding:max(10px,env(safe-area-inset-top)) 16px 10px;transition:none}
-  .logo{font-size:30px}
+  .bar{position:sticky;top:0;translate:none;pointer-events:auto;padding:max(10px,env(safe-area-inset-top)) 16px 10px;transition:none}
+  .brand img{height:34px}
   .bar .get{padding:11px 18px;font-size:15px}
   .words{--fade:clamp(140px,26svh,240px);padding-top:0}
   .say{min-height:62svh}
   .sheet+.say{min-height:calc(100svh - 58px);padding-bottom:5svh}
   .big{font-size:21vw}
 }
+.render *,.render *::before,.render *::after{transition:none!important}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .face,.glow::before,.glow::after{animation:none}
-  .big{opacity:1;translate:none;transition:none}
+  .face,.halo,.halo>i,.end .tilt,.end .irid{animation:none}
+  .js .big .w,.js .rv,.js .hero .ic,.js .hero .halo-in,.js .hero .cta,.js .hero .links{opacity:1;translate:none;transform:none;filter:none;transition:none}
+  .js .hero .mark{clip-path:none;transition:none}
+  .bar{transition:none}
 }
 </style>
 </head>
 <body>
 
 <header class="bar" id="bar">
-  <a class="logo" href="#top">GoBe</a>
+  <a class="brand" href="#top"><img src="/assets/home/gobe-wordmark.png" alt="GoBe" width="600" height="279"></a>
   <a class="get" href="https://apps.apple.com/gb/app/id6779702391">Get GoBe</a>
 </header>
 
 <main>
   <section class="hero" id="top">
-    <span class="logo mark">GoBe</span>
+    <div class="stage">
+      <img class="mark" src="/assets/home/gobe-wordmark.png" alt="GoBe" width="600" height="279">
 
-    <!-- apps groups made, each with its own picture on the foil stash -->
-    <div class="face f1" style="--s:clamp(64px,8vw,104px);--r:90deg;--t:8s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#3d8b4b url(/assets/home/stickers/soccer.png)"></span></div>
-    <div class="face f2 far" style="--s:clamp(50px,6vw,82px);--r:180deg;--t:9s;--d:-2s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#ffd6e6 url(/assets/home/stickers/restaurant-2.png)"></span></div>
-    <div class="face f3" style="--s:clamp(58px,7vw,92px);--r:270deg;--t:7s;--d:-4s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#fff">🐸</span></div>
-    <div class="face f4 far" style="--s:clamp(52px,6vw,84px);--r:0deg;--t:8.5s;--d:-1s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#fff">🍋</span></div>
-    <div class="face f5" style="--s:clamp(66px,8.5vw,110px);--r:180deg;--t:7.5s;--d:-3s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#2a1747 url(/assets/home/stickers/theatre.png)"></span></div>
-    <div class="face f6" style="--s:clamp(54px,6.5vw,88px);--r:90deg;--t:9.5s;--d:-5s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#fff">🎉</span></div>
+      <!-- apps groups made, each with its own picture on the foil stash -->
+      <div class="face f1" style="--s:clamp(64px,8vw,104px);--r:90deg;--t:6.8s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#3d8b4b url(/assets/home/stickers/soccer.png)"></span></div>
+      <div class="face f2 far" style="--s:clamp(50px,6vw,82px);--r:180deg;--t:4.533s;--d:-2s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#ffd6e6 url(/assets/home/stickers/restaurant-2.png)"></span></div>
+      <div class="face f3" style="--s:clamp(58px,7vw,92px);--r:270deg;--t:6.8s;--d:-4s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#fff">🐸</span></div>
+      <div class="face f4 far" style="--s:clamp(52px,6vw,84px);--r:0deg;--t:4.533s;--d:-1s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#fff">🍋</span></div>
+      <div class="face f5" style="--s:clamp(66px,8.5vw,110px);--r:180deg;--t:6.8s;--d:-3s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#2a1747 url(/assets/home/stickers/theatre.png)"></span></div>
+      <div class="face f6" style="--s:clamp(54px,6.5vw,88px);--r:90deg;--t:4.533s;--d:-5s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#fff">🎉</span></div>
 
-    <div class="center">
-      <span class="glow"><img class="icon" src="/assets/home/icon.jpg" alt="The GoBe app icon"></span>
-      <a class="get" href="https://apps.apple.com/gb/app/id6779702391">Get GoBe</a>
+      <div class="center">
+        <div class="orb">
+          <div class="aura" aria-hidden="true"><div class="halo-in"><div class="halo">
+            <i style="--c:255 92 205;--z:52%;--o:17%;--d:-2s;--a:.78"></i>
+            <i style="--c:140 108 255;--z:58%;--o:-16%;--dir:reverse;--d:-6s;--a:.74"></i>
+            <i style="--c:70 200 255;--z:50%;--o:18%;--d:-9s;--a:.66"></i>
+            <i style="--c:90 255 190;--z:42%;--o:13%;--t:6.8s;--dir:reverse;--d:-1s;--a:.5"></i>
+            <i style="--c:255 206 110;--z:38%;--o:17%;--dir:reverse;--d:-11s;--a:.46"></i>
+          </div></div></div>
+          <div class="tilt"><div class="ic"><img class="icon" src="/assets/home/icon.jpg" alt="The GoBe app icon" width="600" height="600"><span class="sheen" aria-hidden="true"><i class="glare"></i><i class="irid"></i></span></div></div>
+        </div>
+        <span class="cta"><a class="get" href="https://apps.apple.com/gb/app/id6779702391">Get GoBe</a></span>
+      </div>
     </div>
 
     <nav class="links" aria-label="More">
@@ -167,7 +244,7 @@ a{color:inherit}
   </section>
 
   <section class="words" id="words">
-    <div class="sheet" aria-hidden="true"></div>
+    <div class="sheet" aria-hidden="true"><i class="holo"></i><i class="glint"></i></div>
     <div class="say"><h1 class="big"><span class="soft">build your internet.</span><span class="sharp" aria-hidden="true">build your internet.</span></h1></div>
     <div class="say"><h2 class="big"><span class="soft">turn your chat to an app.</span><span class="sharp" aria-hidden="true">turn your chat to an app.</span></h2></div>
     <div class="say"><h2 class="big"><span class="soft">make your own profile page.</span><span class="sharp" aria-hidden="true">make your own profile page.</span></h2></div>
@@ -175,146 +252,292 @@ a{color:inherit}
   </section>
 
   <section class="end" id="end">
-    <span class="glow"><img class="icon" src="/assets/home/icon.jpg" alt=""></span>
-    <p>Free on the App Store.</p>
-    <a class="get" href="https://apps.apple.com/gb/app/id6779702391">Get GoBe</a>
+    <div class="orb rv">
+      <div class="aura" aria-hidden="true"><div class="halo">
+        <i style="--c:255 92 205;--z:52%;--o:17%;--d:-2s;--a:.78"></i>
+        <i style="--c:140 108 255;--z:58%;--o:-16%;--dir:reverse;--d:-6s;--a:.74"></i>
+        <i style="--c:70 200 255;--z:50%;--o:18%;--d:-9s;--a:.66"></i>
+        <i style="--c:90 255 190;--z:42%;--o:13%;--t:6.8s;--dir:reverse;--d:-1s;--a:.5"></i>
+      </div></div>
+      <div class="tilt"><div class="ic"><img class="icon" src="/assets/home/icon.jpg" alt="" width="600" height="600"><span class="sheen" aria-hidden="true"><i class="glare"></i><i class="irid"></i></span></div></div>
+    </div>
+    <p class="rv" style="--i:1">Free on the App Store.</p>
+    <span class="rv" style="--i:2"><a class="get" href="https://apps.apple.com/gb/app/id6779702391">Get GoBe</a></span>
     <small>© 2026 GoBe<br><br><a href="/support">support</a><a href="/privacy">privacy</a><a href="/terms">terms</a></small>
   </section>
 </main>
 
 <script>
-// The bar comes in once the big icon has scrolled away; each line comes into focus as it arrives.
-const bar = document.getElementById('bar');
-new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting), {threshold: 0.15})
-  .observe(document.querySelector('.hero .icon'));
-const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold: 0.35});
-document.querySelectorAll('.big').forEach(el => io.observe(el));
-
-// The burst (computers only, and only with motion on). Each face around the icon is a thing a group asked
-// GoBe for: it comes out of the icon as the chat bubble that asked, grows into the app, folds into its
-// picture and floats; then it rewinds and goes back into the icon, and it all starts again.
-// ?render holds it still and lets heroSeek(t) set the time, for rendering a video.
 (() => {
-  const hero = document.querySelector('.hero');
-  const render = location.search.includes('render');
-  if (!render && (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(min-width:768px)').matches)) return;
-  const ASKS = [
-    {ask: 'make us a league', name: "Chat League '27", rows: [['Managers', '6'], ['Draft night', 'Sat 7pm']], bg: '#3d8b4b', ink: '#fff'},
-    {ask: 'where are we eating fri', name: 'Friday Dinner', rows: [['Dishoom', '4 votes'], ['Padella', '3 votes']], bg: '#ffd6e6'},
-    {ask: 'make a liar game', name: 'Liar Liar', rows: [['Round', '2 of 5'], ['Lying', 'one of you']], bg: '#c9f0d2'},
-    {ask: 'a rota for the flat', name: 'Flat 4B Rota', rows: [['Bins', 'sami'], ['Hoover', 'dan']], bg: '#fff3b8'},
-    {ask: "who's in for the play", name: "Who's In", rows: [['Thursday', '5 in'], ['Tickets', '£22']], bg: '#2a1747', ink: '#fff'},
-    {ask: "plan jo's birthday", name: "jo's 30th", rows: [['Saturday', '9pm'], ['Bring', 'the cake']], bg: '#ffe0c2'},
-  ];
-  const C = 12.4, GAP = .13;                       // one loop, and the gap between faces
+  const root = document.documentElement;
+  const render = location.search.includes('render');   // ?render holds the hero still for a video: heroSeek(t) sets the time
+  const reduce = !render && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const desk = matchMedia('(min-width:768px)');
+  if (render) root.classList.add('render');
+
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const u = (t, a, b) => clamp((t - a) / (b - a));
   const lerp = (a, b, x) => a + (b - a) * x;
   const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const out3 = x => 1 - Math.pow(1 - x, 3);
-  const back = (x, s = 1.7) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+  const in3 = x => x * x * x;
+  const back = (x, s = 1.70158) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+  const bump = (t, a, b, c) => u(t, a, b) * (1 - u(t, b, c));
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-  const mix = (a, b, x) => 'rgb(' + a.map((v, i) => Math.round(lerp(v, b[i], x))).join(',') + ')';
-  const BUB = hex('#fbfcfd'), BIRO = hex('#2331b8'), WHITE = [255, 255, 255];
-  const glow = hero.querySelector('.center>.glow');
+  const rgb = (a, b, x) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], x))).join(',')})`;
 
-  const faces = [...hero.querySelectorAll('.face')].map((el, i) => {
-    const a = ASKS[i % ASKS.length];
-    const m = document.createElement('div');
-    m.className = 'morph';
-    m.innerHTML = `<div class="bub"><span><b>@GoBe</b> ${a.ask}</span><i>19:4${i}</i></div>` +
-      `<div class="mini" style="--mi:${a.ink || '#111114'}"><strong>${a.name}</strong>` +
-      a.rows.map(([k, v]) => `<span>${k}<em>${v}</em></span>`).join('') + '</div>';
-    el.append(m);
-    const face = el.querySelector(':scope>span');
-    const bgc = getComputedStyle(face).backgroundColor.match(/\d+/g).slice(0, 3).map(Number);
-    return {el, m, bub: m.querySelector('.bub'), mini: m.querySelector('.mini'), rows: [...m.querySelectorAll('.mini>*')],
-      st: el.querySelector('img.st'), face, far: el.classList.contains('far'), card: hex(a.bg), icon: bgc, i};
-  });
-  hero.classList.add('burst');
+  const hero = document.querySelector('.hero');
+  const stage = hero.querySelector('.stage');
 
-  let W = 0, home = {x: 0, y: 0};
-  const measure = () => {
-    const hr = hero.getBoundingClientRect(), ir = hero.querySelector('.hero .icon').getBoundingClientRect();
-    W = hr.width; home = {x: ir.left - hr.left + ir.width / 2, y: ir.top - hr.top + ir.height / 2};
-    for (const f of faces) {
-      f.s = f.el.offsetWidth;
-      f.x = f.el.offsetLeft + f.s / 2; f.y = f.el.offsetTop + f.s / 2;
-      f.b = {w: f.bub.offsetWidth + 30, h: 34};
-    }
-  };
-  // the shape between bubble (k 0), app (1) and picture (2)
-  const shape = (f, k) => {
-    const M = {w: 176, h: 112}, I = {w: f.s * .66, h: f.s * .66};
-    if (k <= 1) { const e = inOut(k); return {w: lerp(f.b.w, M.w, e), h: lerp(f.b.h, M.h, e), r: lerp(17, 15, e),
-      bg: mix(BUB, f.card, e), ring: mix(BIRO, WHITE, u(k, 0, .4)), rw: 2}; }
-    const e = inOut(k - 1);
-    return {w: lerp(M.w, I.w, e), h: lerp(M.h, I.h, e), r: lerp(15, I.w * .3, e), bg: mix(f.card, f.icon, e), ring: 'rgb(255,255,255)', rw: 2};
-  };
+  // The bar slides in once the big icon has scrolled away.
+  const bar = document.getElementById('bar');
+  new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting), {threshold: .15})
+    .observe(hero.querySelector('.icon'));
 
-  function seek(t) {
-    const T = ((t % C) + C) % C;
-    let pull = 0;
-    for (const f of faces) {
-      const τ = T - f.i * GAP;
-      const st = f.m.style, es = f.el.style;
-      if (τ < 0 || τ > 11.6) { st.opacity = 0; f.st.style.opacity = f.face.style.opacity = 0; es.translate = `${home.x - f.x}px ${home.y - f.y}px`; continue; }
-      // out of the icon, and back into it
-      const go = back(u(τ, 0, .75), 1.2), ret = inOut(u(τ, 10.75, 11.4));
-      const p = τ < 7 ? go : 1 - ret;
-      const sc = τ < 7 ? lerp(.3, 1, out3(u(τ, 0, .6))) : lerp(1, .25, ret);
-      es.translate = `${(home.x - f.x) * (1 - p)}px ${(home.y - f.y) * (1 - p)}px`;
-      pull = Math.max(pull, u(τ, 11.2, 11.4) * (1 - u(τ, 11.4, 11.6)));
-      // bubble -> app -> picture, and rewound
-      const k = τ < 7 ? 1 * inOut(u(τ, 2.2, 2.85)) + inOut(u(τ, 4.4, 5.0))
-                      : 2 - inOut(u(τ, 9.9, 10.3)) - inOut(u(τ, 10.3, 10.75));
-      const pic = τ < 7 ? u(τ, 4.85, 5.0) : 1 - u(τ, 9.9, 9.98);
-      const sh = shape(f, Math.min(k, 2));
-      // keep the bubble and the app inside the hero
-      const cx = f.x + (home.x - f.x) * (1 - p), half = sh.w / 2;
-      const nudge = Math.max(0, 14 + half - cx) - Math.max(0, cx + half - (W - 14));
-      st.width = sh.w + 'px'; st.height = sh.h + 'px'; st.borderRadius = sh.r + 'px'; st.background = sh.bg;
-      st.boxShadow = `inset 0 0 0 ${sh.rw}px ${sh.ring}, 0 6px 14px rgba(0,0,0,.35)`;
-      st.translate = `calc(-50% + ${nudge * (1 - u(k, 1.2, 1.9))}px) -50%`;
-      st.scale = sc;
-      st.opacity = out3(u(τ, 0, .15)) * (1 - pic) * (1 - u(τ, 11.35, 11.5));
-      f.bub.style.opacity = 1 - u(k, 0, .35);
-      f.rows.forEach((r, j) => { const q = u(k, .45 + j * .12, .85 + j * .12) * (1 - u(k, 1, 1.35)); r.style.opacity = q; r.style.translate = `0 ${(1 - q) * 8}px`; });
-      // the picture on its stash
-      const pop = τ < 7 ? back(u(τ, 4.8, 5.25), 2) : 1 - inOut(u(τ, 9.9, 10.1));
-      f.face.style.opacity = pic; f.st.style.opacity = pic;
-      f.st.style.scale = Math.max(0, pop);
-      // the far ones are sharp while they are words, soft once they are pictures
-      if (f.far) es.filter = `blur(${2 * u(k, 1.6, 2)}px)`;
-    }
-    // the icon takes them back with a little nod, and pushes them out with another
-    const push = u(T, 0, .12) * (1 - u(T, .12, .45));
-    glow.style.scale = 1 + .035 * pull + .03 * push;
+  // Each line comes into focus a word at a time, and the end comes up as it arrives.
+  for (const layer of document.querySelectorAll('.big>span')) {
+    const words = layer.textContent.trim().split(/\s+/);
+    layer.textContent = '';
+    words.forEach((w, i) => {
+      const s = document.createElement('span');
+      s.className = 'w'; s.style.setProperty('--i', i); s.textContent = w;
+      layer.append(s);
+      if (i < words.length - 1) layer.append(' ');
+    });
   }
-  window.heroSeek = t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; }); seek(t); };
-  window.heroDur = C;
-  measure(); seek(0);
-  addEventListener('resize', measure);
-  if (!render) { const t0 = performance.now(); const tick = now => { seek((now - t0) / 1000); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
-  window.heroReady = true;
-})();
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: .3});
+  document.querySelectorAll('.big,.rv').forEach(el => reduce || render ? el.classList.add('in') : io.observe(el));
 
-// The foil's rainbow slides as the page moves (and, on a computer, with the mouse),
-// the way it does in the app when you tilt the phone.
-const sheet = document.querySelector('.sheet');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let mx = 0, queued = false;
-  const light = () => {
-    queued = false;
-    const t = scrollY / innerHeight;
-    sheet.style.setProperty('--hue', (t * 30 + mx * 40).toFixed(1) + 'deg');
-    sheet.style.setProperty('--glint', (42 + Math.sin(t * 1.3) * 22 + mx * 12).toFixed(1) + '%');
-  };
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(light); } };
-  addEventListener('scroll', ask, {passive: true});
-  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; ask(); } }, {passive: true});
-  light();
-}
+  // The way in starts once the icon is ready to show.
+  const icon = hero.querySelector('.icon');
+  const shown = render || reduce ? Promise.resolve()
+    : Promise.race([icon.decode ? icon.decode().catch(() => {}) : Promise.resolve(), new Promise(r => setTimeout(r, 1200))]);
+  shown.then(() => requestAnimationFrame(() => { hero.classList.add('ready'); go(); }));
+
+  // The burst (computers only, and only with motion on). Each face round the icon is a thing a group asked
+  // GoBe for. They leave the icon in a wave as the chat lines that asked, open into their apps, fold down
+  // into their pictures, float, then swirl back into the icon one after another, and it all starts again.
+  let go = () => {};
+  if (render || (!reduce && desk.matches)) {
+    const orb = hero.querySelector('.orb'), tilt = orb.querySelector('.tilt'), glare = orb.querySelector('.glare'), irid = orb.querySelector('.irid');
+    const ASKS = [
+      {ask: 'make us a league', name: "Chat League '27", rows: [['Managers', '6'], ['Draft night', 'Sat 7pm']], bg: '#3d8b4b', ink: '#fff'},
+      {ask: 'where are we eating fri', name: 'Friday Dinner', rows: [['Dishoom', '4 votes'], ['Padella', '3 votes']], bg: '#ffd6e6'},
+      {ask: 'make a liar game', name: 'Liar Liar', rows: [['Round', '2 of 5'], ['Lying', 'one of you']], bg: '#c9f0d2'},
+      {ask: 'a rota for the flat', name: 'Flat 4B Rota', rows: [['Bins', 'sami'], ['Hoover', 'dan']], bg: '#fff3b8'},
+      {ask: "who's in for the play", name: "Who's In", rows: [['Thursday', '5 in'], ['Tickets', '£22']], bg: '#2a1747', ink: '#fff'},
+      {ask: "plan jo's birthday", name: "jo's 30th", rows: [['Saturday', '9pm'], ['Bring', 'the cake']], bg: '#ffe0c2'},
+    ];
+    const ORDER = [0, 3, 4, 5, 1, 2];                     // the order they leave in: clockwise from top left
+    const C = 13.6, W = .2, LEAD = .9;                    // one loop, the gap between faces, the wait for the icon
+    const OUT = [0, 1], M1 = [2.5, 3.2], M2 = [5.6, 6.2], BACK = [10.5, 11.5];
+    const BUB = hex('#fbfcfd'), BIRO = hex('#2331b8'), WHITE = [255, 255, 255];
+    const CARD = {w: 192, h: 124}, TH = 26;   // the card, and the app's own icon in its corner
+
+    const faces = [...hero.querySelectorAll('.face')].map((el, i) => {
+      const a = ASKS[i], j = ORDER.indexOf(i), far = el.classList.contains('far');
+      const pic = el.querySelector(':scope>span'), st = el.querySelector('img.st');
+      const m = document.createElement('div'); m.className = 'morph';
+      const bub = document.createElement('div'); bub.className = 'bub';
+      const b = document.createElement('b'); b.textContent = '@GoBe';
+      const said = document.createElement('span'); said.textContent = a.ask;
+      const time = document.createElement('i'); time.textContent = '19:4' + j;
+      bub.append(b, said, time);
+      const app = document.createElement('div'); app.className = 'app'; app.style.color = a.ink || '#111114';
+      const name = document.createElement('strong'); name.textContent = a.name;
+      const list = document.createElement('div'); list.className = 'rows';
+      const rows = a.rows.map(([k, v]) => {
+        const p = document.createElement('p'), l = document.createElement('span'), r = document.createElement('em');
+        l.textContent = k; r.textContent = v; p.append(l, r); return p;
+      });
+      list.append(...rows); app.append(name, list);
+      const th = document.createElement('span'); th.className = 'th';
+      th.setAttribute('style', pic.getAttribute('style') || ''); th.textContent = pic.textContent;
+      m.append(bub, app, th); el.append(m);
+      const own = getComputedStyle(pic).backgroundColor.match(/\d+/g).slice(0, 3).map(Number);
+      return {el, m, bub, app, name, rows, th, pic, st, j, far, depth: far ? .45 : 1, card: hex(a.bg), own};
+    });
+
+    let home = {x: 0, y: 0}, wide = 0, ui = 1;
+    const measure = () => {
+      const keep = stage.style.transform; stage.style.transform = 'none';
+      const sr = stage.getBoundingClientRect(), r = orb.getBoundingClientRect();
+      stage.style.transform = keep;
+      home = {x: r.left - sr.left + r.width / 2, y: r.top - sr.top + r.height / 2};
+      wide = sr.width; ui = clamp(wide / 1440 * 1.1, .72, 1);   // the chat lines and cards, smaller on smaller screens
+      for (const f of faces) {
+        f.s = f.el.offsetWidth; f.pw = f.s * .66;
+        f.x = f.el.offsetLeft + f.s / 2; f.y = f.el.offsetTop + f.s / 2;
+        f.bw = f.bub.offsetWidth + 30;
+        const dx = f.x - home.x, dy = f.y - home.y, d = Math.hypot(dx, dy) || 1;
+        f.n = {x: -dy / d, y: dx / d}; f.d = d;
+      }
+    };
+
+    let rx = 0, ry = 0, mx = 0, my = 0, pt = null;
+    const hide = f => { if (!f.off) { f.el.style.opacity = 0; f.off = true; } };
+    const frame = (t, dt, live) => {
+      // The pointer tilts the icon and leans the apps; left alone, the icon sways.
+      const sway = 2 * Math.PI * t / C;
+      const k1 = dt ? 1 - Math.exp(-dt * 5) : 1;
+      rx += ((pt ? -pt.y * 16 : Math.sin(sway) * 3.2) - rx) * k1;
+      ry += ((pt ? pt.x * 20 : Math.sin(sway * 2 + 1) * 4.5) - ry) * k1;
+      mx += ((pt ? pt.x : 0) - mx) * k1; my += ((pt ? pt.y : 0) - my) * k1;
+
+      let push = 0, pull = 0;
+      for (const f of faces) {
+        let τ = (live ? t - LEAD : t) - f.j * W;
+        if (live && τ < 0) { hide(f); continue; }
+        τ = ((τ % C) + C) % C;
+        push = Math.max(push, bump(τ, 0, .12, .55));
+        pull = Math.max(pull, bump(τ, BACK[1] - .3, BACK[1] - .05, BACK[1] + .45));
+        if (τ >= BACK[1]) { hide(f); continue; }
+        f.off = false;
+
+        // where it is: out of the icon along one side of an arc, back in along the other
+        let p, sc, blur, op, side;
+        if (τ < BACK[0]) {
+          p = out3(u(τ, OUT[0], OUT[1]));
+          sc = lerp(.3, 1, back(u(τ, 0, .85), 1.4));
+          blur = 2.4 * (1 - u(τ, .15, .7));
+          op = u(τ, .03, .22);
+          side = 1;
+        } else {
+          const x = u(τ, BACK[0] + .18, BACK[1]);
+          p = 1 - in3(x);
+          sc = (1 + .08 * out3(u(τ, BACK[0], BACK[0] + .3))) * lerp(1, .2, x * x);
+          blur = 3 * x * x;
+          op = 1 - u(x, .55, 1);
+          side = -1;
+        }
+        const kx = (home.x + f.x) / 2 + f.n.x * side * .3 * f.d, ky = (home.y + f.y) / 2 + f.n.y * side * .3 * f.d, q = 1 - p;
+        const bx = q * q * home.x + 2 * q * p * kx + p * p * f.x, by = q * q * home.y + 2 * q * p * ky + p * p * f.y;
+        const lx = mx * 22 * f.depth, ly = my * 14 * f.depth;
+        const es = f.el.style;
+        es.translate = `${(bx - f.x + lx).toFixed(2)}px ${(by - f.y + ly).toFixed(2)}px`;
+        es.scale = sc.toFixed(4);
+        es.opacity = op.toFixed(3);
+
+        // what it is: 0 the chat line, 1 the app, 2 its picture
+        const k = τ >= BACK[0] ? 2 : inOut(u(τ, M1[0], M1[1])) + inOut(u(τ, M2[0], M2[1]));
+        const soft = blur + (f.far ? 1.8 * u(k, 1.6, 2) : 0);
+        es.filter = soft > .05 ? `blur(${soft.toFixed(2)}px)` : 'none';
+        f.pic.style.opacity = u(k, 1.78, 1.94).toFixed(3);
+        f.st.style.opacity = u(k, 1.55, 1.75).toFixed(3);
+        f.st.style.scale = (τ >= BACK[0] ? 1 : Math.max(0, back(u(τ, M2[1] - .3, M2[1] + .35), 2.4))).toFixed(4);
+
+        const mo = 1 - u(k, 1.9, 2);
+        if (mo <= 0) { if (!f.moff) { f.m.style.opacity = 0; f.moff = true; } continue; }
+        f.moff = false;
+        const e = τ >= BACK[0] ? 1 : 1 - Math.pow(1 - u(τ, M2[0], M2[1]), 4);   // the fold: quick to hug the icon, soft to land
+        let w, h, r, bg, ring;
+        if (k <= 1) { w = lerp(f.bw, CARD.w, k); h = lerp(36, CARD.h, k); r = lerp(18, 16, k); bg = rgb(BUB, f.card, k); ring = rgb(BIRO, WHITE, u(k, 0, .5)); }
+        else { w = lerp(CARD.w, f.pw, e); h = lerp(CARD.h, f.pw, e); r = lerp(16, f.pw * .3, e); bg = rgb(f.card, f.own, e); ring = '#fff'; }
+        // keep the chat line and the app inside the hero
+        const zs = lerp(ui, 1, e), cx = bx + lx, half = w / 2 * sc * zs;
+        const nudge = (Math.max(0, 16 + half - cx) - Math.max(0, cx + half - (wide - 16))) * (1 - u(k, 1.1, 1.7));
+        const ms = f.m.style;
+        ms.opacity = mo.toFixed(3);
+        ms.width = w.toFixed(1) + 'px'; ms.height = h.toFixed(1) + 'px'; ms.borderRadius = r.toFixed(1) + 'px'; ms.backgroundColor = bg;
+        ms.boxShadow = `inset 0 0 0 2px ${ring}, 0 1px 2px rgb(0 0 0/.22), 0 12px 28px rgb(0 0 0/.4)`;
+        ms.translate = `calc(-50% + ${(nudge / zs).toFixed(1)}px) -50%`;
+        ms.scale = zs.toFixed(4);
+        // the words go up and out of focus as the app comes into it
+        const bo = u(k, 0, .3);
+        f.bub.style.opacity = (1 - bo).toFixed(3);
+        f.bub.style.filter = bo > .01 ? `blur(${(bo * 3).toFixed(2)}px)` : 'none';
+        f.bub.style.translate = `-50% calc(-50% - ${(bo * 10).toFixed(1)}px)`;
+        // folding, the whole card shrinks into its own icon in the corner as it goes
+        const ai = u(k, .2, .65), ao = u(k, 1, 1.45), fz = 2 * (1 - ai) + 2.5 * ao;
+        f.app.style.filter = fz > .02 ? `blur(${fz.toFixed(2)}px)` : 'none';
+        f.app.style.scale = lerp(1, .5, out3(e)).toFixed(4);
+        const ni = u(k, .2, .6);
+        f.name.style.opacity = (ni * (1 - ao)).toFixed(3);
+        f.name.style.translate = `0 ${((1 - ni) * 6).toFixed(1)}px`;
+        f.rows.forEach((row, n) => {
+          const ri = u(k, .32 + n * .1, .72 + n * .1);
+          row.style.opacity = (ri * (1 - ao)).toFixed(3);
+          row.style.translate = `0 ${((1 - ri) * 8).toFixed(1)}px`;
+        });
+        // the app's own icon sits in the card's corner, then grows to fill what is left of the card: its picture
+        const ts = lerp(TH, f.pw, e), ths = f.th.style;
+        ths.opacity = u(k, .3, .75).toFixed(3);
+        ths.width = ths.height = ts.toFixed(1) + 'px';
+        ths.borderRadius = lerp(8, f.pw * .3, e).toFixed(1) + 'px';
+        ths.fontSize = (ts * .545).toFixed(1) + 'px';
+        ths.translate = `calc(-50% + ${lerp(25 - w / 2, 0, e).toFixed(1)}px) calc(-50% + ${lerp(25 - h / 2, 0, e).toFixed(1)}px)`;
+      }
+      // the icon gives a little nod as it sends them out, and another as it takes them back
+      tilt.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      tilt.style.scale = (1 + .035 * push + .03 * pull).toFixed(4);
+      glare.style.transform = `translate3d(${(-12 + ry * 1.5).toFixed(2)}%,${(-14 - rx * 1.5).toFixed(2)}%,0)`;
+      irid.style.transform = `translate3d(${(ry * 1.2 - rx * .6).toFixed(2)}%,0,0)`;
+    };
+
+    measure(); frame(0, 0, !render);
+    addEventListener('resize', measure);
+    hero.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = hero.getBoundingClientRect();
+      pt = {x: (e.clientX - r.left) / r.width - .5, y: (e.clientY - r.top) / r.height - .5};
+    }, {passive: true});
+    hero.addEventListener('pointerleave', () => { pt = null; });
+    window.heroSeek = t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; }); frame(t, 0, false); };
+    window.heroDur = C;
+    window.heroReady = true;
+
+    // Runs only while the hero is on screen; the clock picks up where it left off.
+    if (!render) go = () => {
+      let clock = 0, last = performance.now(), on = false, seen = false;
+      const tick = now => {
+        if (!seen) { on = false; return; }
+        const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt;
+        frame(clock, dt, true);
+        requestAnimationFrame(tick);
+      };
+      new IntersectionObserver(([e]) => {
+        seen = e.isIntersecting;
+        if (seen && !on) { on = true; last = performance.now(); requestAnimationFrame(tick); }
+      }).observe(hero);
+    };
+  } else hero.classList.add('still');
+
+  // As the page moves: the hero sinks back, the lines drift against the page, and the foil's rainbow and
+  // glint slide over its creases (on a computer, with the mouse too), a touch behind, like a sheet with weight.
+  if (!reduce && !render) {
+    const says = [...document.querySelectorAll('.say')];
+    const holo = document.querySelector('.sheet .holo'), glint = document.querySelector('.sheet .glint');
+    const BAND = 800 / Math.sin(105 * Math.PI / 180);   // how far across the rainbow goes before it repeats
+    let raf = 0, px = 0, pxS = 0, yS = scrollY;
+    const step = () => {
+      raf = 0;
+      const y = scrollY, vh = innerHeight, big = desk.matches;
+      yS += (y - yS) * .12; pxS += (px - pxS) * .08;
+      if (big) {
+        const p = clamp(y / (vh * .9));
+        stage.style.transform = p ? `translate3d(0,${(p * vh * .12).toFixed(1)}px,0) scale(${(1 - p * .06).toFixed(4)})` : '';
+        stage.style.opacity = p ? (1 - p * .8).toFixed(3) : '';
+      }
+      const rs = says.map(s => s.getBoundingClientRect());
+      rs.forEach((r, i) => {
+        if (r.bottom < -vh || r.top > 2 * vh) return;
+        const d = (r.top + r.height / 2 - vh / 2) / vh;
+        says[i].firstElementChild.style.translate = `0 ${(-d * (big ? 56 : 28)).toFixed(1)}px`;
+      });
+      const t = yS / vh, slide = t * 420 + pxS * 300;
+      holo.style.transform = `translate3d(${(-(((slide % BAND) + BAND) % BAND)).toFixed(1)}px,0,0)`;
+      glint.style.transform = `translate3d(${((.5 + .5 * Math.sin(t * 1.1 + pxS * 1.5)) * 136).toFixed(2)}vw,0,0) skewX(-16deg)`;
+      if (Math.abs(y - yS) > .4 || Math.abs(px - pxS) > .0005) raf = requestAnimationFrame(step);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+    addEventListener('scroll', kick, {passive: true});
+    addEventListener('resize', kick);
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { px = e.clientX / innerWidth - .5; kick(); } }, {passive: true});
+    kick();
+  }
+})();
 </script>
 </body>
 </html>
