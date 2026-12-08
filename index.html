@@ -1,241 +1,307 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; font-src 'self'; script-src 'sha256-oEoy8fxi2a8l94VcxmdRGE3MCil0uFfUREf/TikhL+g='; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<title>Your area is full of secrets · GoBe</title>
-<meta name="description" content="GoBe is the social network on a map. Walk to unwrap what people left round here, find free treats near you, keep what you find and gift it to friends. Free on iPhone.">
-<meta property="og:site_name" content="GoBe">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Your area is full of secrets · GoBe">
-<meta property="og:description" content="GoBe is the social network on a map. Walk to unwrap what people left round here, find free treats near you, keep what you find and gift it to friends. Free on iPhone.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoBe · Build YOUR internet</title>
+<meta name="description" content="Turn your group chat into your app. Type @GoBe and it builds it: plans, polls, rotas and games. Free on the App Store.">
+<meta name="theme-color" content="#0b0c11">
+<meta property="og:title" content="GoBe · Build YOUR internet">
+<meta property="og:description" content="Turn your group chat into your app. Make your own profile page.">
 <meta property="og:image" content="https://gobeapp.co.uk/assets/icon.png">
+<meta property="og:url" content="https://gobeapp.co.uk/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="256x256" href="assets/icon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css">
-<script>(function(){
-  var c = new URLSearchParams(location.search).get('invite');
-  if (c && /^[A-Za-z0-9]{4,12}$/.test(c)) {
-    location.replace('/f/?c=' + encodeURIComponent(c.toUpperCase()));
-  }
-})();</script>
+<link rel="icon" type="image/png" href="/assets/home/icon-180.png">
+<link rel="apple-touch-icon" href="/assets/home/icon-180.png">
+<style>
+:root{--night:#0b0c11;--lime:#bceb55;--biro:#2331b8;--ink:#111114}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* the one button */
+.get{display:inline-block;padding:16px 28px;border-radius:999px;background:#fff;color:var(--ink);font:700 18px/1 Arial,Helvetica,sans-serif;
+  text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25);transition:transform .15s ease}
+.get:hover{transform:translateY(-2px)}
+.get:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+
+/* the bar that comes in once you scroll past the icon */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(18px,4vw,40px);background:var(--night);
+  opacity:0;transform:translateY(-100%);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.bar.on{opacity:1;transform:none;pointer-events:auto}
+.bar img{height:44px;display:block}
+.bar .get{padding:12px 20px;font-size:15px}
+
+/* 1. the icon on the night field, with the apps people made floating round it */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 55%,#191a23 0%,#0b0c11 62%)}
+.hero .mark{position:absolute;top:clamp(22px,5vh,48px);left:50%;transform:translateX(-50%);height:clamp(54px,8vh,78px)}
+.hero .center{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,5vh,44px);padding-top:4vh}
+.icon{width:clamp(190px,30vw,300px);aspect-ratio:1;border-radius:22.4%;display:block;
+  box-shadow:0 0 0 1px rgba(255,255,255,.22),0 30px 60px rgba(0,0,0,.55)}
+
+/* the iridescent glow round the icon: the foil's own rainbow, turning slowly */
+.glow{position:relative;z-index:-1;isolation:isolate;display:block;line-height:0}
+.glow::before,.glow::after{content:"";position:absolute;z-index:-1;border-radius:50%;
+  background:conic-gradient(#ff6fcf,#a07bff,#5fd4ff,#7dffc4,#ffd27a,#ff6fcf)}
+.glow::before{inset:-14%;filter:blur(clamp(26px,4vw,44px));opacity:.75;animation:turn 16s linear infinite}
+.glow::after{inset:-48%;filter:blur(clamp(60px,9vw,110px));opacity:.3;animation:turn 24s linear infinite reverse}
+.end .glow::before{filter:blur(22px)}
+.end .glow::after{inset:-40%;filter:blur(56px)}
+@keyframes turn{to{rotate:1turn}}
+.links{position:absolute;bottom:clamp(16px,3vh,28px);left:0;right:0;display:flex;justify-content:center;gap:clamp(22px,6vw,90px);z-index:5}
+.links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:14px}
+.links a:hover{color:#fff}
+
+/* an app's face: its picture on the foil stash */
+.face{position:absolute;width:var(--s);aspect-ratio:1;z-index:2;animation:bob var(--t,7s) ease-in-out infinite;animation-delay:var(--d,0s)}
+.face>img.st{position:absolute;inset:0;width:100%;height:100%;transform:rotate(var(--r,0deg));filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.face>span{position:absolute;inset:17%;border-radius:30%;background:var(--bg,#fff) center/92% no-repeat;
+  box-shadow:0 0 0 2px rgba(255,255,255,.95),0 1px 3px rgba(0,0,0,.3);display:grid;place-items:center;font-size:calc(var(--s) * .36)}
+.face.far{filter:blur(2px);opacity:.8}
+
+.f1{left:14%;top:22%}.f2{left:21%;top:64%}.f3{left:7%;top:46%}
+.f4{right:23%;top:18%}.f5{right:11%;top:40%}.f6{right:20%;top:66%}
+@keyframes bob{50%{transform:translateY(-14px) rotate(3deg)}}
+
+/* the burst: each face starts as a chat bubble out of the icon, grows into its app, folds into its picture, and goes back */
+.hero .center>.glow{will-change:transform}
+.morph{position:absolute;left:50%;top:50%;translate:-50% -50%;overflow:hidden;z-index:3;opacity:0;pointer-events:none;
+  font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.morph .bub,.morph .mini{position:absolute;left:50%;top:50%;translate:-50% -50%}
+.morph .bub{display:flex;align-items:baseline;gap:9px;white-space:nowrap;font-size:15px;line-height:1;letter-spacing:-.01em}
+.morph .bub b{color:var(--biro)}
+.morph .bub i{font-style:normal;font-weight:700;font-size:10px;opacity:.6}
+.morph .mini{width:176px;height:112px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;color:var(--mi,#111114)}
+.morph .mini strong{display:block;font-size:20px;line-height:1;letter-spacing:-.02em;transform:scaleX(.82);transform-origin:0 50%;white-space:nowrap}
+.morph .mini span{display:flex;justify-content:space-between;font-size:12px;padding:6px 8px;border-radius:6px;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 35%,transparent)}
+.morph .mini span em{font-style:normal;font-weight:700}
+.hero.burst .face>img.st,.hero.burst .face>span{opacity:0}
+
+/* 2. the words, big, on foil */
+.words{position:relative;clip-path:inset(0);background:#ececf1;padding:clamp(80px,14vh,160px) 0 clamp(40px,8vh,90px);overflow:hidden}
+.sheet{position:fixed;inset:0;pointer-events:none;background:url(/assets/home/foil.jpg) center/cover;filter:hue-rotate(var(--hue,0deg))}
+.sheet::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;
+  background:linear-gradient(135deg,rgba(255,255,255,0) calc(var(--glint,42%) - 22%),rgba(255,255,255,.42) var(--glint,42%),rgba(255,255,255,0) calc(var(--glint,42%) + 22%))}
+.say{position:relative;min-height:82svh;display:grid;place-items:center;padding:0 4vw}
+.big{display:grid;width:125%;margin-left:-12.5%;justify-self:start;transform:scaleX(.8);text-align:center;
+  font-size:clamp(66px,13.5vw,210px);line-height:.9;letter-spacing:-.035em;font-weight:400;margin-top:0;margin-bottom:0;
+  opacity:.25;translate:0 40px;transition:opacity .7s ease,translate .7s ease}
+.big.in{opacity:1;translate:0 0}
+.big>span{grid-area:1/1}
+.big>.soft{filter:blur(calc(1em * .05))}
+.big>.sharp{opacity:.55}
+
+/* 3. the end: get it */
+.end{isolation:isolate;background:var(--night);color:#fff;min-height:70svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  padding:80px 20px 40px;text-align:center}
+.end .icon{width:clamp(110px,14vw,150px)}
+.end p{margin:0;font-size:clamp(20px,2.4vw,26px);letter-spacing:-.01em}
+.end small{margin-top:40px;color:rgba(255,255,255,.55);font-size:13px}
+.end small a{color:rgba(255,255,255,.75);text-decoration:none;margin:0 10px}
+
+/* phones: no night hero. A slim night bar stays on top and the page opens on the words. */
+@media (max-width:767px){
+  .hero{display:none}
+  .bar{position:sticky;top:0;opacity:1;transform:none;pointer-events:auto;background:var(--night);
+    padding:max(10px,env(safe-area-inset-top)) 16px 10px;transition:none}
+  .bar img{height:38px}
+  .bar .get{padding:11px 18px;font-size:15px}
+  .words{padding-top:0}
+  .say{min-height:62svh}
+  .sheet+.say{min-height:calc(100svh - 58px);padding-bottom:5svh}
+  .big{font-size:21vw}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .face,.glow::before,.glow::after{animation:none}
+  .big{opacity:1;translate:none;transition:none}
+}
+</style>
 </head>
 <body>
-<div class="frame" aria-hidden="true"></div>
-<main class="home">
-<header class="site"><div class="bar">
-<a class="brand" href="index.html"><img src="assets/gobe-logo.png" alt="GoBe" width="520" height="231"></a>
-<nav class="top"><a href="index.html#how">How it works</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a class="get" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Get the app</a></nav>
-</div></header>
-<section class="hero" id="secrets">
-<div class="bar">
-<div class="hero-copy">
-<p class="eyebrow">The social network on a map</p>
-<h1>Your area is full of <span class="swipe">secrets</span></h1>
-<p class="whisper">walk to unwrap them</p>
-<div class="ch-body">
-<p>Notes, photos and finds are pinned to the streets round you, each one
-sealed in foil on the map. You can see they're there. You can't see what they
-say from the sofa.</p>
-<p>Press play and walk. The fog lifts behind you, and whatever you walk up to
-opens.</p>
-</div>
-<div class="btns"><a class="store" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391"><img src="assets/appstore-badge.svg" alt="Download on the App Store" width="180" height="60"></a><a class="btn" href="#tear">See how it works</a></div>
-<p class="note">Free on iPhone · Made in the UK · Ages 16+</p>
-</div>
-<div class="ch-pic hero-pic"><img src="assets/story/s1.jpg" width="880" height="1405" fetchpriority="high"
-  alt="The GoBe map of Soho, its streets dotted with sealed traces wrapped in blue, gold and pink foil"></div>
-</div>
-</section>
 
-<nav class="loop" aria-label="The GoBe loop">
-<div class="bar">
-<p class="whisper">then what?</p>
-<ol>
-<li><a href="#tear"><b>02</b>Tear open what people left</a></li>
-<li><a href="#treats"><b>03</b>Uncover treats near you</a></li>
-<li><a href="#keep"><b>04</b>Keep everything you find</a></li>
-<li><a href="#gift"><b>05</b>Gift your finds to friends</a></li>
-<li><a href="#cross"><b>06</b>Cross paths, swap gifts</a></li>
-<li><a href="#page"><b>07</b>Make your page yours</a></li>
-</ol>
-</div>
-</nav>
+<header class="bar" id="bar">
+  <img src="/assets/home/gobe-wordmark.png" alt="GoBe">
+  <a class="get" href="https://apps.apple.com/gb/app/id6779702391">Get GoBe</a>
+</header>
 
-<section class="chapter rev" id="tear">
-<div class="bar">
-<div class="ch-copy">
-<p class="ch-num">02<span>/07</span></p>
-<h2>Tear open what people <span class="swipe">left</span></h2>
-<p class="whisper">sealed till you walk up to it</p>
-<div class="ch-body">
-<p>Get close and the foil comes off. Inside is a <strong>trace</strong>: a line,
-a photo or a film someone left on that exact spot. A second-hand shop with
-everything under a tenner. The bench that gets the last of the sun.</p>
-<p>Like it, reply, or retrace it onto your own map. Then leave one of your own
-for whoever comes along next.</p>
-</div>
-</div>
-<div class="ch-pic"><img src="assets/story/s2.jpg" width="880" height="1405" loading="lazy" alt="A sealed trace torn open in GoBe, reading: Second hand shop, everything under a tenner today"></div>
-</div>
-</section>
-<section class="chapter " id="treats">
-<div class="bar">
-<div class="ch-copy">
-<p class="ch-num">03<span>/07</span></p>
-<h2>Uncover <span class="swipe">treats</span> near you</h2>
-<p class="whisper">free museums, gigs, deals &amp; more</p>
-<div class="ch-body">
-<p>Some of what's sealed out there is for you to use: a free pastry with
-your coffee, a museum that costs nothing on a Sunday, a gig round the corner,
-a deal in a shop you walk past every day.</p>
-<p>Walk up, unwrap it, and collect it at the door.</p>
-</div>
-</div>
-<div class="ch-pic"><img src="assets/story/s3.jpg" width="880" height="1405" loading="lazy" alt="An in-store offer unwrapped in GoBe: free pastry with any coffee, with a Collect it button"></div>
-</div>
-</section>
-<section class="chapter rev" id="keep">
-<div class="bar">
-<div class="ch-copy">
-<p class="ch-num">04<span>/07</span></p>
-<h2>Keep everything you <span class="swipe">find</span></h2>
-<p class="whisper">every sticker, note &amp; photo</p>
-<div class="ch-body">
-<p>Everything you open goes into your <strong>storage</strong>. Traces you
-kept, and a sticker from every kind of place you've been: the bakery, the
-park, the planetarium, the gig.</p>
-<p>It fills up the more you go out. Nobody can buy a sticker. You have to
-have been there.</p>
-</div>
-</div>
-<div class="ch-pic"><img src="assets/story/s4.jpg" width="880" height="1405" loading="lazy" alt="GoBe storage, a shelf of stickers found at real places, with a treasure chest beside it"></div>
-</div>
-</section>
-<section class="chapter " id="gift">
-<div class="bar">
-<div class="ch-copy">
-<p class="ch-num">05<span>/07</span></p>
-<h2>Gift your finds to <span class="swipe">friends</span></h2>
-<p class="whisper">up to ten things in one bag</p>
-<div class="ch-body">
-<p>Pick things from your storage, a trace, a sticker, an offer, and put
-them in a <strong>gift bag</strong>. Seal it and send it to a friend.</p>
-<p>Not on GoBe yet? Send the gift by text. It waits for them, still sealed,
-for thirty days.</p>
-</div>
-</div>
-<div class="ch-pic"><img src="assets/story/s5.jpg" width="880" height="1405" loading="lazy" alt="Packing a gift bag for a friend in GoBe, ten finds in the bag and a sealed foil parcel beside it"></div>
-</div>
-</section>
-<section class="chapter rev" id="cross">
-<div class="bar">
-<div class="ch-copy">
-<p class="ch-num">06<span>/07</span></p>
-<h2>Cross paths, <span class="swipe">swap</span> gifts</h2>
-<p class="whisper">pass someone out walking: you each get one</p>
-<div class="ch-body">
-<p>Out on a walk at the same time as someone, a street apart? You've
-<strong>crossed</strong>. You each find the other in your drawer, face and name
-and nothing else, and a gift to open.</p>
-<p>It's off until you turn it on, it only happens while you're walking, and
-GoBe never says where or when.</p>
-</div>
-</div>
-<div class="ch-pic"><img src="assets/story/s6.jpg" width="880" height="1405" loading="lazy" alt="A gift from someone you crossed paths with in GoBe, a foil parcel waiting to be opened"></div>
-</div>
-</section>
-<section class="chapter " id="page">
-<div class="bar">
-<div class="ch-copy">
-<p class="ch-num">07<span>/07</span></p>
-<h2>Make your page <span class="swipe">yours</span></h2>
-<p class="whisper">deck it out with things you find</p>
-<div class="ch-body">
-<p>Your page is a scrapbook of where you've been. Pick a look, pin a trace
-you love, add GIFs, and stick on the stickers you found.</p>
-<p>Every page is different, because nobody walked your walks.</p>
-</div>
-</div>
-<div class="ch-pic"><img src="assets/story/s7.jpg" width="880" height="1405" loading="lazy" alt="Three GoBe profile pages fanned out, the front one decorated with a pinned trace, GIFs and found stickers"></div>
-</div>
-</section>
+<main>
+  <section class="hero" id="top">
+    <img class="mark" src="/assets/home/gobe-wordmark.png" alt="GoBe">
 
-<section class="band privacy" id="privacy">
-<div class="bar two">
-<div>
-<p class="eyebrow">Privacy</p>
-<h2>Your exact location stays <span class="swipe">off</span> the map.</h2>
-<p class="lede">A map of real places has to keep people safe at them. Here's how GoBe does it.</p>
-</div>
-<div class="sheet">
-<p>Traces are saved to a rough spot on a grid about thirty metres across. The exact point is
-never stored, on your phone or on our servers.</p>
-<p>Your walks stay private to you. Crossing paths is off until you turn it on, and works
-from a block about a hundred metres across, never a point.</p>
-<p>Mark home, work or anywhere else as protected and GoBe keeps traces out of it and goes
-quiet inside it. Protected areas stay on your phone.</p>
-<p>GoBe is free, carries no ads and never sells your data. The detail is in the
-<a href="privacy.html">Privacy Policy</a>.</p>
-</div>
-</div>
-<div class="bar">
-<div class="values">
-<div class="value"><div class="vtitle">Free</div><p>Nothing to pay and no ads.</p></div>
-<div class="value"><div class="vtitle">Your data is yours</div><p>We never sell it. Delete your account and everything in it whenever you like.</p></div>
-<div class="value"><div class="vtitle">Made in the UK</div><p>An independent app, made in Britain.</p></div>
-<div class="value"><div class="vtitle">16 and over</div><p>Younger users start on stricter privacy settings.</p></div>
-</div>
-</div>
-</section>
+    <!-- apps groups made, each with its own picture on the foil stash -->
+    <div class="face f1" style="--s:clamp(64px,8vw,104px);--r:90deg;--t:8s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#3d8b4b url(/assets/home/stickers/soccer.png)"></span></div>
+    <div class="face f2 far" style="--s:clamp(50px,6vw,82px);--r:180deg;--t:9s;--d:-2s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#ffd6e6 url(/assets/home/stickers/restaurant-2.png)"></span></div>
+    <div class="face f3" style="--s:clamp(58px,7vw,92px);--r:270deg;--t:7s;--d:-4s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#fff">🐸</span></div>
+    <div class="face f4 far" style="--s:clamp(52px,6vw,84px);--r:0deg;--t:8.5s;--d:-1s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#fff">🍋</span></div>
+    <div class="face f5" style="--s:clamp(66px,8.5vw,110px);--r:180deg;--t:7.5s;--d:-3s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#2a1747 url(/assets/home/stickers/theatre.png)"></span></div>
+    <div class="face f6" style="--s:clamp(54px,6.5vw,88px);--r:90deg;--t:9.5s;--d:-5s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#fff">🎉</span></div>
 
-<section class="band tight brief" id="about">
-<div class="bar">
-<div class="win">
-<div class="win-bar"><span>about-gobe.txt</span><i></i><i></i><i></i></div>
-<div class="win-body">
-<p class="eyebrow">For investors, partners and press</p>
-<h2>The short version.</h2>
-<p>Social networks got very good at keeping people on their phones. GoBe is built to get them
-out of the house. You post by standing somewhere, what you can open depends on where you are,
-and the app is working when somebody goes out.</p>
-<p>The map is the moat. It's filled in street by street by the people who walk them, it can't
-be copied into another city, and every trace, treat and find makes it more worth walking for
-everyone nearby. GoBe grows the way a place does, one street at a time.</p>
-<div class="facts">
-<div class="fact"><div class="k">Status</div><div class="v">Live on the App Store, free, iPhone</div></div>
-<div class="fact"><div class="k">Category</div><div class="v">Social networking, location first</div></div>
-<div class="fact"><div class="k">Availability</div><div class="v">United Kingdom, English (U.K.)</div></div>
-<div class="fact"><div class="k">Audience</div><div class="v">Ages 16 and over</div></div>
-<div class="fact"><div class="k">Business model</div><div class="v">No advertising, and no sale of user data</div></div>
-<div class="fact"><div class="k">Operator</div><div class="v">Independent, UK sole trader, London</div></div>
-</div>
-<p class="note">Investors, partners and press: <a href="mailto:contact@gobeapp.co.uk">contact@gobeapp.co.uk</a></p>
-</div>
-</div>
-</div>
-</section>
+    <div class="center">
+      <span class="glow"><img class="icon" src="/assets/home/icon.jpg" alt="The GoBe app icon"></span>
+      <a class="get" href="https://apps.apple.com/gb/app/id6779702391">Get GoBe</a>
+    </div>
 
-<section class="closer">
-<div class="bar">
-<img class="icon" src="assets/icon-rounded.png" alt="" width="240" height="240">
-<h2>Go and find <span class="swipe">something</span>.</h2>
-<p class="whisper">it's round the corner. probably.</p>
-<p class="lede">GoBe is free on the App Store for iPhone.</p>
-<div class="btns"><a class="store" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391"><img src="assets/appstore-badge.svg" alt="Download on the App Store" width="180" height="60"></a><a class="btn" href="support.html">Support</a></div>
-</div>
-</section>
+    <nav class="links" aria-label="More">
+      <a href="/support">support</a>
+      <a href="/privacy">privacy</a>
+      <a href="/terms">terms</a>
+    </nav>
+  </section>
 
+  <section class="words" id="words">
+    <div class="sheet" aria-hidden="true"></div>
+    <div class="say"><h1 class="big"><span class="soft">Build YOUR internet.</span><span class="sharp" aria-hidden="true">Build YOUR internet.</span></h1></div>
+    <div class="say"><h2 class="big"><span class="soft">Turn your group chat into your app.</span><span class="sharp" aria-hidden="true">Turn your group chat into your app.</span></h2></div>
+    <div class="say"><h2 class="big"><span class="soft">Make your own profile page.</span><span class="sharp" aria-hidden="true">Make your own profile page.</span></h2></div>
+    <div class="say" id="last"><h2 class="big"><span class="soft">Connect instead of consume.</span><span class="sharp" aria-hidden="true">Connect instead of consume.</span></h2></div>
+  </section>
+
+  <section class="end" id="end">
+    <span class="glow"><img class="icon" src="/assets/home/icon.jpg" alt=""></span>
+    <p>Free on the App Store.</p>
+    <a class="get" href="https://apps.apple.com/gb/app/id6779702391">Get GoBe</a>
+    <small>© 2026 GoBe<br><br><a href="/support">support</a><a href="/privacy">privacy</a><a href="/terms">terms</a></small>
+  </section>
 </main>
-<footer class="site"><div class="bar">
-<p>GoBe is operated by Hamed Bakayoko, sole trader trading as GoBe, 124 City Road, London EC1V 2NX, United Kingdom.
-Contact: <a href="mailto:contact@gobeapp.co.uk">contact@gobeapp.co.uk</a> · Governing law: England &amp; Wales.</p>
-<nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav>
-</div></footer>
+
+<script>
+// The bar comes in once the big icon has scrolled away; each line comes into focus as it arrives.
+const bar = document.getElementById('bar');
+new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting), {threshold: 0.15})
+  .observe(document.querySelector('.hero .icon'));
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold: 0.35});
+document.querySelectorAll('.big').forEach(el => io.observe(el));
+
+// The burst (computers only, and only with motion on). Each face around the icon is a thing a group asked
+// GoBe for: it comes out of the icon as the chat bubble that asked, grows into the app, folds into its
+// picture and floats; then it rewinds and goes back into the icon, and it all starts again.
+// ?render holds it still and lets heroSeek(t) set the time, for rendering a video.
+(() => {
+  const hero = document.querySelector('.hero');
+  const render = location.search.includes('render');
+  if (!render && (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(min-width:768px)').matches)) return;
+  const ASKS = [
+    {ask: 'make us a league', name: "Chat League '27", rows: [['Managers', '6'], ['Draft night', 'Sat 7pm']], bg: '#3d8b4b', ink: '#fff'},
+    {ask: 'where are we eating fri', name: 'Friday Dinner', rows: [['Dishoom', '4 votes'], ['Padella', '3 votes']], bg: '#ffd6e6'},
+    {ask: 'make a liar game', name: 'Liar Liar', rows: [['Round', '2 of 5'], ['Lying', 'one of you']], bg: '#c9f0d2'},
+    {ask: 'a rota for the flat', name: 'Flat 4B Rota', rows: [['Bins', 'sami'], ['Hoover', 'dan']], bg: '#fff3b8'},
+    {ask: "who's in for the play", name: "Who's In", rows: [['Thursday', '5 in'], ['Tickets', '£22']], bg: '#2a1747', ink: '#fff'},
+    {ask: "plan jo's birthday", name: "jo's 30th", rows: [['Saturday', '9pm'], ['Bring', 'the cake']], bg: '#ffe0c2'},
+  ];
+  const C = 12.4, GAP = .13;                       // one loop, and the gap between faces
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const u = (t, a, b) => clamp((t - a) / (b - a));
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const out3 = x => 1 - Math.pow(1 - x, 3);
+  const back = (x, s = 1.7) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, x) => 'rgb(' + a.map((v, i) => Math.round(lerp(v, b[i], x))).join(',') + ')';
+  const BUB = hex('#fbfcfd'), BIRO = hex('#2331b8'), WHITE = [255, 255, 255];
+  const glow = hero.querySelector('.center>.glow');
+
+  const faces = [...hero.querySelectorAll('.face')].map((el, i) => {
+    const a = ASKS[i % ASKS.length];
+    const m = document.createElement('div');
+    m.className = 'morph';
+    m.innerHTML = `<div class="bub"><span><b>@GoBe</b> ${a.ask}</span><i>19:4${i}</i></div>` +
+      `<div class="mini" style="--mi:${a.ink || '#111114'}"><strong>${a.name}</strong>` +
+      a.rows.map(([k, v]) => `<span>${k}<em>${v}</em></span>`).join('') + '</div>';
+    el.append(m);
+    const face = el.querySelector(':scope>span');
+    const bgc = getComputedStyle(face).backgroundColor.match(/\d+/g).slice(0, 3).map(Number);
+    return {el, m, bub: m.querySelector('.bub'), mini: m.querySelector('.mini'), rows: [...m.querySelectorAll('.mini>*')],
+      st: el.querySelector('img.st'), face, far: el.classList.contains('far'), card: hex(a.bg), icon: bgc, i};
+  });
+  hero.classList.add('burst');
+
+  let W = 0, home = {x: 0, y: 0};
+  const measure = () => {
+    const hr = hero.getBoundingClientRect(), ir = hero.querySelector('.hero .icon').getBoundingClientRect();
+    W = hr.width; home = {x: ir.left - hr.left + ir.width / 2, y: ir.top - hr.top + ir.height / 2};
+    for (const f of faces) {
+      f.s = f.el.offsetWidth;
+      f.x = f.el.offsetLeft + f.s / 2; f.y = f.el.offsetTop + f.s / 2;
+      f.b = {w: f.bub.offsetWidth + 30, h: 34};
+    }
+  };
+  // the shape between bubble (k 0), app (1) and picture (2)
+  const shape = (f, k) => {
+    const M = {w: 176, h: 112}, I = {w: f.s * .66, h: f.s * .66};
+    if (k <= 1) { const e = inOut(k); return {w: lerp(f.b.w, M.w, e), h: lerp(f.b.h, M.h, e), r: lerp(17, 15, e),
+      bg: mix(BUB, f.card, e), ring: mix(BIRO, WHITE, u(k, 0, .4)), rw: 2}; }
+    const e = inOut(k - 1);
+    return {w: lerp(M.w, I.w, e), h: lerp(M.h, I.h, e), r: lerp(15, I.w * .3, e), bg: mix(f.card, f.icon, e), ring: 'rgb(255,255,255)', rw: 2};
+  };
+
+  function seek(t) {
+    const T = ((t % C) + C) % C;
+    let pull = 0;
+    for (const f of faces) {
+      const τ = T - f.i * GAP;
+      const st = f.m.style, es = f.el.style;
+      if (τ < 0 || τ > 11.6) { st.opacity = 0; f.st.style.opacity = f.face.style.opacity = 0; es.translate = `${home.x - f.x}px ${home.y - f.y}px`; continue; }
+      // out of the icon, and back into it
+      const go = back(u(τ, 0, .75), 1.2), ret = inOut(u(τ, 10.75, 11.4));
+      const p = τ < 7 ? go : 1 - ret;
+      const sc = τ < 7 ? lerp(.3, 1, out3(u(τ, 0, .6))) : lerp(1, .25, ret);
+      es.translate = `${(home.x - f.x) * (1 - p)}px ${(home.y - f.y) * (1 - p)}px`;
+      pull = Math.max(pull, u(τ, 11.2, 11.4) * (1 - u(τ, 11.4, 11.6)));
+      // bubble -> app -> picture, and rewound
+      const k = τ < 7 ? 1 * inOut(u(τ, 2.2, 2.85)) + inOut(u(τ, 4.4, 5.0))
+                      : 2 - inOut(u(τ, 9.9, 10.3)) - inOut(u(τ, 10.3, 10.75));
+      const pic = τ < 7 ? u(τ, 4.85, 5.0) : 1 - u(τ, 9.9, 9.98);
+      const sh = shape(f, Math.min(k, 2));
+      // keep the bubble and the app inside the hero
+      const cx = f.x + (home.x - f.x) * (1 - p), half = sh.w / 2;
+      const nudge = Math.max(0, 14 + half - cx) - Math.max(0, cx + half - (W - 14));
+      st.width = sh.w + 'px'; st.height = sh.h + 'px'; st.borderRadius = sh.r + 'px'; st.background = sh.bg;
+      st.boxShadow = `inset 0 0 0 ${sh.rw}px ${sh.ring}, 0 6px 14px rgba(0,0,0,.35)`;
+      st.translate = `calc(-50% + ${nudge * (1 - u(k, 1.2, 1.9))}px) -50%`;
+      st.scale = sc;
+      st.opacity = out3(u(τ, 0, .15)) * (1 - pic) * (1 - u(τ, 11.35, 11.5));
+      f.bub.style.opacity = 1 - u(k, 0, .35);
+      f.rows.forEach((r, j) => { const q = u(k, .45 + j * .12, .85 + j * .12) * (1 - u(k, 1, 1.35)); r.style.opacity = q; r.style.translate = `0 ${(1 - q) * 8}px`; });
+      // the picture on its stash
+      const pop = τ < 7 ? back(u(τ, 4.8, 5.25), 2) : 1 - inOut(u(τ, 9.9, 10.1));
+      f.face.style.opacity = pic; f.st.style.opacity = pic;
+      f.st.style.scale = Math.max(0, pop);
+      // the far ones are sharp while they are words, soft once they are pictures
+      if (f.far) es.filter = `blur(${2 * u(k, 1.6, 2)}px)`;
+    }
+    // the icon takes them back with a little nod, and pushes them out with another
+    const push = u(T, 0, .12) * (1 - u(T, .12, .45));
+    glow.style.scale = 1 + .035 * pull + .03 * push;
+  }
+  window.heroSeek = t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; }); seek(t); };
+  window.heroDur = C;
+  measure(); seek(0);
+  addEventListener('resize', measure);
+  if (!render) { const t0 = performance.now(); const tick = now => { seek((now - t0) / 1000); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+  window.heroReady = true;
+})();
+
+// The foil's rainbow slides as the page moves (and, on a computer, with the mouse),
+// the way it does in the app when you tilt the phone.
+const sheet = document.querySelector('.sheet');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let mx = 0, queued = false;
+  const light = () => {
+    queued = false;
+    const t = scrollY / innerHeight;
+    sheet.style.setProperty('--hue', (t * 30 + mx * 40).toFixed(1) + 'deg');
+    sheet.style.setProperty('--glint', (42 + Math.sin(t * 1.3) * 22 + mx * 12).toFixed(1) + '%');
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(light); } };
+  addEventListener('scroll', ask, {passive: true});
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; ask(); } }, {passive: true});
+  light();
+}
+</script>
 </body>
 </html>

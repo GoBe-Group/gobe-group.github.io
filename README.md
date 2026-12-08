@@ -13,7 +13,11 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
 - `privacy.html` — Privacy Policy (App Store "Privacy Policy URL")
 - `terms.html` — Terms of Service
 - `support.html` — Support & contact (App Store "Support URL")
-- `index.html` — landing page, in the 1.5 look: the page is paper, the
+- `index.html` — landing page. Since 8 Dec 2026 it is the "Build YOUR
+  internet" site, written by hand in the GoBe app repo
+  (`marketing/build-your-internet-2026-12-07/site-simple`) and copied here,
+  with its pictures in `assets/home/`. `build.py` no longer writes it. The
+  1.5 landing page it replaced was, in the 1.5 look: the page is paper, the
   iridescent foil is the fog (the screen wrapped round everyday life), torn
   wherever the page says "go outside", with a biro line round the window as the
   app draws round its pages. Martian Mono headings, Avenir body, Caveat for the

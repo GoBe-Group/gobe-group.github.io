@@ -823,12 +823,10 @@ HOME_CSP = (
     "script-src 'sha256-{hash}'; base-uri 'none'; form-action 'none'"
 ).format(hash=base64.b64encode(hashlib.sha256(HOME_JS.encode("utf-8")).digest()).decode())
 
-(HERE / "index.html").write_text(
-    page(HOME_TITLE, home, "index.html", "home", description=HOME_DESC,
-         csp=HOME_CSP, head=f"<script>{HOME_JS}</script>\n"),
-    encoding="utf-8",
-)
-print("wrote index.html")
+# index.html is no longer built here. Since 8 Dec 2026 the home page is the
+# "Build YOUR internet" site, written by hand in the GoBe app repo
+# (marketing/build-your-internet-2026-12-07/site-simple) and copied in with its
+# pictures under assets/home/. The old 1.5 home above is kept for reference.
 
 # --- Profile handoff (/u/) ---
 # Where a shared profile link lands when iOS didn't hand it to the app. Ideally
