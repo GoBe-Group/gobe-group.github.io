@@ -15,7 +15,11 @@
 <link rel="icon" type="image/png" href="/assets/home/icon-180.png">
 <link rel="apple-touch-icon" href="/assets/home/icon-180.png">
 <style>
-:root{--night:#0b0c11;--lime:#bceb55;--biro:#2331b8;--ink:#111114}
+:root{--night:#0b0c11;--lime:#bceb55;--biro:#2331b8;--ink:#111114;
+  /* night to clear, eased in and out, so a fade never shows a line where it stops */
+  --scrim:rgb(11 12 17/1) 0%,rgb(11 12 17/.987) 8.1%,rgb(11 12 17/.951) 15.5%,rgb(11 12 17/.896) 22.5%,rgb(11 12 17/.825) 29%,
+    rgb(11 12 17/.741) 35.3%,rgb(11 12 17/.648) 41.2%,rgb(11 12 17/.55) 47.1%,rgb(11 12 17/.45) 52.9%,rgb(11 12 17/.352) 58.8%,
+    rgb(11 12 17/.259) 64.7%,rgb(11 12 17/.175) 71%,rgb(11 12 17/.104) 77.5%,rgb(11 12 17/.049) 84.5%,rgb(11 12 17/.013) 91.9%,rgb(11 12 17/0) 100%}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
@@ -31,6 +35,7 @@ a{color:inherit}
 .bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(18px,4vw,40px);background:var(--night);
   opacity:0;transform:translateY(-100%);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
 .bar.on{opacity:1;transform:none;pointer-events:auto}
+.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:clamp(28px,6vh,56px);pointer-events:none;background:linear-gradient(to bottom,var(--scrim))}
 .bar img{height:44px;display:block}
 .bar .get{padding:12px 20px;font-size:15px}
 
@@ -82,7 +87,15 @@ a{color:inherit}
 .hero.burst .face>img.st,.hero.burst .face>span{opacity:0}
 
 /* 2. the words, big, on foil */
-.words{position:relative;clip-path:inset(0);background:#ececf1;padding:clamp(80px,14vh,160px) 0 clamp(40px,8vh,90px);overflow:hidden}
+.words{--fade:clamp(220px,42vh,460px);position:relative;clip-path:inset(0);background:#ececf1;
+  padding:clamp(120px,20vh,220px) 0 calc(var(--fade) * .72);overflow:hidden}
+/* long, eased fades where the foil meets the night above and below it, instead of hard edges */
+.words::before,.words::after{content:"";position:absolute;left:0;right:0;height:var(--fade);z-index:1;pointer-events:none}
+.words::before{top:0;background:linear-gradient(to bottom,var(--scrim))}
+.words::after{bottom:0;background:linear-gradient(to top,var(--scrim))}
+/* the night above and below lap 3px over the foil's edges: the fixed foil is clipped a whisker wider than
+   the fades when an edge lands between pixels, which left a hairline of foil showing */
+.hero{z-index:2;margin-bottom:-3px}
 .sheet{position:fixed;inset:0;pointer-events:none;background:url(/assets/home/foil.jpg) center/cover;filter:hue-rotate(var(--hue,0deg))}
 .sheet::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;
   background:linear-gradient(135deg,rgba(255,255,255,0) calc(var(--glint,42%) - 22%),rgba(255,255,255,.42) var(--glint,42%),rgba(255,255,255,0) calc(var(--glint,42%) + 22%))}
@@ -96,7 +109,7 @@ a{color:inherit}
 .big>.sharp{opacity:.55}
 
 /* 3. the end: get it */
-.end{isolation:isolate;background:var(--night);color:#fff;min-height:70svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+.end{position:relative;margin-top:-3px;isolation:isolate;background:var(--night);color:#fff;min-height:70svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
   padding:80px 20px 40px;text-align:center}
 .end .icon{width:clamp(110px,14vw,150px)}
 .end p{margin:0;font-size:clamp(20px,2.4vw,26px);letter-spacing:-.01em}
@@ -110,7 +123,7 @@ a{color:inherit}
     padding:max(10px,env(safe-area-inset-top)) 16px 10px;transition:none}
   .bar img{height:38px}
   .bar .get{padding:11px 18px;font-size:15px}
-  .words{padding-top:0}
+  .words{--fade:clamp(140px,26svh,240px);padding-top:0}
   .say{min-height:62svh}
   .sheet+.say{min-height:calc(100svh - 58px);padding-bottom:5svh}
   .big{font-size:21vw}
