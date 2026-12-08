@@ -36,13 +36,13 @@ a{color:inherit}
   opacity:0;transform:translateY(-100%);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
 .bar.on{opacity:1;transform:none;pointer-events:auto}
 .bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:clamp(28px,6vh,56px);pointer-events:none;background:linear-gradient(to bottom,var(--scrim))}
-.bar img{height:44px;display:block}
+.logo{display:block;color:#fff;font:700 34px/1 Arial,Helvetica,sans-serif;letter-spacing:-.045em;transform:scaleX(.82);transform-origin:0 50%;text-decoration:none}
 .bar .get{padding:12px 20px;font-size:15px}
 
 /* 1. the icon on the night field, with the apps people made floating round it */
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;
   background:radial-gradient(ellipse at 50% 55%,#191a23 0%,#0b0c11 62%)}
-.hero .mark{position:absolute;top:clamp(22px,5vh,48px);left:50%;transform:translateX(-50%);height:clamp(54px,8vh,78px)}
+.hero .mark{position:absolute;top:clamp(22px,5vh,48px);left:50%;translate:-50% 0;transform:scaleX(.82);transform-origin:50% 50%;font-size:clamp(40px,6vh,58px)}
 .hero .center{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,5vh,44px);padding-top:4vh}
 .icon{width:clamp(190px,30vw,300px);aspect-ratio:1;border-radius:22.4%;display:block;
   box-shadow:0 0 0 1px rgba(255,255,255,.22),0 30px 60px rgba(0,0,0,.55)}
@@ -121,7 +121,7 @@ a{color:inherit}
   .hero{display:none}
   .bar{position:sticky;top:0;opacity:1;transform:none;pointer-events:auto;background:var(--night);
     padding:max(10px,env(safe-area-inset-top)) 16px 10px;transition:none}
-  .bar img{height:38px}
+  .logo{font-size:30px}
   .bar .get{padding:11px 18px;font-size:15px}
   .words{--fade:clamp(140px,26svh,240px);padding-top:0}
   .say{min-height:62svh}
@@ -138,13 +138,13 @@ a{color:inherit}
 <body>
 
 <header class="bar" id="bar">
-  <img src="/assets/home/gobe-wordmark.png" alt="GoBe">
+  <a class="logo" href="#top">GoBe</a>
   <a class="get" href="https://apps.apple.com/gb/app/id6779702391">Get GoBe</a>
 </header>
 
 <main>
   <section class="hero" id="top">
-    <img class="mark" src="/assets/home/gobe-wordmark.png" alt="GoBe">
+    <span class="logo mark">GoBe</span>
 
     <!-- apps groups made, each with its own picture on the foil stash -->
     <div class="face f1" style="--s:clamp(64px,8vw,104px);--r:90deg;--t:8s" aria-hidden="true"><img class="st" src="/assets/home/stash.png" alt=""><span style="--bg:#3d8b4b url(/assets/home/stickers/soccer.png)"></span></div>
