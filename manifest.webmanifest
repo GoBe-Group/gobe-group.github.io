@@ -2,7 +2,7 @@
   "name": "GoBe",
   "short_name": "GoBe",
   "description": "Turn your group chat into an app.",
-  "start_url": "/apps",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0c11",
   "theme_color": "#0b0c11",
