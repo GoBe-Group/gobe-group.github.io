@@ -2,11 +2,19 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "gobe",
   "compatibility_date": "2026-07-27",
+  "routes": [
+    { "pattern": "gobeapp.co.uk", "custom_domain": true },
+    { "pattern": "www.gobeapp.co.uk", "custom_domain": true },
+    { "pattern": "app.gobeapp.co.uk", "custom_domain": true }
+  ],
+  "main": "routing.mjs",
   "observability": {
     "enabled": true
   },
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/"],
     // Unmatched paths get 404.html rather than Cloudflare's bare "not found".
     // That page also rescues the old pretty profile links (/u/ada), which have
     // no file behind them, by sending them to /u/?h=ada.
