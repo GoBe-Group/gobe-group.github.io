@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build GoBe's public legal/support site from the source markdown.
+"""Refresh GoBe's legal documents from Markdown and build link handoffs.
 
 Run:  python3 build.py
-Outputs: index.html, privacy.html, terms.html, support.html, t/index.html,
+Outputs: privacy.html, terms.html, t/index.html,
          assets/style.css, assets/grain.svg, .well-known/security.txt, .nojekyll
 
 Security posture (static site, so hardened at the document level):
@@ -10,7 +10,7 @@ Security posture (static site, so hardened at the document level):
     and subset; no Google Fonts, no CDN, no analytics — nothing that could leak a
     visitor's IP or inject code. Especially important on a Privacy Policy page.
   - Strict Content-Security-Policy meta: default-src 'none', only same-origin
-    styles/fonts/images, no scripts, no framing of others, locked base-uri.
+    assets including the document index script, no framing of others, locked base-uri.
   - Referrer-Policy: no-referrer.
   - CSS is external (no inline <style>/style=) so the CSP needs no 'unsafe-inline'.
   - HTTPS is enforced at the GitHub Pages level (see repo Pages settings).
@@ -502,10 +502,38 @@ def md_to_html(md):
     return "\n".join(out)
 
 
-def build_legal(src, title, slug, active):
+def build_legal(src, title, slug):
+    """Refresh the published text and index without replacing the site layout."""
     md = (HERE / src).read_text(encoding="utf-8")
-    body = f'<h1>{title}</h1>\n{md_to_html(md)}'
-    (HERE / slug).write_text(page(title, body, active), encoding="utf-8")
+    rendered = md_to_html(md)
+    target = HERE / slug
+    shell = target.read_text(encoding="utf-8")
+    stamp, *sections = rendered.split('<h2>')
+    contents, article = [], []
+    for section in sections:
+        heading, body = section.split('</h2>', 1)
+        number, name = heading.split('. ', 1)
+        if not re.fullmatch(r'\d+[a-z]?', number):
+            raise ValueError(f"Unexpected section number in {src}: {number}")
+        contents.append(f'<a href="#section-{number}"><span>{number}</span>{name}</a>')
+        body = body.strip().replace(CONTACT, f'<a href="mailto:{CONTACT}">{CONTACT}</a>')
+        article.append(
+            f'<section id="section-{number}"><h2><span>{number}.</span> {name}</h2>\n'
+            f'{body}\n</section>'
+        )
+    if not sections or not stamp.startswith('<div class="stamp">'):
+        raise ValueError(f"Check the date and headings in {src}")
+    for pattern, replacement in (
+        (r'<p class="stamp">.*?</p>', stamp.strip().replace('<div ', '<p ').replace('</div>', '</p>')),
+        (r'<div class="chapters">.*?</div>',
+         '<div class="chapters">' + '\n          '.join(contents) + '</div>'),
+        (r'<article aria-label="[^"]+">.*?</article>',
+         f'<article aria-label="{title}">' + '\n'.join(article) + '</article>'),
+    ):
+        shell, count = re.subn(pattern, lambda _: replacement, shell, flags=re.S)
+        if count != 1:
+            raise ValueError(f"Unexpected document structure in {slug}")
+    target.write_text(shell, encoding="utf-8")
     print("wrote", slug)
 
 
@@ -590,37 +618,12 @@ print("wrote assets/style.css, assets/grain.svg, .well-known/security.txt,"
       " .well-known/apple-app-site-association, .nojekyll, _headers")
 
 # --- Privacy & Terms (generated from markdown) ---
-build_legal("gobe-privacy-policy.md", "Privacy Policy", "privacy.html", "privacy.html")
-build_legal("gobe-terms-of-service.md", "Terms of Service", "terms.html", "terms.html")
+build_legal("gobe-privacy-policy.md", "Privacy Policy", "privacy.html")
+build_legal("gobe-terms-of-service.md", "Terms of Service", "terms.html")
 
-# --- Support page ---
-support = f"""<h1>Support</h1>
-<p class="lede">Help with GoBe, and how to reach a real person.</p>
-<div class="card">
-<h2>Contact</h2>
-<p>The fastest way to get help, report a problem, or ask a question is by email:</p>
-<p><a class="btn" href="mailto:{CONTACT}?subject=GoBe%20support">Email support</a></p>
-<p class="mono">{CONTACT}</p>
-<p>We aim to reply within a few days.</p>
-</div>
-<h2>Common questions</h2>
-<ul>
-<li><strong>How do I delete my account?</strong> Open the app, go to your profile, then
-Account, and choose <strong>Delete Account</strong>. This permanently removes your account,
-trails, and traces.</li>
-<li><strong>How do I control location?</strong> GoBe only records your route while you are
-actively recording a trail. You can stop a recording, or change location permission any time
-in iOS Settings &rsaquo; GoBe.</li>
-<li><strong>What are protected areas?</strong> Places you mark (home, work, the gym) that stay
-on your device only. GoBe warns you before you post a trace inside one.</li>
-<li><strong>How do I report content or a user?</strong> Use the in-app report tools, or email
-us at {CONTACT} with what the content is, where you found it, and why.</li>
-</ul>
-<h2>Legal</h2>
-<p>See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
-"""
-(HERE / "support.html").write_text(page("Support", support, "support.html"), encoding="utf-8")
-print("wrote support.html")
+# The homepage and help centre are published from GoBe/webapp/website.
+# They have their own images, navigation, styles and scripts.
+
 
 # --- Home / landing ---
 # The page tells the 1.6 loop in the order the App Store screenshots do, one
@@ -1486,32 +1489,14 @@ NOT_FOUND_JS = """(function(){
   }
 })();"""
 
-NOT_FOUND_CSP = (
-    "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; "
-    "script-src 'sha256-{hash}'; base-uri 'none'; form-action 'none'"
-).format(hash=base64.b64encode(hashlib.sha256(NOT_FOUND_JS.encode("utf-8")).digest()).decode())
-
-not_found = """<section class="handoff">
-<div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
-<p class="eyebrow">Page not found</p>
-<h1>That page isn't here.</h1>
-<p class="lede">The link may be old, or mistyped. Everything on the site is one
-tap away below.</p>
-<div class="hero-cta">
-<a class="btn" href="/index.html">Home</a>
-<a class="btn" href="/support.html">Support</a>
-</div>
-</section>
-"""
-(HERE / "404.html").write_text(
-    page(
-        "Not found",
-        not_found,
-        base="/",
-        description="That page isn't here. GoBe: leave and find traces of daily moments.",
-        csp=NOT_FOUND_CSP,
-        head=f"<script>{NOT_FOUND_JS}</script>\n",
-    ),
-    encoding="utf-8",
-)
-print("wrote 404.html")
+# Keep the site-authored 404 and update only its legacy URL handoffs.
+missing = HERE / "404.html"
+shell = missing.read_text(encoding="utf-8")
+previous = re.search(r"<script>(.*?)</script>", shell, flags=re.S).group(1)
+if previous != NOT_FOUND_JS:
+    def digest(script):
+        return base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode()
+    shell = shell.replace(digest(previous), digest(NOT_FOUND_JS))
+    shell = shell.replace(f"<script>{previous}</script>", f"<script>{NOT_FOUND_JS}</script>")
+    missing.write_text(shell, encoding="utf-8")
+    print("updated 404.html redirects")
