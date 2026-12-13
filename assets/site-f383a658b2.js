@@ -1,0 +1,199 @@
+'use strict';
+
+const one = selector => document.querySelector(selector);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const mobile = matchMedia('(max-width: 800px)');
+
+function navigation() {
+  const button = one('.menu');
+  const menu = one('#nav');
+  function toggle(expanded = false) {
+    button.hidden = !mobile.matches;
+    button.setAttribute('aria-expanded', expanded);
+    button.textContent = expanded ? 'Close' : 'Menu';
+    menu.hidden = mobile.matches && !expanded;
+  }
+  toggle();
+  mobile.addEventListener('change', () => toggle());
+  button.addEventListener('click', () => toggle(menu.hidden));
+  menu.addEventListener('click', () => toggle());
+  document.addEventListener('click', event => {
+    if (mobile.matches && !event.target.closest('header')) toggle();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches && !menu.hidden) {
+      toggle();
+      button.focus();
+    }
+  });
+}
+
+function choices(selector, change) {
+  const buttons = all(selector);
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    buttons.forEach(other => other.setAttribute('aria-pressed', button === other));
+    change(index, button);
+  }));
+}
+
+// These small examples run entirely on this page. Reopening one keeps your picks.
+function demo() {
+  const apps = [
+    { title:'Dinner club', style:'gingham', ask:'find a night we can all do dinner',
+      labels:['Thursday','Friday','Saturday'], counts:[2,4,3], hint:'Pick a day' },
+    { title:'5-a-side', style:'match', ask:'sort our team for Saturday',
+      labels:['Goalkeeper','Defender','Striker'], counts:[1,2,2], hint:'Choose a position' },
+    { title:'Star night', style:'space', ask:'make a stargazing checklist',
+      labels:['Telescope','Blankets','Hot chocolate'], hint:'What can you bring?' },
+  ];
+  const picks = [new Set(),new Set(),new Set()];
+  function show(index) {
+    const app = apps[index];
+    const pick = picks[index];
+    one('.card').className = 'card ' + app.style;
+    one('.card strong').textContent = app.title;
+    one('#ask').textContent = app.ask;
+    one('.card img').src = all('.tray img')[index].src;
+    const rows = app.labels.map((label,i) => {
+      const row = document.createElement('button');
+      row.append(label,document.createElement('span'));
+      row.onclick = () => {
+        if (pick.has(i)) pick.delete(i);
+        else {
+          if (index !== 2) pick.clear();
+          pick.add(i);
+        }
+        paint();
+      };
+      return row;
+    });
+    function paint() {
+      rows.forEach((row, i) => {
+        const active = pick.has(i);
+        row.setAttribute('aria-pressed', active);
+        if (index === 0) row.lastChild.textContent = (active ? '✓ ' : '') + (app.counts[i] + Number(active)) + ' free';
+        if (index === 1) row.lastChild.textContent = active ? '✓ You' : app.counts[i] + ' open';
+        if (index === 2) row.lastChild.textContent = active ? '✓ Me' : '+';
+      });
+      one('#result').textContent = !pick.size ? app.hint
+        : index === 2 ? pick.size + ' of 3 covered'
+        : 'Your pick · ' + app.labels[Array.from(pick)[0]];
+    }
+    one('.options').replaceChildren(...rows);
+    paint();
+  }
+  choices('.tray button', show);
+  show(0);
+
+  choices('.steps button', index => {
+    all('.shots img').forEach((shot,i) => {
+      shot.setAttribute('aria-hidden', i !== index);
+      shot.dataset.position = (i - index + 3) % 3;
+    });
+  });
+  choices('.themes button', index => {
+    one('.page').className = 'page ' + ['blue','gingham','aero','holo'][index];
+  });
+  const notes = ['learning to skate without the wall','trying to score with my left foot','looking for Saturn from the balcony','ranking every film we saw this year'];
+  choices('.stickers button', (index,button) => {
+    one('.favourite').src = button.querySelector('img').src;
+    one('#status').textContent = notes[index];
+  });
+  choices('.collection button', (_,button) => {
+    one('#prompt').textContent = button.dataset.prompt;
+    one('#draft').href = 'https://app.gobeapp.co.uk/?idea=' + encodeURIComponent(button.dataset.idea);
+  });
+}
+
+function help() {
+  const input = one('.search input');
+  const status = one('#matches');
+  const clear = one('#clear');
+  const sections = all('.questions section');
+  const questions = all('.questions details');
+  const normalise = text => text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const searchable = questions.map(question => normalise([question.closest('section').querySelector('h2').textContent,
+    question.textContent, question.dataset.keywords || ''].join(' ')));
+  function filter() {
+    const query = normalise(input.value);
+    const words = query.split(' ');
+    let count = 0;
+    questions.forEach((question, i) => {
+      question.hidden = !words.every(word => searchable[i].includes(word));
+      if (!question.hidden) count++;
+    });
+    sections.forEach(section => { section.hidden = !section.querySelector('details:not([hidden])'); });
+    clear.hidden = status.hidden = !query;
+    status.textContent = !count ? 'No matches. Try a different word or email us below.'
+      : count === 1 ? '1 question found' : count + ' questions found';
+  }
+  function reset() {
+    input.value = '';
+    filter();
+  }
+  one('.search').hidden = false;
+  input.addEventListener('input', filter);
+  clear.onclick = () => { reset(); input.focus(); };
+  function reveal() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && target.closest('.questions')) {
+      reset();
+      if (target.tagName === 'DETAILS') target.open = true;
+      target.scrollIntoView({block:'start'});
+    }
+  }
+  one('.help-body nav').addEventListener('click', reset);
+  window.addEventListener('hashchange', reveal);
+  reveal();
+}
+
+function reading() {
+  const index = one('.index details');
+  const links = all('.chapters a');
+  const chapters = all('article section');
+  const narrow = matchMedia('(max-width: 900px)');
+  function resize() { index.open = !narrow.matches; }
+  resize();
+  narrow.addEventListener('change', resize);
+  links.forEach(link => link.addEventListener('click', () => {
+    if (narrow.matches) index.open = false;
+  }));
+  index.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      index.open = false;
+      index.querySelector('summary').focus();
+    }
+  });
+  let selected = -1, queued = false;
+  function update() {
+    queued = false;
+    let active = 0;
+    for (let i = 0; i < chapters.length; i++) {
+      if (chapters[i].getBoundingClientRect().top <= 120) active = i;
+      else break;
+    }
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) active = links.length - 1;
+    if (active === selected) return;
+    links[selected]?.removeAttribute('aria-current');
+    selected = active;
+    const link = links[active];
+    link.setAttribute('aria-current','location');
+    const container = link.parentElement;
+    if (narrow.matches || !index.open || container.matches(':hover, :focus-within')) return;
+    const position = link.getBoundingClientRect().top - container.getBoundingClientRect().top;
+    if (position < 0 || position + link.offsetHeight > container.clientHeight) {
+      container.scrollTop += position - container.clientHeight / 3;
+    }
+  }
+  function queue() {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue);
+  update();
+}
+
+navigation();
+if (one('.demo')) demo();
+if (one('.questions')) help();
+if (one('.reading')) reading();
