@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<link rel="stylesheet" href="/assets/site-7a87e075ae.css">
-<script defer src="/assets/site-f383a658b2.js"></script>
+<link rel="stylesheet" href="/assets/site-e93e3a757c.css">
+<script defer src="/assets/site-b1a90279be.js"></script>
 </head>
 <body class="support" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
       <p>Search the questions below or <a href="mailto:contact@gobeapp.co.uk?subject=GoBe%20support">email us</a>.</p>
       <label class="search" hidden>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input type="search" aria-label="Search support" placeholder="Try “sign in” or “delete account”" autocomplete="off">
+        <input type="search" aria-label="Search support" placeholder="Search help, e.g. “sign in”" autocomplete="off">
       </label>
     </div>
     <div class="bundle help-art" aria-hidden="true">
@@ -70,8 +70,10 @@
       </div>
     </aside>
     <div class="questions">
-      <p id="matches" role="status" hidden></p>
-      <button id="clear" hidden>Show all questions</button>
+      <div class="results">
+        <p id="matches" role="status" hidden></p>
+        <button id="clear" hidden>Show all questions</button>
+      </div>
       <section id="account">
         <h2>Your account</h2>
         <details id="create" data-keywords="register join signup sign up login new">
@@ -81,6 +83,11 @@
         <details id="sign-in" data-keywords="login log in password existing account">
           <summary>How do I sign in on the web?</summary>
           <p>Use the same email you use on iPhone. On the <a href="https://app.gobeapp.co.uk/chats?next=/">sign-in page</a>, select <b>Email me a code</b>. If you have a GoBe password, choose <b>Use username and password</b> instead.</p>
+        </details>
+        <details id="password" data-keywords="forgot forgotten reset password recovery change locked out">
+          <summary>How do I reset my password?</summary>
+          <p>For a username and password account, open the username sign-in screen on iPhone and tap <b>Forgot password?</b> Enter the email you used to join, then use the code in your inbox to set a new password.</p>
+          <p>To get back in on the web, choose <b>Email me a code</b> on the <a href="https://app.gobeapp.co.uk/chats?next=/">sign-in page</a>.</p>
         </details>
         <details id="code" data-keywords="no email missing login inbox otp verification sign in">
           <summary>What if my code hasn’t arrived?</summary>
