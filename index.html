@@ -28,7 +28,7 @@ nav a:hover,footer a:hover{text-decoration:underline}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:20px;font-weight:bold;border-radius:40px;background:#0b0c11;color:white;padding:14px 24px;text-decoration:none;letter-spacing:-.035em}
 .cta:hover{color:white;background:#2331b8}
 header .cta{padding:11px 20px}
-.hero{min-height:min(740px,calc(100svh - 94px));padding:5vw 0 7vw}
+.hero{min-height:min(740px,calc(100svh - 94px));padding:clamp(16px,calc(40vh - 280px),70px) 0 6vw}
 .copy{width:47%}
 h1,h2{font-weight:500;letter-spacing:-.08em;line-height:.84;margin:0;width:121%;transform-origin:left;transform:scaleX(.82)}
 h1{font-size:clamp(88px,11.6vw,155px)}
@@ -44,7 +44,7 @@ mark:before{content:"";position:absolute;inset:14% -8% 2%;transform:rotate(-2deg
 .smile{width:27%;right:0;top:0;transform:rotate(18deg)}
 .heart{width:22%;bottom:6%;left:-3%;transform:rotate(-19deg)}
 .phone{width:26%;top:21%;left:-5%;transform:rotate(-16deg)}
-.spark{width:22%;bottom:12%;right:-4%;transform:rotate(12deg)}
+.spark{width:22%;bottom:12%;right:-2%;transform:rotate(12deg)}
 .bubble{font-size:3.4cqw;background:white;border:1.6px solid #2331b8;border-radius:6cqw 6cqw 6cqw 1cqw;padding:2.7cqw 4cqw;position:absolute;top:6%;left:4%;width:70%;transform:rotate(-6deg);letter-spacing:-.04em;box-shadow:0 4px 5px #2232}
 .bubble b{color:#2331b8}
 .card,.page{position:absolute;inset:25% 13% auto 15%;padding:4cqw;border-radius:4cqw;transform:rotate(4deg);font-size:3.1cqw;box-shadow:0 14px 25px #1113,0 2px 4px #1114;border:.55cqw solid white}
@@ -90,6 +90,7 @@ mark:before{content:"";position:absolute;inset:14% -8% 2%;transform:rotate(-2deg
 .shots img:first-child{transform:rotate(-5deg) translateY(4%)}
 .shots img:last-child{transform:rotate(5deg) translateY(4%)}
 footer{padding:42px 0;font-size:15px;gap:20px;flex-wrap:wrap}
+@media(min-width:1000px) and (max-height:790px){.hero .art{max-width:75vh;min-width:44%}.hero h1{font-size:min(11vw,18vh)}.hero{min-height:0}}
 @media(max-width:800px){
 section,.hero,#pages{flex-direction:column;gap:36px;padding:44px 0 64px}
 .copy,#pages .copy,.walk .copy,.art,.shots{width:100%;max-width:510px}
