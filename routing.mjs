@@ -1,7 +1,7 @@
 // The app and website share immutable assets, but have separate origins.
 const APP = "app.gobeapp.co.uk";
 const SITE = "gobeapp.co.uk";
-const appPath = /^\/(apps|try|chats|me|make|(?:c|m|round|u)\/[^/]+)\/?$/;
+const appPath = /^\/(apps|try|chats|me|make|strangers|(?:c|m|round|u)\/[^/]+)\/?$/;
 const sitePath = /^\/(?:index|privacy|terms|support|plus|film)(?:\.html)?\/?$/;
 
 export default {
