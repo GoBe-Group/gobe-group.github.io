@@ -1,9 +1,9 @@
 // The app and website share immutable assets, but have separate origins.
 const APP = "app.gobeapp.co.uk";
 const SITE = "gobeapp.co.uk";
-const appPath = /^\/(apps|try|chats|me|make|strangers|(?:c|m|round|u)\/[^/]+)\/?$/;
+const appPath = /^\/(apps|try|start|chats|friends|me|make|strangers|(?:c|m|round|u)\/[^/]+)\/?$/;
 // A chat's invite: the app's own page in the web app, the way into the app or the browser everywhere else.
-const invitePath = /^\/i\/?$/;
+const invitePath = /^\/i(?:\/two)?\/?$/;
 const sitePath = /^\/(?:index|privacy|terms|support|plus|film)(?:\.html)?\/?$/;
 
 export default {
@@ -13,11 +13,12 @@ export default {
     const onSite = url.hostname === SITE || url.hostname === "www." + SITE;
     const path = url.pathname;
     const isAppPath = appPath.test(path) || path === "/apps.html";
-    const appHome = ["/apps", "/apps/", "/apps.html", "/try", "/try/"].includes(path);
+    // The file's own name isn't an address of the app's: "/apps" is.
+    const isFile = path === "/apps.html";
 
-    if ((onSite && isAppPath) || (onApp && appHome)) {
+    if ((onSite && isAppPath) || (onApp && isFile)) {
       url.hostname = APP;
-      if (appHome) url.pathname = "/";
+      if (isFile) url.pathname = "/apps";
       return Response.redirect(url.href, 302);
     }
     if (onApp && (path === "/" || isAppPath || invitePath.test(path))) {

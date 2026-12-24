@@ -1,5 +1,7 @@
 /try /apps 302
+/start /apps 200
 /chats /apps 200
+/friends /apps 200
 /make /apps 200
 /me /apps 200
 /m/:code /apps 200

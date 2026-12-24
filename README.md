@@ -57,9 +57,10 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
   open them now, so they aren't in the association file, and each page says
   what happened.
 - `apps.html` with `assets/index-*`, `worker-*` and `foil-*` — GoBe in a
-  browser, built from `webapp/` in the app repo (`npm run build`). Copy
-  `dist/index.html` here as `apps.html` with the files it names, without the
-  source maps.
+  browser, built from `webapp/` in the app repo and put here by its
+  `node scripts/to-site.mjs <this repo>`, which also checks `routing.mjs` knows
+  every address the app has. The film on its welcome is
+  `welcome/welcome.mp4` in GoBe-Group/gobe-films.
 - `404.html` — ordinary "not found", except for the old pretty profile links
   (`/u/ada`), which have no file behind them and are redirected to `/u/?h=ada`.
   `wrangler.jsonc` sets `not_found_handling: "404-page"` so Workers serves it.
