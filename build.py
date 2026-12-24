@@ -54,11 +54,10 @@ CSP = ("default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; "
        "base-uri 'none'; form-action 'none'")
 
 CSS = """
-/* GoBe 1.5: the physical internet.
-   Foil is the screen's layer, the technology wrapped round everyday life.
-   Paper is the person's: what you walked, what you left. The page is paper,
-   the foil is torn wherever the site says "go outside", and a biro line goes
-   round the whole window the way the app draws one round its pages. */
+/* Crumpled paper, white sheets, black ink and the app's lime. Plain on purpose
+   (the user, 24 Dec 2026): no drawn pastel gradients, coloured glows, little
+   stars, outlined window, spaced capitals or hard offset shadows. Foil is only
+   ever the photographed kind. */
 
 @font-face{font-family:'Martian Mono';font-style:normal;font-weight:600;
   font-display:swap;src:url('fonts/martian-mono-semibold.woff2') format('woff2')}
@@ -75,12 +74,9 @@ CSS = """
   --go:#90C808; --go-glow:#C4F03C; --go-dark:#4E7A00; --highlighter:#B4E02E;
   --be:#111114; --be-dark:#000; --red:#E84C3D;
   --line:rgba(17,17,20,.14);
-  /* IridescentSheen.swift: pink, peach, mint, sky, lilac, and a white glint */
-  --sheen:linear-gradient(120deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.75) 46%,rgba(255,255,255,0) 62%),
-    linear-gradient(115deg,#FFD6EE 0%,#FFEFD2 24%,#D6FFEA 48%,#D2EBFF 72%,#EBDAFF 100%);
-  /* the glow a card wears in the app, pink one side and sky the other */
-  --halo:0 0 0 1px rgba(17,17,20,.10), -14px -6px 34px -8px rgba(255,110,200,.45),
-    14px 10px 38px -8px rgba(110,200,255,.45);
+  /* a sheet of white paper, and the soft shadow under it */
+  --sheen:#fff;
+  --halo:0 1px 2px rgba(17,17,20,.10), 0 8px 24px -12px rgba(17,17,20,.28);
   --mono:Arial,'Helvetica Neue',Helvetica,sans-serif;
   --sans:'Avenir Next','Avenir','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
   --digital:Arial,'Helvetica Neue',Helvetica,sans-serif;
@@ -102,11 +98,6 @@ body::before{
   content:""; position:fixed; inset:0; pointer-events:none; z-index:90;
   opacity:.035; mix-blend-mode:multiply; background-image:url('grain.svg');
 }
-/* the biro line round the window */
-.frame{
-  position:fixed; inset:7px; z-index:100; pointer-events:none;
-  border:3px solid var(--ink); border-radius:30px;
-}
 img,video{max-width:100%; height:auto; display:block}
 a{color:var(--ink); text-decoration-color:var(--go); text-underline-offset:3px; text-decoration-thickness:2px}
 a:hover{color:#000}
@@ -124,25 +115,30 @@ h2{font-size:clamp(32px,4.4vw,52px); line-height:1.05; margin:0 0 14px}
 h3{font-size:clamp(18px,2vw,22px); line-height:1.2; margin:0 0 10px}
 .bar{max-width:var(--max); margin:0 auto; padding:0 var(--gutter)}
 
-/* Buttons: a drawn box and a pen shadow, pressed when you press them. */
+/* Buttons: a lime pill for the thing to do, a white one for the other. */
 .btn{
-  display:inline-flex; align-items:center; gap:10px; justify-content:center;
-  font-family:var(--digital); font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase;
+  display:inline-flex; align-items:center; gap:.3em; justify-content:center;
+  font-family:var(--digital); font-weight:400; font-size:18px; line-height:1.2;
   color:var(--ink); background:#fff; text-decoration:none;
-  border:2px solid var(--ink); border-radius:12px; padding:13px 20px 12px;
-  box-shadow:3px 3px 0 var(--biro); transition:transform .08s ease, box-shadow .08s ease;
+  border-radius:999px; padding:14px 26px; min-height:52px; box-shadow:inset 0 0 0 1.5px var(--ink);
 }
-.btn:hover{color:var(--biro); transform:translate(1px,1px); box-shadow:2px 2px 0 var(--biro)}
-.btn:active{transform:translate(3px,3px); box-shadow:0 0 0 var(--biro)}
-.btn.primary{background:var(--go)}
-.btn.primary:hover{color:var(--ink)}
+.btn:hover{background:var(--ink); color:#fff}
+.btn.primary{background:#D1F24D; box-shadow:none}
+.btn.primary:hover{background:var(--ink); color:#fff}
 .btn .apple{width:15px; height:18px; flex:none}
 
-.eyebrow{display:inline-block; font-family:var(--digital); font-size:11.5px; font-weight:700; letter-spacing:.12em;
-  color:var(--ink); margin:0 0 16px; text-transform:uppercase; background:var(--sheen);
-  border-radius:999px; padding:7px 14px 6px; box-shadow:0 0 0 1px rgba(17,17,20,.12), 0 6px 16px -8px rgba(17,17,20,.35)}
+/* The logo, wherever a page says GoBe (`with_logo`). The word is still there for
+   search, copying and a screen reader. It has a white cut edge, so it reads on
+   any colour. */
+.gobe{display:inline-block; width:2.55em; height:1.2em; vertical-align:-.34em; overflow:hidden;
+  text-indent:-99em; text-align:left; white-space:nowrap; text-shadow:none;
+  background:url('gobe-mark.webp') center/100% 100% no-repeat}
+/* pressed to 80% with the heading it's in, so laid that much wider */
+:is(h1,h2,h3) .gobe{width:3.19em}
+
+.eyebrow{font-family:var(--digital); font-size:19px; line-height:1.3; color:var(--muted); margin:0 0 10px}
 .lede{font-size:clamp(18px,1.6vw,20px); color:var(--muted); max-width:36em}
-.note{font-size:13px; color:var(--faint)}
+.note{font-size:14px; color:var(--muted)}
 .note a{color:var(--muted)}
 .whisper{font-family:var(--hand); font-weight:700; font-size:clamp(24px,2.4vw,30px);
   color:var(--ballpoint); line-height:1.1; transform:rotate(-2deg); display:inline-block}
@@ -153,19 +149,15 @@ h3{font-size:clamp(18px,2vw,22px); line-height:1.2; margin:0 0 10px}
 /* ---------- The header ---------- */
 header.site{position:relative; z-index:20; padding:28px 0 18px}
 header.site .bar{display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap}
-/* the wordmark on a scrap of paper, so its thin green Go holds on foil too */
-.brand{display:inline-flex; text-decoration:none; background:var(--paper); border-radius:14px;
-  padding:6px 14px 4px; transform:rotate(-2deg); box-shadow:0 8px 18px -10px rgba(12,20,60,.45),
-  0 0 0 1px rgba(17,17,20,.08)}
+.brand{display:inline-flex; text-decoration:none}
 .brand img{height:44px; width:auto}
 nav.top{display:flex; align-items:center; gap:6px 22px; flex-wrap:wrap;
-  font-family:var(--digital); font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase}
+  font-family:var(--digital); font-size:16px}
 nav.top a{color:var(--ink); text-decoration:none; padding:4px 0; border-bottom:2.5px solid transparent}
 nav.top a:hover{border-bottom-color:var(--go)}
 nav.top a.active{border-bottom-color:var(--go)}
-nav.top a.get{border:2px solid var(--ink); border-radius:12px; padding:8px 14px 7px;
-  color:var(--ink); background:var(--go); box-shadow:2px 2px 0 var(--ink)}
-nav.top a.get:hover{transform:translate(1px,1px); box-shadow:1px 1px 0 var(--biro)}
+nav.top a.get{border:0; border-radius:999px; padding:10px 18px; color:#fff; background:var(--ink)}
+nav.top a.get:hover{background:#2331B8}
 
 /* ---------- Foil, and where it tears ---------- */
 /* The wash is a layer of the background itself, so type holds on the
@@ -283,12 +275,11 @@ main.col h1{font-size:clamp(32px,5vw,50px); margin:0 0 12px}
 main.col h2{font-size:clamp(20px,2.4vw,25px); margin:42px 0 12px}
 main.col h3{font-size:18px; margin:26px 0 8px}
 main.col .lede{margin-bottom:28px}
-.stamp{display:inline-block; font-family:var(--digital); font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-  color:var(--ink); border-radius:999px; padding:7px 14px 6px;
-  margin:6px 0 28px; background:var(--sheen); box-shadow:0 0 0 1px rgba(17,17,20,.12)}
-.card{background:var(--sheen); border-radius:24px; padding:24px 26px 10px;
+.stamp{display:inline-block; font-family:var(--digital); font-size:15px;
+  color:var(--muted); margin:6px 0 28px}
+.card{background:var(--sheen); border-radius:24px; padding:26px 26px 12px;
   box-shadow:var(--halo); margin:0 0 26px}
-.card h2{margin-top:0}
+main.col .card h2:first-child{margin-top:0}
 .flush{margin-bottom:12px}
 main.col table{border-collapse:collapse; width:100%; margin:0 0 20px; font-size:15px}
 main.col th,main.col td{border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top}
@@ -297,20 +288,20 @@ main.col blockquote{margin:0 0 16px; padding:4px 0 4px 18px; border-left:3px sol
 
 /* ---------- Handoff pages (/u/, /g/, /i/, /f/, 404) ---------- */
 .handoff{text-align:center; padding:12px 0 18px}
-.handoff-mark img{width:108px; height:108px; margin:0 auto 22px; border-radius:24px;
-  box-shadow:var(--halo)}
-.handoff h1{font-size:clamp(28px,4.6vw,42px); margin:0 0 12px}
+.handoff-icon{width:108px; height:108px; margin:0 auto 22px}
+.handoff-people{width:min(100%,400px); margin:0 auto 18px}
+.handoff h1{font-size:clamp(38px,6vw,56px); margin:0 0 14px}
 .handoff .lede{margin:0 auto 22px}
 .hero-cta{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:24px 0 18px}
 .invite-code{display:inline-block; font-family:var(--mono); font-weight:600; font-size:clamp(30px,6vw,44px);
-  letter-spacing:.12em; color:var(--ink); padding:6px 22px 4px; margin:4px 0 14px; border-radius:14px;
+  letter-spacing:.04em; color:var(--ink); padding:6px 22px 4px; margin:4px 0 14px; border-radius:14px;
   background:linear-gradient(transparent 12%,rgba(180,224,46,.75) 12%,rgba(180,224,46,.75) 92%,transparent 92%)}
 
 /* ---------- Footer ---------- */
-footer.site{border-top:2px solid var(--ink); margin-top:0; padding:26px 0 44px; font-size:13px; color:var(--muted)}
+footer.site{border-top:1px solid var(--line); margin-top:0; padding:26px 0 44px; font-size:13px; color:var(--muted)}
 footer.site .bar{display:flex; justify-content:space-between; gap:18px 40px; flex-wrap:wrap; align-items:flex-start}
 footer.site p{margin:0; max-width:560px}
-footer.site nav{display:flex; gap:18px; font-family:var(--digital); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase}
+footer.site nav{display:flex; gap:18px; font-family:var(--digital); font-size:14px}
 footer.site nav a{color:var(--ink); text-decoration:none}
 footer.site nav a:hover{text-decoration:underline}
 
@@ -324,18 +315,17 @@ footer.site nav a:hover{text-decoration:underline}
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .frame{inset:4px; border-width:3px; border-radius:22px}
   header.site{padding-top:22px}
   .brand img{height:38px}
   /* one row on a phone: the wordmark and the way to the App Store; the
      rest is in the footer and the hero */
   header.site .bar{flex-wrap:nowrap}
   nav.top a:not(.get){display:none}
-  nav.top a.get{padding:7px 12px 6px; font-size:12px}
+  nav.top a.get{padding:9px 16px; font-size:15px}
   .values{grid-template-columns:1fr}
   .fact{flex-direction:column; gap:2px}
   .fact .v{text-align:left}
-  .btn{padding:12px 16px 11px}
+  .btn{padding:13px 22px; font-size:17px}
   .loop{display:none}
   .chapter::before{display:none}
 }
@@ -344,11 +334,6 @@ footer.site nav a:hover{text-decoration:underline}
 .brief h2{display:inline-block; position:relative}
 .brief h2::after{content:""; position:absolute; left:-2%; right:-6%; bottom:-16px; height:18px;
   background:url('deco/underline.png') center/100% 100% no-repeat}
-main.col h1::after{content:""; display:inline-block; width:.62em; height:.62em; margin-left:.28em;
-  background:url('deco/star.png') center/contain no-repeat; transform:rotate(12deg) translateY(-.12em)}
-.handoff-mark{position:relative; display:inline-block}
-.handoff-mark::after{content:""; position:absolute; width:96px; height:34px; top:-12px; right:-38px;
-  background:url('deco/tape.png') center/contain no-repeat; transform:rotate(30deg)}
 
 /* ---------- A Windows 98 window, gone over in biro ---------- */
 .win{position:relative; max-width:900px; margin:0 auto; background:#fff; border:2px solid var(--ink); border-radius:12px;
@@ -364,13 +349,12 @@ main.col h1::after{content:""; display:inline-block; width:.62em; height:.62em; 
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,nav.top a.get{transition:none}
 }
 
 /* /film: the 1.5 launch film on its own page, for sharing. Square on a
    desktop, the vertical cut on a phone. */
 .launch-film{display:block;width:100%;max-width:640px;aspect-ratio:1/1;margin:28px auto 8px;
-  border-radius:22px;background:#dfe3ea;box-shadow:0 24px 50px rgba(16,26,69,.18)}
+  border-radius:22px;background:#dfe3ea}
 .launch-film.tall{display:none}
 .store-badge{display:inline-block;margin:18px auto 4px}
 .store-badge img{display:block;width:220px;height:auto}
@@ -396,6 +380,48 @@ def deco(name, cls, keep=False):
             f'width="{w}" height="{h}" loading="lazy">')
 
 
+def handoff(top, title, lede, more="", picture=""):
+    """A page a shared link lands on: what it is, the way in, and anything worth
+    knowing under it."""
+    mark = picture or '<img class="handoff-icon" src="/assets/icon-rounded.png" alt="" width="108" height="108">'
+    sheet = f"""
+<div class="card">
+{more}
+<p class="flush">There's more on your data in our <a href="/privacy.html">Privacy Policy</a>.</p>
+</div>
+""" if more else ""
+    return f"""<section class="handoff">
+{mark}
+<p class="eyebrow">{top}</p>
+<h1>{title}</h1>
+{lede}
+<p class="note">Free on the App Store. For ages 16 and over.</p>
+<p class="note"><a href="/index.html">What is GoBe?</a> &nbsp; <a href="/support.html">Help</a></p>
+</section>
+{sheet}"""
+
+
+# The way in: the button that opens the link in the app, and the App Store.
+WAY_IN = f"""<div class="hero-cta">
+<a class="btn primary" id="open-in-app" href="{APP_STORE_URL}">Open the app</a>
+<a class="btn" href="{APP_STORE_URL}">Get the app</a>
+</div>"""
+
+# The film's cut-out people and a GoBe's egg, as on the app's invite cards.
+PEOPLE = ('<img class="handoff-people" src="/assets/invite/people.webp" width="720" height="581" '
+          'alt="A crowd of friends with a GoBe egg">')
+
+
+def with_logo(body):
+    """The logo wherever the words on a page say GoBe. Not inside a tag, not
+    "@GoBe", which is what you type, and not an address."""
+    bits = re.split(r"(<[^>]+>)", body)
+    return "".join(
+        bit if bit.startswith("<") else re.sub(r"(?<![@\w.])GoBe(?![\w])", '<span class="gobe">GoBe</span>', bit)
+        for bit in bits
+    )
+
+
 def page(title, body, active="", wrap_class="", base="", description="", csp=CSP, head="", preview=None):
     """Render a full page. `base` prefixes every internal link — pass "/" for
     pages that don't live at the site root (e.g. /u/), so assets still resolve.
@@ -411,7 +437,7 @@ def page(title, body, active="", wrap_class="", base="", description="", csp=CSP
         cls = ' class="active"' if active == href else ""
         return f'<a href="{base}{href}"{cls}>{label}</a>'
     main_class = wrap_class or "col"
-    desc = description or f"GoBe: leave and find traces of daily moments. {title}."
+    desc = description or f"{title}. GoBe turns your group chat into an app."
     if preview:
         said, line, picture, seen = (html.escape(part) for part in preview)
         card = f"""<meta property="og:title" content="{said}">
@@ -446,13 +472,12 @@ def page(title, body, active="", wrap_class="", base="", description="", csp=CSP
 <link rel="stylesheet" href="{base}assets/style.css">
 {head}</head>
 <body>
-<div class="frame" aria-hidden="true"></div>
 <main class="{main_class}">
 <header class="site"><div class="bar">
 <a class="brand" href="{base}index.html"><img src="{base}assets/gobe-logo.png" alt="GoBe" width="520" height="231"></a>
 <nav class="top">{nav('index.html#how','How it works')}{nav('privacy.html','Privacy')}{nav('terms.html','Terms')}{nav('support.html','Support')}<a class="get" href="{APP_STORE_URL}">Get the app</a></nav>
 </div></header>
-{body}
+{with_logo(body)}
 </main>
 <footer class="site"><div class="bar">
 <p>GoBe is operated by Hamed Bakayoko, sole trader trading as GoBe, 124 City Road, London EC1V 2NX, United Kingdom.
@@ -934,36 +959,22 @@ HANDOFF_CSP = (
     "script-src 'sha256-{hash}'; base-uri 'none'; form-action 'none'"
 ).format(hash=base64.b64encode(hashlib.sha256(HANDOFF_JS.encode("utf-8")).digest()).decode())
 
-profile = f"""<section class="handoff">
-<div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
-<p class="eyebrow">Someone shared their GoBe</p>
-<h1>Open this profile in GoBe.</h1>
-<p class="lede">Profile links open straight in the app. If GoBe isn't on this
-iPhone yet, you'll be taken to the App Store to get it.</p>
-<div class="hero-cta">
-<a class="btn" id="open-in-app" href="{APP_STORE_URL}">Open in GoBe</a>
-<a class="btn" href="{APP_STORE_URL}">Get GoBe</a>
-</div>
-<p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
-<p class="note"><a href="/index.html">What is GoBe?</a> · <a href="/support.html">Need a hand?</a></p>
-</section>
-
-<div class="card">
-<h2>Why can't I see the profile here?</h2>
-<p>GoBe profiles aren't public web pages. What someone has posted is visible inside
-the app, to people they've added, not to anyone holding a link. So this page hands
-you over to the app rather than showing you their traces.</p>
-<p class="flush">More on how we handle your data in our
-<a href="/privacy.html">Privacy Policy</a>.</p>
-</div>
-"""
+profile = handoff(
+    "Someone sent you their page",
+    "Open it in GoBe",
+    f"""<p class="lede">If you don't have the app yet, get it first and then tap the link again.</p>
+{WAY_IN}""",
+    """<h2>Why can't I see it here?</h2>
+<p>What someone posts is only shown in the app, to people they've added. This page
+doesn't show anything about them.</p>""",
+)
 (HERE / "u").mkdir(exist_ok=True)
 (HERE / "u" / "index.html").write_text(
     page(
         "Profile",
         profile,
         base="/",
-        description="Open this GoBe profile in the app. GoBe: leave and find traces of daily moments.",
+        description="Someone sent you their page on GoBe. Open it in the app.",
         csp=HANDOFF_CSP,
         head=f"<script>{HANDOFF_JS}</script>\n",
     ),
@@ -1033,40 +1044,22 @@ GATHERING_CSP = (
     "script-src 'sha256-{hash}'; base-uri 'none'; form-action 'none'"
 ).format(hash=base64.b64encode(hashlib.sha256(GATHERING_JS.encode("utf-8")).digest()).decode())
 
-gathering = f"""<section class="handoff">
-<div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
-<p class="eyebrow">Someone shared a gathering</p>
-<h1>Open this in GoBe.</h1>
-<p class="lede">Community and event links open straight in the app. If GoBe isn't
-on this iPhone yet, you'll be taken to the App Store to get it.</p>
-<div class="hero-cta">
-<a class="btn" id="open-in-app" href="{APP_STORE_URL}">Open in GoBe</a>
-<a class="btn" href="{APP_STORE_URL}">Get GoBe</a>
-</div>
-<p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
-<p class="note"><a href="/index.html">What is GoBe?</a> · <a href="/support.html">Need a hand?</a></p>
-</section>
-
-<div class="card">
-<h2>What is this?</h2>
-<p>A <strong>community</strong> is a standing group pinned to a place on the map.
-An <strong>event</strong> is the same thing with a date on it. People join them,
-and a trace left to one can be opened by everyone who joined, from anywhere.</p>
-<h2>Why can't I see it here?</h2>
-<p>Gatherings aren't public web pages. What has been left to one is visible inside
-the app, to the people who joined it, not to anyone holding a link. So this page
-hands you over to the app rather than showing you what's there.</p>
-<p class="flush">More on how we handle your data in our
-<a href="/privacy.html">Privacy Policy</a>.</p>
-</div>
-"""
+gathering = handoff(
+    "Someone sent you a group chat",
+    "Open it in GoBe",
+    f"""<p class="lede">If you don't have the app yet, get it first and then tap the link again.</p>
+{WAY_IN}""",
+    """<h2>Why can't I see it here?</h2>
+<p>Messages are only shown in the app, to people in the group. If you're not in it
+yet, ask someone who is to invite you.</p>""",
+)
 (HERE / "g").mkdir(exist_ok=True)
 (HERE / "g" / "index.html").write_text(
     page(
         "Gathering",
         gathering,
         base="/",
-        description="Open this GoBe community or event in the app. GoBe: leave and find traces of daily moments.",
+        description="Someone sent you a group chat on GoBe. Open it in the app.",
         csp=GATHERING_CSP,
         head=f"<script>{GATHERING_JS}</script>\n",
     ),
@@ -1138,38 +1131,21 @@ INVITE_CSP = (
     "script-src 'sha256-{hash}'; base-uri 'none'; form-action 'none'"
 ).format(hash=base64.b64encode(hashlib.sha256(INVITE_JS.encode("utf-8")).digest()).decode())
 
-invite = f"""<section class="handoff">
-<div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
-<p class="eyebrow">You have been invited</p>
-<h1>Open this in GoBe.</h1>
-<p class="lede">An invite link opens straight in the app and takes you into the
-community or event that sent it. If GoBe isn't on this iPhone yet, you'll be
-taken to the App Store to get it.</p>
-<div class="hero-cta">
-<a class="btn" id="open-in-app" href="{APP_STORE_URL}">Open in GoBe</a>
-<a class="btn" href="{APP_STORE_URL}">Get GoBe</a>
-</div>
-<p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
-<p class="note"><a href="/index.html">What is GoBe?</a> · <a href="/support.html">Need a hand?</a></p>
-</section>
-
-<div class="card">
-<h2>What is this?</h2>
-<p>Somebody in a GoBe <strong>community</strong> or <strong>event</strong> sent
-you a way in. Opening the link in the app joins you to it, without waiting for
-anyone to approve you.</p>
-<h2>Why can't I see it here?</h2>
-<p>This page shows nothing about the invitation on purpose. A link can be
-forwarded and a web page is public, so naming the gathering here would hand it
-to anyone the link reached. It also means an invite that has been withdrawn
-looks exactly like one that was never real, which is the point.</p>
-<p class="flush">More on how we handle your data in our
-<a href="/privacy.html">Privacy Policy</a>.</p>
-</div>
-"""
+invite = handoff(
+    "You've been invited",
+    "Come and join the group chat",
+    f"""<p class="lede">Open the invite in GoBe and you're in. If you don't have the app yet,
+get it first and then tap the link again.</p>
+{WAY_IN}""",
+    """<h2>Who sent this?</h2>
+<p>Someone in the chat. We don't show their name or the chat's here, because links
+get forwarded and anyone could open this page.</p>""",
+    PEOPLE,
+)
 # The app's two invite cards (`InviteCard` in the app repo) as link previews, for
 # when a chat app makes its own from the link instead of showing the one the
-# invite was sent with. Anybody can see these, so they say who neither is from.
+# invite was sent with. Both have the crowd. Anybody can see these, so they
+# don't say who either is from.
 (HERE / "i").mkdir(exist_ok=True)
 (HERE / "i" / "index.html").write_text(
     page(
@@ -1182,8 +1158,8 @@ looks exactly like one that was never real, which is the point.</p>
         preview=(
             "join the group chat on GoBe",
             "join me and others looking after a GoBe",
-            "assets/invite/group.jpg",
-            "A GoBe and a crowd of friends by a torn foil packet that says: join me and others looking after a GoBe",
+            "assets/invite/join.jpg",
+            "A GoBe egg and a crowd of friends by a torn foil packet that says: join me and others looking after a GoBe",
         ),
     ),
     encoding="utf-8",
@@ -1194,33 +1170,17 @@ print("wrote i/index.html")
 #
 # Only so that its preview is the friend's card: two people aren't a group. The
 # link is /i/two/?t=<token>, which the app reads exactly as it reads /i/?t=.
-invite_two = f"""<section class="handoff">
-<div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
-<p class="eyebrow">You have been invited</p>
-<h1>Open this in GoBe.</h1>
-<p class="lede">An invite link opens straight in the app and takes you into the
-chat your friend made. If GoBe isn't on this iPhone yet, you'll be taken to the
-App Store to get it.</p>
-<div class="hero-cta">
-<a class="btn" id="open-in-app" href="{APP_STORE_URL}">Open in GoBe</a>
-<a class="btn" href="{APP_STORE_URL}">Get GoBe</a>
-</div>
-<p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
-<p class="note"><a href="/index.html">What is GoBe?</a> · <a href="/support.html">Need a hand?</a></p>
-</section>
-
-<div class="card">
-<h2>What is this?</h2>
-<p>A friend made a chat for the two of you, with a GoBe in it to look after
-together. Opening the link in the app joins you to it.</p>
-<h2>Why can't I see it here?</h2>
-<p>This page shows nothing about the invitation on purpose. A link can be
-forwarded and a web page is public, so saying who sent it would tell anyone the
-link reached.</p>
-<p class="flush">More on how we handle your data in our
-<a href="/privacy.html">Privacy Policy</a>.</p>
-</div>
-"""
+invite_two = handoff(
+    "You've been invited",
+    "Come and say hi",
+    f"""<p class="lede">A friend made a chat for the two of you, with a GoBe to look after.
+If you don't have the app yet, get it first and then tap the link again.</p>
+{WAY_IN}""",
+    """<h2>Who sent this?</h2>
+<p>We don't show their name here, because links get forwarded and anyone could open
+this page.</p>""",
+    PEOPLE,
+)
 (HERE / "i" / "two").mkdir(exist_ok=True)
 (HERE / "i" / "two" / "index.html").write_text(
     page(
@@ -1233,8 +1193,8 @@ link reached.</p>
         preview=(
             "come and chat on GoBe",
             "help me look after a GoBe",
-            "assets/invite/friend.jpg",
-            "A GoBe and two friends laughing by a torn foil packet that says: help me look after a GoBe",
+            "assets/invite/say-hi.jpg",
+            "A GoBe egg and a crowd of friends by a torn foil packet that says: help me look after a GoBe",
         ),
     ),
     encoding="utf-8",
@@ -1302,42 +1262,27 @@ GIFT_CSP = (
     "script-src 'sha256-{hash}'; base-uri 'none'; form-action 'none'"
 ).format(hash=base64.b64encode(hashlib.sha256(GIFT_JS.encode("utf-8")).digest()).decode())
 
-gift = f"""<section class="handoff">
-<div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
-<p class="eyebrow">Somebody wrapped you a gift</p>
-<h1>Unwrap it in GoBe.</h1>
-<p class="lede">A gift link opens straight in the app, still sealed. If GoBe
-isn't on this iPhone yet, you'll be taken to the App Store to get it: once it's
-on, tap the link again and the gift is there. It waits for you for 30 days.</p>
-<div class="hero-cta">
-<a class="btn" id="open-in-app" href="{APP_STORE_URL}">Open in GoBe</a>
-<a class="btn" href="{APP_STORE_URL}">Get GoBe</a>
-</div>
-<p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
-<p class="note"><a href="/index.html">What is GoBe?</a> · <a href="/support.html">Need a hand?</a></p>
-</section>
-
-<div class="card">
-<h2>What is this?</h2>
-<p>Somebody on GoBe made you a <strong>gift bag</strong>: things they wrote or
-photographed, stickers they found, a deal. Join GoBe to open it and the two of
-you are friends. Already on GoBe? You get the gift, and an add from them that
-is yours to say yes or no to.</p>
-<h2>Why can't I see it here?</h2>
-<p>This page shows nothing about the gift on purpose. A link can be forwarded
-and a web page is public, so naming who sent it here would hand that to anyone
-the link reached.</p>
-<p class="flush">More on how we handle your data in our
-<a href="/privacy.html">Privacy Policy</a>.</p>
-</div>
-"""
+gift = handoff(
+    "Someone made you a gift",
+    "Unwrap it in GoBe",
+    f"""<p class="lede">If you don't have the app yet, get it first and then tap the link again.
+The gift waits for you for 30 days.</p>
+{WAY_IN}""",
+    """<h2>What is this?</h2>
+<p>A gift bag from someone on GoBe: things they wrote or photographed, stickers they
+found, a deal. If you're new, opening it makes the two of you friends. If you're
+already on GoBe, you get the gift and can say yes or no to adding them.</p>
+<h2>Who sent it?</h2>
+<p>We don't show their name here, because links get forwarded and anyone could open
+this page.</p>""",
+)
 (HERE / "gift").mkdir(exist_ok=True)
 (HERE / "gift" / "index.html").write_text(
     page(
         "Gift",
         gift,
         base="/",
-        description="Unwrap your GoBe gift in the app. GoBe: leave and find traces of daily moments.",
+        description="Someone made you a gift on GoBe. Unwrap it in the app.",
         csp=GIFT_CSP,
         head=f"<script>{GIFT_JS}</script>\n",
     ),
@@ -1403,25 +1348,21 @@ FRIEND_CSP = (
     "script-src 'sha256-{hash}'; base-uri 'none'; form-action 'none'"
 ).format(hash=base64.b64encode(hashlib.sha256(FRIEND_JS.encode("utf-8")).digest()).decode())
 
-friend = f"""<section class="handoff">
-<div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
-<p class="eyebrow">A friend invited you</p>
-<h1>Get GoBe, and bring their code.</h1>
-<div id="code-box">
+friend = handoff(
+    "A friend invited you",
+    "Get GoBe and use their code",
+    f"""<div id="code-box">
 <p class="lede">Your invite code</p>
 <p class="invite-code" id="invite-code"></p>
-<p class="note">Taking you to the App Store. Once GoBe is on your phone, open
-this link again and the code goes in by itself: it puts points on your GoBe
-Score straight away, and on theirs once you leave your first trace.</p>
+<p class="note">You're going to the App Store. Once you have GoBe, open this link again
+and the code goes in by itself. You get points on your GoBe Score, and your friend
+gets theirs when you leave your first trace.</p>
 </div>
 <div class="hero-cta">
-<a class="btn" id="get-gobe" href="{APP_STORE_URL}">Get GoBe</a>
-<a class="btn" id="open-in-app" href="{APP_STORE_URL}">Already have it? Open GoBe</a>
-</div>
-<p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
-<p class="note"><a href="/index.html">What is GoBe?</a> · <a href="/support.html">Need a hand?</a></p>
-</section>
-"""
+<a class="btn primary" id="get-gobe" href="{APP_STORE_URL}">Get the app</a>
+<a class="btn" id="open-in-app" href="{APP_STORE_URL}">I've already got it</a>
+</div>""",
+)
 (HERE / "f").mkdir(exist_ok=True)
 (HERE / "f" / "index.html").write_text(
     page(
@@ -1450,7 +1391,7 @@ FILM_CSP = (
 )
 film = f"""<section class="handoff">
 <p class="eyebrow">GoBe 1.5</p>
-<h1>The internet is outside.</h1>
+<h1>The internet is outside</h1>
 <p class="lede">GoBe is a map of photos and notes that people leave where they are.
 You can only open one where it was left, so you walk there.</p>
 <video class="launch-film square" src="{FILM_DIR}/launch-square.mp4" controls playsinline preload="metadata"
@@ -1458,8 +1399,8 @@ You can only open one where it was left, so you walk there.</p>
 <video class="launch-film tall" src="{FILM_DIR}/launch-vertical.mp4" controls playsinline preload="none"
   poster="/assets/films/launch-vertical.jpg" aria-label="The GoBe launch film"></video>
 <a class="store-badge" href="{APP_STORE_GLOBAL_URL}"><img src="/assets/appstore-badge.svg" alt="Download on the App Store" width="240" height="80"></a>
-<p class="note">Free on iPhone · For ages 16+</p>
-<p class="note"><a href="/index.html">How it works</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+<p class="note">Free on iPhone. For ages 16 and over.</p>
+<p class="note"><a href="/index.html">How it works</a> &nbsp; <a href="/privacy.html">Privacy</a> &nbsp; <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </section>
 """
 (HERE / "film").mkdir(exist_ok=True)

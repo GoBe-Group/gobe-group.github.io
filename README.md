@@ -16,7 +16,9 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
 - `index.html` — landing page. Since 8 Dec 2026 it is the "Build YOUR
   internet" site, written by hand in the GoBe app repo
   (`marketing/build-your-internet-2026-12-07/site-simple`) and copied here,
-  with its pictures in `assets/home/`. `build.py` no longer writes it. The
+  with its pictures in `assets/home/`. `build.py` no longer writes it. It was
+  edited here on 24 Dec 2026 (see "How it looks"), so carry those edits over
+  before copying it from the app repo again. The
   1.5 landing page it replaced was, in the 1.5 look: the page is paper, the
   iridescent foil is the fog (the screen wrapped round everyday life), torn
   wherever the page says "go outside", with a biro line round the window as the
@@ -37,8 +39,11 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
   didn't hand them to the app. They work the same; the second is there so that
   its link preview is the friend's card. The previews are the app's own invite
   cards (`InviteCard` in the app repo) laid out at 1200 by 630 with nobody's
-  name on them, in `assets/invite/`. If the cards change in the app, remake
-  these, and keep them under 300 KB or WhatsApp may leave the picture out.
+  name on them, in `assets/invite/`: `join.jpg` for a group and `say-hi.jpg` for
+  a friend. Both have the crowd and an egg, as nobody can tell from a link
+  whether its GoBe has hatched. If the cards change in the app, remake these
+  under new names (chat apps keep a picture by its address), and keep them under
+  300 KB or WhatsApp may leave the picture out.
 - `t/index.html` — a shared trace link (`/t/?c=<code>`) for visitors without
   the app. It requests a sealed preview from Supabase: the sender, trace kind,
   area, and rough map unless the sender hides locations. The trace content stays
@@ -73,6 +78,22 @@ path (`/u/ada`), a constraint inherited from GitHub Pages, which could only
 serve real files — a path form would have 404'd, losing both the 200 status and
 the link preview. The app still parses the path form, for links shared before
 this changed.
+
+
+## How it looks
+
+On 24 Dec 2026 the owner asked for the logo wherever a page mentions GoBe, and for
+no "claudisms" (claudisms.ai). In practice that has meant:
+
+- Where a page says GoBe, it shows the logo: `<span class="gobe">GoBe</span>`.
+  The word stays inside it for search, copying and screen readers. `build.py`
+  does this for the pages it writes (`with_logo`); do it by hand in the others.
+  Titles, `@GoBe`, the legal text and the company line keep the word. The logo's
+  green is lost on lime, so a lime button says "the app".
+- No drawn gradients, coloured glows, sparkles, hard offset shadows, outlined
+  windows, spaced capitals, cream paper, or arrows on links and buttons. Foil and
+  paper are photographs of foil and paper.
+- Plain words: no em dashes, emojis or paired slogans.
 
 ## Everything here is generated: edit `build.py`, never the output
 

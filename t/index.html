@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-cxnDJdt/x3qnQkkZuP5GQgd1EzyWKKF3NGF+/FzKSbM='; script-src 'sha256-nom8ghyYFmXDHB+22PfrTVCsrSXMFjqJGkOH3Le/7tc='; img-src 'self' https://tile.openstreetmap.org; connect-src https://hoskgiuquxykoywiggjk.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-q632DWgMQF+X8lBYQ5N6HFn1+M3Cw0UyAQ2P9eRvIX0='; script-src 'sha256-oRSfYmN4z3P8IfJfW5j98W0TPGkeyjCMA4zOk/IO1t8='; img-src 'self' https://tile.openstreetmap.org; connect-src https://hoskgiuquxykoywiggjk.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>A trace for you on GoBe</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="description" content="Somebody left a trace for you on GoBe. It's sealed until you're there.">
-<meta property="og:title" content="Somebody left a trace for you 📍">
-<meta property="og:description" content="It's sealed till you're standing there ✨">
+<meta property="og:title" content="Somebody left a trace for you">
+<meta property="og:description" content="It's sealed till you're standing there">
 <meta property="og:type" content="website">
 <!--
   gobeapp.co.uk/t/?c=CODE — where a trace sent as a link lands.
@@ -27,7 +27,7 @@
 -->
 <style>
   :root {
-    --paper: #EEF1F5; --paper-light: #F8FAFC; --ink: #111114; --muted: #52535A;
+    --paper: #F7F7F7; --paper-light: #FFFFFF; --ink: #111114; --muted: #52535A;
     --be-blue-dark: #162C9A; --go-green: #90C808;
   }
   * { box-sizing: border-box; }
@@ -37,8 +37,14 @@
     display: flex; align-items: center; justify-content: center; padding: 24px 16px;
   }
   main { width: 100%; max-width: 420px; text-align: center; }
-  .label { font: 700 12px/1 ui-monospace, Menlo, monospace; letter-spacing: .2em; color: var(--muted); }
-  h1 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 34px; margin: 10px 0 4px; }
+  /* the logo, wherever the page says GoBe; the word is still there to read out */
+  .gobe {
+    display: inline-block; width: 2.55em; height: 1.2em; vertical-align: -.34em; overflow: hidden;
+    text-indent: -99em; text-align: left; white-space: nowrap; letter-spacing: 0;
+    background: url("/assets/gobe-mark.webp") center / 100% 100% no-repeat;
+  }
+  .label { font: 400 18px/1.3 Arial, sans-serif; color: var(--muted); }
+  h1 { font: 400 44px/1.05 Arial, sans-serif; width: 125%; margin: 6px 0 10px -12.5%; transform: scaleX(.8); text-wrap: balance; }
   .sub { font-size: 17px; color: var(--muted); margin: 0 0 20px; }
   .map {
     position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden;
@@ -49,7 +55,7 @@
   .tiles img { width: 256px; height: 256px; display: block; }
   .pin {
     position: absolute; left: 50%; top: 50%; width: 66px; height: 66px; margin: -33px 0 0 -33px;
-    border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #C9D2DE 45%, #8E9AAB);
+    border-radius: 50%; background: #fff url("/assets/icon-rounded.png") center / 46px no-repeat;
     box-shadow: 0 0 0 4px rgba(255,255,255,.8), 0 0 0 120px rgba(17,17,20,.08), 0 8px 18px rgba(0,0,0,.25);
     display: flex; align-items: center; justify-content: center; font-size: 28px;
     animation: breathe 3.2s ease-in-out infinite;
@@ -60,34 +66,34 @@
   .credit a { color: inherit; }
   .area { font-weight: 600; margin: 0 0 22px; }
   .button {
-    display: block; width: 100%; padding: 16px; border-radius: 16px; border: 0;
-    background: var(--be-blue-dark); color: #fff; font: 900 14px/1 ui-monospace, Menlo, monospace;
-    letter-spacing: .1em; text-decoration: none; margin-bottom: 12px; cursor: pointer;
+    display: block; width: 100%; padding: 15px; border-radius: 999px; border: 0;
+    background: #D1F24D; color: var(--ink); font: 400 18px/1.25 Arial, sans-serif;
+    text-decoration: none; margin-bottom: 12px; cursor: pointer;
   }
-  .button.secondary { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--be-blue-dark); }
+  .button.secondary { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
   .note { color: var(--muted); font-size: 14px; margin-top: 18px; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
-  <span class="label">A TRACE FOR YOU</span>
+  <span class="label">A trace for you</span>
   <h1 id="title">Somebody left you a trace</h1>
-  <p class="sub" id="sub">It's sealed until you're there 📍</p>
+  <p class="sub" id="sub">It's sealed until you're there</p>
 
   <div class="map" id="map" hidden aria-label="Roughly where the trace is, on a grey map">
     <div class="tiles" id="tiles"></div>
-    <div class="pin" aria-hidden="true">✉️</div>
+    <div class="pin" aria-hidden="true"></div>
   </div>
   <p class="credit" id="credit" hidden>Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</p>
   <p class="area" id="area" hidden></p>
 
   <div id="actions">
-    <a class="button" id="open" href="#">OPEN IN GOBE 📍</a>
-    <a class="button secondary" id="store" href="#">GET GOBE, IT'S FREE</a>
+    <a class="button" id="open" href="#">Open the app</a>
+    <a class="button secondary" id="store" href="#">Get the app</a>
   </div>
   <p class="note" id="status" hidden></p>
-  <p class="note">Traces open when you're standing where they were left.<br>GoBe: the internet is outside.</p>
+  <p class="note">Traces open when you're standing where they were left.<br><span class="gobe">GoBe</span> is free on the App Store.</p>
 </main>
 <script>
   const APP_STORE_URL = "https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391";
@@ -148,13 +154,13 @@
         if (t.status !== "sealed") {
           $("title").textContent = t.status === "expired" ? "This link has expired" : "This trace has gone";
           $("sub").textContent = t.status === "expired"
-            ? "Links last thirty days. " + t.sender_handle + " can send you another 💛"
+            ? "Links last thirty days. " + t.sender_handle + " can send you another."
             : "Whoever left it has taken it down.";
           $("open").hidden = true;
           return;
         }
         $("title").textContent = t.sender_handle + " left you a trace";
-        $("sub").textContent = "It's " + (KINDS[t.kind] || "a trace") + ", sealed until you're there 📍";
+        $("sub").textContent = "It's " + (KINDS[t.kind] || "a trace") + ", sealed until you're there";
         if (t.area) { $("area").textContent = "In " + t.area; $("area").hidden = false; }
         if (typeof t.latitude === "number" && typeof t.longitude === "number") {
           drawMap(t.latitude, t.longitude);
