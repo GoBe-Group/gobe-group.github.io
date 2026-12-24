@@ -3,205 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src https://gobe-group.github.io; style-src 'self'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
-<title>Build YOUR internet · GoBe</title>
-<meta name="description" content="Turn your group chat into an app. Make your own profile page. Try GoBe in your browser or on iPhone.">
-<meta name="theme-color" content="#dfe2ea">
+<title>Raise a GoBe with your friends</title>
+<meta name="description" content="It starts as an egg. It grows as you talk, and makes you apps and pages. Raise one with your friends, your partner or your housemates.">
+<meta name="theme-color" content="#eceef4">
 <link rel="canonical" href="https://gobeapp.co.uk/">
 <meta property="og:site_name" content="GoBe">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Build YOUR internet · GoBe">
-<meta property="og:description" content="Turn your group chat into an app. Make your own profile page. Try GoBe in your browser or on iPhone.">
+<meta property="og:title" content="Raise a GoBe with your friends">
+<meta property="og:description" content="It grows as you talk, and makes you apps and pages.">
 <meta property="og:url" content="https://gobeapp.co.uk/">
-<meta property="og:image" content="https://gobeapp.co.uk/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://gobeapp.co.uk/assets/home/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<link rel="stylesheet" href="/assets/site-73ed3d4d2f.css">
-<script defer src="/assets/site-27e7e9427a.js"></script>
+<link rel="stylesheet" href="/assets/home/home.css">
+<script type="module" src="/assets/home/home.js"></script>
 </head>
-<body class="home" id="top">
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap">
-  <a href="/" class="brand"><img src="/wordmark.png" alt="GoBe home" width="106" height="49"></a>
-  <button class="menu" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
-  <nav id="nav" aria-label="Main">
-    <a class="meet-nav" href="https://app.gobeapp.co.uk/strangers">Meet strangers</a>
-    <a href="/#how">How it works</a>
-    <a href="/#pages">Profiles</a>
-    <a href="/#apps">App ideas</a>
-    <a href="/support">Support</a>
+<header class="top">
+  <a href="/"><img class="wordmark" src="/wordmark.png" alt="GoBe home" width="600" height="279"></a>
+  <nav aria-label="Main">
+    <a class="quiet" href="#how">How it grows</a>
+    <a class="quiet" href="#apps">What it makes</a>
+    <a class="quiet" href="https://app.gobeapp.co.uk/strangers">Meet strangers</a>
+    <a class="quiet" href="/support">Support</a>
+    <a class="glass" href="https://app.gobeapp.co.uk/">Open the app</a>
   </nav>
-  <details class="papers" hidden>
-    <summary aria-label="Change wallpaper" title="Change wallpaper"><span class="swatch"></span><span>Wallpaper</span></summary>
-    <div role="group" aria-label="Website wallpaper">
-      <button data-paper="foil" aria-pressed="true"><span class="swatch"></span>Foil</button>
-      <button data-paper="paper" aria-pressed="false"><span class="swatch"></span>Dot paper</button>
-      <button data-paper="sky" aria-pressed="false"><span class="swatch"></span>Blue grid</button>
-      <button data-paper="candy" aria-pressed="false"><span class="swatch"></span>Pink gingham</button>
-    </div>
-  </details>
-  <a class="cta" href="https://app.gobeapp.co.uk/">Open app</a>
 </header>
+
 <main id="main">
-  <section class="wrap hero" aria-labelledby="title">
+  <!-- The app's own welcome, word for word (`webapp/src/screens/Start.tsx` in the app repo). If one changes, so does the other: `to-site.mjs` checks. -->
+  <section class="welcome">
+    <canvas class="pool" aria-hidden="true"></canvas>
+    <div class="welcome-words">
+      <h1 class="raise" aria-label="Raise a GoBe with your partner, your friends, your squad or your colleagues.">
+        <span aria-hidden="true">Raise a <img src="/logo-cut.webp" alt="" width="762" height="359"></span>
+        <span aria-hidden="true">with your <span class="who"><b>partner.</b></span></span>
+      </h1>
+      <p>It grows as you talk, and makes you apps and pages.</p>
+    </div>
+    <div class="welcome-film" aria-hidden="true"><canvas width="960" height="893"></canvas><img src="/assets/home/welcome.webp" alt="" width="960" height="893" fetchpriority="high"></div>
+    <footer>
+      <a class="glass wide ready" href="#who" aria-label="Ready to GoBe">Ready to <img class="wordmark" src="/wordmark.png" alt="" width="600" height="279"></a>
+      <a class="quiet" href="https://app.gobeapp.co.uk/chats">I already have an account</a>
+    </footer>
+  </section>
+
+  <section class="pick" id="who" aria-labelledby="who-title">
+    <h2 id="who-title">Who are you <span class="swipe long">raising it with?</span></h2>
+    <p>Every chat gets an egg of its own. Pick your first.</p>
+    <ul class="eggs">
+      <li><a class="card thin" data-with="friends" href="https://app.gobeapp.co.uk/start"><span class="egg" aria-hidden="true"><canvas></canvas></span><span><b>Friends</b><small>One for the whole group chat</small></span></a></li>
+      <li><a class="card thin" data-with="two" href="https://app.gobeapp.co.uk/start"><span class="egg" aria-hidden="true"><canvas></canvas></span><span><b>Just the two of us</b><small>One that belongs to you both</small></span></a></li>
+      <li><a class="card thin" data-with="flat" href="https://app.gobeapp.co.uk/start"><span class="egg" aria-hidden="true"><canvas></canvas></span><span><b>Housemates</b><small>One more in the house</small></span></a></li>
+      <li><a class="card thin" data-with="trip" href="https://app.gobeapp.co.uk/start"><span class="egg" aria-hidden="true"><canvas></canvas></span><span><b>People I’m going away with</b><small>One that comes with you</small></span></a></li>
+      <li><a class="card thin" data-with="team" href="https://app.gobeapp.co.uk/start"><span class="egg" aria-hidden="true"><canvas></canvas></span><span><b>A team or a club</b><small>One for the whole team</small></span></a></li>
+      <li><a class="card thin" data-with="family" href="https://app.gobeapp.co.uk/start"><span class="egg" aria-hidden="true"><canvas></canvas></span><span><b>Family</b><small>One you all look after</small></span></a></li>
+    </ul>
+    <!-- When the iPhone app that raises them is out, the last sentence becomes a link to it. -->
+    <p class="small-print">Starting one here takes <a href="/plus">GoBe Plus</a>. Joining a friend’s is free. The <a href="https://apps.apple.com/gb/app/id6779702391">iPhone app</a> can’t raise one yet, so start in your browser, on your phone or your computer.</p>
+  </section>
+
+  <section class="grows" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">It hatches when <span class="swipe long">someone joins.</span></h2>
+    <ol class="grow">
+      <li><img src="/assets/home/grow-0.webp" alt="A purple egg" width="346" height="399" loading="lazy"><h3>An egg</h3><p>Pick one and send it to someone.</p></li>
+      <li><img src="/assets/home/grow-1.webp" alt="A small purple GoBe with four eyes, just hatched" width="267" height="322" loading="lazy"><h3>Level 1</h3><p>They join and it hatches. Give it a name.</p></li>
+      <li><img src="/assets/home/grow-2.webp" alt="The same GoBe, bigger" width="316" height="358" loading="lazy"><h3>Level 2</h3><p>100 messages. It’s bigger, with more to say.</p></li>
+      <li><img src="/assets/home/grow-3.webp" alt="The same GoBe, bigger again and glowing" width="415" height="474" loading="lazy"><h3>Level 3</h3><p>500 messages. It has opinions.</p></li>
+      <li><img src="/assets/home/grow-4.webp" alt="The same GoBe at its biggest, laughing" width="484" height="529" loading="lazy"><h3>Level 4</h3><p>2,000 messages. Nobody else has one like it.</p></li>
+    </ol>
+    <p class="streak">Talk every day and it lights up. Miss a day and it waits for you.</p>
+  </section>
+
+  <section class="ours" aria-labelledby="ours-title">
     <div class="copy">
-      <h1 class="cap" id="title"><span class="ln">build <mark>your</mark></span> <span class="ln">internet</span></h1>
-      <p>Make apps in your group chat.<br>Give your profile a personality.</p>
-      <div class="actions">
-        <a class="cta" href="https://app.gobeapp.co.uk/">Try it</a>
-        <a href="https://apps.apple.com/gb/app/id6779702391">Get for iPhone</a>
-      </div>
+      <h2 id="ours-title">You all raise the <span class="swipe long">same one.</span></h2>
+      <p>One chat, one GoBe. Name it and it’s named for all of you. Its level, its streak and everything it learns belong to the whole chat.</p>
+      <p>Two friends, a couple, a house of five. Every chat you’re in has its own.</p>
     </div>
-    <div class="demo" role="group" aria-label="Try a sample group app">
-      <div class="tray" role="group" aria-label="Swap apps">
-        <button aria-label="Dinner club" aria-pressed="true"><img src="/objects/restaurant-2.webp" alt=""></button>
-        <button aria-label="Five-a-side" aria-pressed="false"><img src="/objects/soccer.webp" alt=""></button>
-        <button aria-label="Stargazing" aria-pressed="false"><img src="/objects/planetarium.webp" alt=""></button>
-      </div>
-      <p class="ask"><b>@GoBe</b> <span id="ask">find a night we can all do dinner</span></p>
-      <div class="card dinner">
-        <img src="/objects/restaurant-2.webp" alt="">
-        <small>the group chat</small>
-        <strong>Dinner club</strong>
-        <div class="options"></div>
-        <small id="result" role="status">Pick a day</small>
-      </div>
-      <div class="cast" aria-hidden="true">
-        <div><img class="l" src="/assets/look/jess-smile.webp" alt="" width="560" height="520"><img class="r" src="/assets/look/leo-bored.webp" alt="" width="520" height="540"><p class="say"><b>leo</b>not thursday</p></div>
-        <div hidden><img class="match-a" src="/assets/look/match-a.webp" alt="" width="330" height="661"><img class="five-a" src="/assets/look/five-a.webp" alt="" width="330" height="528"><p class="say"><b>kai</b>im not going in goal</p></div>
-        <div hidden><img class="l" src="/assets/look/hill.webp" alt="" width="520" height="479"><img class="r" src="/assets/look/freya.webp" alt="" width="460" height="502"><p class="say"><b>freya</b>bring blankets</p></div>
-      </div>
+    <div class="scene">
+      <img class="phone" src="/assets/home/screen-zorp.webp" alt="The page of a GoBe called Zorp: Level 3, charged for 12 days, 500 messages. It has just learned how to say “And then what?”" width="640" height="1391" loading="lazy">
+      <img class="person kofi" src="/assets/home/kofi.webp" alt="" loading="lazy">
+      <img class="person priya" src="/assets/home/priya.webp" alt="" loading="lazy">
+      <img class="person tom" src="/assets/home/tom.webp" alt="" loading="lazy">
     </div>
   </section>
-  <section class="wrap strangers" id="strangers" aria-labelledby="pair-title">
-    <div class="copy">
-      <h2 class="cap" id="pair-title">make a group chat of strangers <mark>into an app</mark></h2>
-      <p>Meet two people at random. Chat about which crisps are best, turn it into a poll or make something else. You’ve got ten minutes.</p>
-      <a class="cta" href="https://app.gobeapp.co.uk/strangers">Find a group</a>
-      <small>18+ only</small>
-    </div>
-    <div class="apart" aria-hidden="true">
-      <img class="sam" src="/assets/look/sam.webp" alt="" width="480" height="422" loading="lazy">
-      <img class="beth" src="/assets/look/beth.webp" alt="" width="420" height="527" loading="lazy">
-      <img class="fraser" src="/assets/look/fraser.webp" alt="" width="480" height="473" loading="lazy">
-      <p class="say"><b>sam</b>best crisps, go</p>
-      <p class="say"><b>beth</b>prawn cocktail</p>
-      <p class="say me"><b>fraser</b>right im leaving</p>
-    </div>
+
+  <section class="makes" id="apps" aria-labelledby="makes-title">
+    <h2 id="makes-title">Say its name, it makes <span class="swipe long">an app.</span></h2>
+    <ul class="asks" tabindex="0" aria-label="Things GoBes have made">
+      <li><p class="ask"><b>@Zorp</b> make snakes and ladders. loser washes up</p><img class="phone" src="/assets/home/screen-snakes.webp" alt="A neon snakes and ladders board the chat is playing, called Loser washes up" width="640" height="1391" loading="lazy"></li>
+      <li><p class="ask"><b>@Blip</b> keep score of whos late</p><img class="phone" src="/assets/home/screen-late.webp" alt="A leaderboard called Late again, with 18 times late against 1" width="640" height="1391" loading="lazy"></li>
+      <li><p class="ask"><b>@Bean</b> pick our dinner</p><img class="phone" src="/assets/home/screen-dinner.webp" alt="A spinner called Dinner that has landed on leo cooks" width="640" height="1391" loading="lazy"></li>
+      <li><p class="ask"><b>@Kip</b> whos in on sunday</p><img class="phone" src="/assets/home/screen-sunday.webp" alt="A list for Sunday 11am with 3 of 5 people going" width="640" height="1391" loading="lazy"></li>
+      <li id="pages"><p class="ask">a neon page for my band</p><img class="phone" src="/assets/home/screen-band.webp" alt="A neon profile page for a band, with a cassette, gigs and merch" width="640" height="1391" loading="lazy"></li>
+    </ul>
+    <p class="plus">Everyone in the chat can use what it makes, and there are ready-made apps to add for free. To talk to it, or ask it for something new, you need <a href="/plus">GoBe Plus</a>.</p>
   </section>
-  <section class="how" id="how" aria-labelledby="walk-title">
-    <div class="wrap">
-      <div class="copy">
-        <h2 class="cap" id="walk-title">find a day <mark>you’re all free</mark></h2>
-        <p>Here’s how one chat picked a date for Friendsmas.</p>
-        <div class="steps" role="group" aria-label="See how it works on iPhone">
-          <button aria-pressed="true"><span>1</span>Ask in the chat</button>
-          <button aria-pressed="false"><span>2</span><span>Watch <span class="gobe">GoBe</span> build it</span></button>
-          <button aria-pressed="false"><span>3</span>Pick a date together</button>
-        </div>
-      </div>
-      <div class="shots" aria-live="polite">
-        <img class="phone" data-position="0" src="/paper/step-2.webp" alt="Friends compare dates in their Friendsmas group chat on iPhone." width="680" height="1209" loading="lazy">
-        <img class="phone" data-position="1" src="/paper/step-3.webp" alt="GoBe builds an app from the request to find a free day from 12 to 21 December." width="680" height="1209" aria-hidden="true" loading="lazy">
-        <img class="phone" data-position="2" src="/paper/step-6.webp" alt="Everyone marks their availability. Sunday 13 December is highlighted as the best date." width="680" height="1209" aria-hidden="true" loading="lazy">
-        <img class="cut" src="/assets/look/me-type.webp" alt="" width="520" height="427" loading="lazy">
-        <img class="cut" src="/assets/look/nadia-laugh.webp" alt="" width="520" height="481" loading="lazy">
-      </div>
-    </div>
-  </section>
-  <section class="wrap profile" id="pages" aria-labelledby="profile-title">
-    <div class="copy">
-      <h2 id="profile-title" class="cap">make your <mark>own page</mark></h2>
-      <p>Make a page on iPhone. Pick a look, stick your favourite things on it and leave room for your mates to sign the guestbook.</p>
-      <div class="themes" role="group" aria-label="Try a wallpaper">
-        <button aria-pressed="true"><span class="blue"></span>Gingham</button>
-        <button aria-pressed="false"><span class="gingham"></span>Candy</button>
-        <button aria-pressed="false"><span class="aero"></span>Aero</button>
-        <button aria-pressed="false"><span class="holo"></span>Foil</button>
-      </div>
-      <div class="stickers" role="group" aria-label="Choose a sticker">
-        <button aria-pressed="true" aria-label="Roller skate"><img src="/objects/skating.webp" alt="" loading="lazy"></button>
-        <button aria-pressed="false" aria-label="Football"><img src="/objects/soccer.webp" alt="" loading="lazy"></button>
-        <button aria-pressed="false" aria-label="Planet"><img src="/objects/planetarium.webp" alt="" loading="lazy"></button>
-        <button aria-pressed="false" aria-label="Cinema"><img src="/paper/film.webp" alt="" loading="lazy"></button>
-      </div>
-      <a class="cta" href="https://app.gobeapp.co.uk/me">My page</a>
-    </div>
-    <div class="profile-preview">
-      <div class="phone page blue">
-        <strong>Jo’s page</strong><small>@jo, south london</small>
-        <div class="note">Currently<br><b id="status">learning to skate without the wall</b></div>
-        <div class="note"><b>Guestbook</b><br>nia: left my scarf at yours again xx</div>
-        <img class="favourite" src="/objects/skating.webp" alt="" loading="lazy">
-      </div>
-      <img class="cut" src="/assets/look/gig.webp" alt="" width="1000" height="784" loading="lazy">
-    </div>
-  </section>
-  <section class="shelf" id="apps" aria-labelledby="ideas-title">
-    <div class="wrap">
-      <div class="copy">
-        <h2 class="cap" id="ideas-title">ideas for <mark>your chat</mark></h2>
-        <p>Pick an app. Change the idea to fit your lot.</p>
-      </div>
-      <div class="collection" role="group" aria-label="Choose an idea">
-        <button data-idea="film-club" data-prompt="Pick a film for Sunday. Let us each nominate one, then vote." aria-pressed="true">
-          <img src="/paper/film-club.webp" alt="" width="288" height="288" loading="lazy">Film club
-        </button>
-        <button data-idea="chat-league" data-prompt="Keep a league table for our Saturday five-a-side. Track goals and assists too." aria-pressed="false">
-          <img src="/paper/chat-league.webp" alt="" width="288" height="288" loading="lazy">Chat league
-        </button>
-        <button data-idea="frog-of-the-week" data-prompt="Give us a Friday vote for Frog of the Week and keep a hall of fame." aria-pressed="false">
-          <img src="/paper/frog-of-the-week.webp" alt="" width="288" height="288" loading="lazy">Frog of the week
-        </button>
-        <button data-idea="flat-4b" data-prompt="Make a weekly rota for our flat. Swap the bins, kitchen and bathroom jobs every Monday." aria-pressed="false">
-          <img src="/paper/flat-4b.webp" alt="" width="288" height="288" loading="lazy">Flat 4B
-        </button>
-        <button data-idea="big-shop" data-prompt="Make a shopping list we can all add to. Let us claim items and tick them off." aria-pressed="false">
-          <img src="/paper/big-shop.webp" alt="" width="288" height="288" loading="lazy">Big shop
-        </button>
-        <button data-idea="book-club" data-prompt="Pick our next book, track the chapters and let us rate it out of five." aria-pressed="false">
-          <img src="/paper/book-club.webp" alt="" width="288" height="288" loading="lazy">Book club
-        </button>
-        <button data-idea="running-club" data-prompt="Log our Saturday 5k times and track each runner’s personal best." aria-pressed="false">
-          <img src="/paper/running-club.webp" alt="" width="288" height="288" loading="lazy">Run club
-        </button>
-        <button data-idea="meet-in-the-middle" data-prompt="Help us find a meeting spot. Let us suggest places and vote for our favourite." aria-pressed="false">
-          <img src="/paper/meet-in-the-middle.webp" alt="" width="288" height="288" loading="lazy">Meet halfway
-        </button>
-      </div>
-      <div class="sample">
-        <p class="ask" aria-live="polite"><b>@GoBe</b> <span id="prompt">Pick a film for Sunday. Let us each nominate one, then vote.</span></p>
-        <a class="cta" id="draft" href="https://app.gobeapp.co.uk/?idea=film-club">Use this idea</a>
-      </div>
-    </div>
-  </section>
-  <section class="closing" aria-labelledby="closing-title">
-    <div class="wrap">
-      <img class="crowd" src="/assets/look/crowd.webp" alt="" width="1080" height="732" loading="lazy">
-      <div class="packet"><div>
-        <h2 class="cap" id="closing-title"><span class="ln">make one with</span> <span class="ln">your group chat</span></h2>
-        <a class="cta" href="https://app.gobeapp.co.uk/make">Make an app with a friend</a>
-      </div></div>
+
+  <section class="end" aria-labelledby="end-title">
+    <picture>
+      <source media="(max-width: 899px), (max-aspect-ratio: 1/1)" srcset="/assets/home/end-port.webp">
+      <img src="/assets/home/end-land.webp" alt="A crowd of friends laughing, with all of their GoBes stood behind them" loading="lazy">
+    </picture>
+    <div class="words">
+      <h2 id="end-title"><span class="sr-only">How strong is your group chat, your friendship, your relationship?</span><span aria-hidden="true">How strong is your <br><span class="swipe long" id="typed">group chat?</span></span></h2>
+      <a class="glass wide ready" href="#who" aria-label="Ready to GoBe">Ready to <img class="wordmark" src="/wordmark.png" alt="" width="600" height="279"></a>
     </div>
   </section>
 </main>
-<footer>
-  <div class="wrap">
-    <div class="base"><a href="/" class="brand"><img src="/wordmark.png" alt="GoBe home" width="106" height="49"></a>
-      <nav aria-label="Help and information"><a href="/support">Support</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="mailto:contact@gobeapp.co.uk">Contact</a></nav>
-      <a href="#top" class="top">Back to top</a>
-    </div>
-    <div class="credits">
-      <span>© 2026 GoBe</span>
-      <a class="foot-pair" href="https://app.gobeapp.co.uk/strangers">Make a group chat of strangers into an app (18+)</a>
-      <a href="https://apps.apple.com/gb/app/id6779702391">Get <span class="gobe">GoBe</span> for iPhone</a>
-    </div>
+
+<footer class="site-foot">
+  <div class="base">
+    <a href="/"><img class="wordmark" src="/wordmark.png" alt="GoBe home" width="600" height="279"></a>
+    <nav aria-label="Help and information">
+      <a href="/plus">GoBe Plus</a>
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="mailto:contact@gobeapp.co.uk">Contact</a>
+      <a href="https://apps.apple.com/gb/app/id6779702391">iPhone app</a>
+    </nav>
+  </div>
+  <div class="base">
+    <span>© 2026 GoBe</span>
+    <a href="https://app.gobeapp.co.uk/strangers">Make a group chat of strangers into an app (18+)</a>
+    <a href="#top">Back to top</a>
   </div>
 </footer>
 </body>

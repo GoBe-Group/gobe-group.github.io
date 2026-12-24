@@ -28,10 +28,6 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
   "Press play and walk", "Leave a trace where you stood", "Go there to read it").
   All of it is generated from the `home` block in `build.py`, **not** edited
   here — see the warning below.
-- The home page about raising a GoBe, and its film, are on `site/raise-a-gobe`.
-  Cloudflare's build fails while new film files are in this repo (September and
-  24 December 2026), so put `hero-land.mp4` and `hero-port.mp4` in
-  GoBe-Group/gobe-films, as for `/film`, before that page goes to `main`.
 - `u/index.html` — where a shared profile link
   (`/u/?h=<handle>`) lands when iOS didn't hand it to the app. Shows no profile
   data by design, only a way into the app: it fires `gobe://u/?h=<handle>` to
@@ -98,19 +94,24 @@ Since 24 Dec 2026 the site wears the look of the launch trailer (the app repo's
 `marketing/launch-film-2026-12-22`, cut 9) and of the app's invite cards:
 
 - One sheet of pale iridescent foil behind everything, still while the page moves.
-  Dark foil, the crowd and the torn packet close the home page, as on an invite card.
 - Lowercase Arial pressed to 80% wide, one swipe of lime felt tip (`<mark>`) on the
-  words that matter. On the home page headings type themselves as they come up; with
-  reduced motion or no script they're simply there.
+  words that matter. The home page uses the web app's own type and pen instead.
 - Black and white cut-out people with a white scissor edge, big, over the phones and
   cards. White or lime bubbles outlined in biro; a blue one for asking `@GoBe`.
 - The pictures are in `assets/look/`. The people are the trailer's, and aren't real.
-- `index`, `support`, `privacy`, `terms` and `404` share `assets/site-<hash>.css` and
+- `support`, `privacy`, `terms` and `404` share `assets/site-<hash>.css` and
   `.js`: a change gets a new name, and older names stay for pages people have cached.
   The rest get their style from `build.py`, and `/plus/` and `/t/` from `templates/`.
 
-The home page only shows what the app on the App Store does. The one about raising a
-GoBe, with its film and prices, waits on `site/raise-a-gobe` until that app is out.
+The home page opens as the web app and the iPhone app do (the owner, 24 Dec 2026): the
+same film on the same foil, "Raise a GoBe with your partner, friends…", then "Who are you
+raising it with?" with six real eggs. The one picked there goes to the web app in the
+address (`?egg=…&with=…`) and is the one they get. `assets/home/home.js` and `home.css` are
+built from the web app's own code (`webapp/src/site/` in the app repo) by its `to-site.mjs`,
+which stops if the words here and in the app differ, so change both. `index.html` is by hand.
+The App Store's version can't raise one yet, and the page says so under the eggs. When it can,
+change that line, and the ones in `support.html`. `site/raise-a-gobe` has the page this
+one's lower half came from, and its film.
 
 On 24 Dec 2026 the owner asked for the logo wherever a page mentions GoBe, and for
 no "claudisms" (claudisms.ai). In practice that has meant:
