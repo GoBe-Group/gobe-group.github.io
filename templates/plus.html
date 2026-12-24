@@ -24,8 +24,7 @@
   The session is kept in this browser's localStorage, as the app keeps it in
   the keychain: the access token only ever goes to Supabase.
 
-  It looks like the app (GoBeColors.swift): paper and black ink, the pen line
-  round the window, the blue biro, the green felt tip coloured in behind what's
+  It looks like the app (GoBeColors.swift): paper and black ink, the blue biro, the green felt tip coloured in behind what's
   on, and buttons of the app's soft foil. Headings in the app's digital face,
   Arial pressed to 80% width and never bold.
 -->
@@ -54,10 +53,11 @@
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90;
     opacity: .04; mix-blend-mode: multiply; background-image: url("/assets/grain.svg");
   }
-  /* the pen line round the window, as round the app */
-  body::after {
-    content: ""; position: fixed; inset: 7px; z-index: 100; pointer-events: none;
-    border: 3px solid var(--ink); border-radius: 30px;
+  /* the logo, wherever the page says GoBe; the word is still there to read out */
+  .gobe {
+    display: inline-block; width: 2.55em; height: 1.2em; vertical-align: -.34em; overflow: hidden;
+    text-indent: -99em; text-align: left; white-space: nowrap; letter-spacing: 0;
+    background: url("/assets/gobe-mark.webp") center / 100% 100% no-repeat;
   }
   main { width: 100%; max-width: 460px; overflow-x: clip; }
   a { color: var(--cobalt); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
@@ -83,10 +83,10 @@
     border-radius: 7px; padding: 0 .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
   }
 
-  /* a card as a group app's are: white, an ink edge and a hard pen shadow */
+  /* a card is a plain white sheet */
   .card {
-    background: var(--card); border: 2px solid var(--ink); border-radius: 18px;
-    box-shadow: 4px 4px 0 var(--ink); padding: 20px 20px 18px; margin: 0 0 18px;
+    background: var(--card); border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(17,17,20,.10), 0 8px 24px -12px rgba(17,17,20,.28); padding: 20px 20px 18px; margin: 0 0 18px;
   }
   label { display: block; font-weight: 600; font-size: 15px; margin: 0 0 8px; }
   input {
@@ -160,7 +160,7 @@
 <main>
   <a class="brand" href="/"><img src="/assets/gobe-logo.png" alt="GoBe" width="520" height="231"><span>Plus</span></a>
   <h1 id="title">Talk to your GoBes, <span class="felt">and have them build.</span></h1>
-  <p class="lede" id="sub">Raising a GoBe is free. With GoBe Plus it talks to you, and makes apps for the chat it lives in.</p>
+  <p class="lede" id="sub">Raising a <span class="gobe">GoBe</span> is free. With <span class="gobe">GoBe</span> Plus it talks to you, and makes apps for the chat it lives in.</p>
 
   <p class="error" id="error" role="alert" hidden></p>
 
@@ -168,7 +168,7 @@
   <section id="signin" hidden>
     <div class="card">
       <form id="emailForm">
-        <label for="email">The email on your GoBe account</label>
+        <label for="email">The email on your <span class="gobe">GoBe</span> account</label>
         <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
         <button class="button" type="submit" id="sendCode">Email me a code</button>
       </form>
@@ -187,7 +187,7 @@
       </form>
       <p class="fine flush"><button class="link" type="button" id="togglePassword">Sign in with a username instead</button></p>
     </div>
-    <p class="fine">Signed up with Apple? Use the email in GoBe → Settings → Account. If it's a private relay address, the code still reaches you.</p>
+    <p class="fine">Signed up with Apple? Use the email in <span class="gobe">GoBe</span>: open Settings, then Account. If it's a private relay address, the code still reaches you.</p>
   </section>
 
   <!-- Choosing a plan -->
@@ -205,20 +205,20 @@
   <!-- Already Plus -->
   <section id="have" hidden>
     <div class="card">
-      <p class="say">You have <span class="felt">GoBe Plus</span>.</p>
+      <p class="say">You have <span class="gobe">GoBe</span> Plus</p>
       <p class="fine flush" id="haveWhen"></p>
     </div>
     <button class="button" id="manage" hidden>Manage billing</button>
-    <p class="fine" id="appleNote" hidden>Your Plus is from the App Store. Change or cancel it on your iPhone: Settings → your name → Subscriptions.</p>
+    <p class="fine" id="appleNote" hidden>Your Plus is from the App Store. To change or cancel it on your iPhone, open Settings, tap your name, then Subscriptions.</p>
   </section>
 
   <!-- Back from checkout -->
   <section id="done" hidden>
     <div class="card">
       <p class="say"><span class="felt" id="doneTitle">Plus is on.</span></p>
-      <p class="fine flush" id="doneSub">Open GoBe and say hello to one of yours, or ask it to make something.</p>
+      <p class="fine flush" id="doneSub">Open the app and say hello to one of yours, or ask it to make something.</p>
     </div>
-    <a class="button" href="__APP_STORE_URL__">Open GoBe</a>
+    <a class="button" href="__APP_STORE_URL__">Open the app</a>
   </section>
 
   <p class="who" id="who" hidden><span id="whoEmail"></span> · <button class="link" type="button" id="signout">Sign out</button></p>
@@ -379,8 +379,8 @@
       $("doneTitle").textContent = state.active ? "Plus is on." : "Almost there.";
       $("doneTitle").classList.toggle("felt", state.active);
       $("doneSub").textContent = state.active
-        ? "Open GoBe and say hello to one of yours, or ask it to make something."
-        : "It can take a minute. Open GoBe: your plan shows in Settings → GoBe Plus once it's through.";
+        ? "Open the app and say hello to one of yours, or ask it to make something."
+        : "It can take a minute. Your plan shows in the app's Settings once it's through.";
       if (state.active) history.replaceState(null, "", location.pathname);
       return;
     }
@@ -418,7 +418,7 @@
       $("sentTo").textContent = email;
       $("emailForm").hidden = true; $("codeForm").hidden = false; $("code").focus();
     } catch (err) {
-      error(/signups not allowed|not found/i.test(err.message) ? "There's no GoBe account with that email. Make one in the app first." : err.message);
+      error(/signups not allowed|not found/i.test(err.message) ? "There's no account with that email. Make one in the app first." : err.message);
     } finally { $("sendCode").disabled = false; }
   };
 

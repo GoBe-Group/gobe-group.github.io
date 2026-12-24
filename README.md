@@ -35,10 +35,20 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
   reach an installed GoBe, and if the page is still open ~1.4s later (nothing
   took the scheme, so the app isn't there) it goes to the App Store product
   page. `?noauto=1` turns the automatic attempt off for looking at the page.
-- `i/index.html` — a chat's invite (`/i/?t=<token>`), which is a secret: the
-  page says nothing about it. It tries the app like `/u/`, and offers GoBe in
-  the browser (`app.gobeapp.co.uk/i/?t=…`) for a chat's own invite (`c_…`). On
-  the app host the same path is the web app's join page (`routing.mjs`).
+- `i/index.html` and `i/two/index.html` — where an invite to a group chat
+  (`/i/?t=<token>`) and to a chat for two (`/i/two/?t=<token>`) land when iOS
+  didn't hand them to the app. They work the same; the second is there so that
+  its link preview is the friend's card. The previews are the app's own invite
+  cards (`InviteCard` in the app repo) laid out at 1200 by 630 with nobody's
+  name on them, in `assets/invite/`: `join.jpg` for a group and `say-hi.jpg` for
+  a friend. Both have the crowd and an egg, as nobody can tell from a link
+  whether its GoBe has hatched. If the cards change in the app, remake these
+  under new names (chat apps keep a picture by its address), and keep them under
+  300 KB or WhatsApp may leave the picture out.
+  Each is a secret, so the page says nothing about it. It tries the app like
+  `/u/`, and offers GoBe in the browser (`app.gobeapp.co.uk/i/?t=…`) for a
+  chat's own invite (`c_…`). On the app host the same path is the web app's
+  join page (`routing.mjs`).
 - `g/index.html` — a group from before GoBe 2.0, whose chat is still in the app.
 - `gift/`, `f/` and `t/` — links GoBe 1.x handed out. The app has nowhere to
   open them now, so they aren't in the association file, and each page says
@@ -76,6 +86,22 @@ path (`/u/ada`), a constraint inherited from GitHub Pages, which could only
 serve real files — a path form would have 404'd, losing both the 200 status and
 the link preview. The app still parses the path form, for links shared before
 this changed.
+
+
+## How it looks
+
+On 24 Dec 2026 the owner asked for the logo wherever a page mentions GoBe, and for
+no "claudisms" (claudisms.ai). In practice that has meant:
+
+- Where a page says GoBe, it shows the logo: `<span class="gobe">GoBe</span>`.
+  The word stays inside it for search, copying and screen readers. `build.py`
+  does this for the pages it writes (`with_logo`); do it by hand in the others.
+  Titles, `@GoBe`, the legal text and the company line keep the word. The logo's
+  green is lost on lime, so a lime button says "the app".
+- No drawn gradients, coloured glows, sparkles, hard offset shadows, outlined
+  windows, spaced capitals, cream paper, or arrows on links and buttons. Foil and
+  paper are photographs of foil and paper.
+- Plain words: no em dashes, emojis or paired slogans.
 
 ## Everything here is generated: edit `build.py`, never the output
 

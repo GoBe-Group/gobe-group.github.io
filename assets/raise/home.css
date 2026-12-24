@@ -17,12 +17,13 @@ h1, h2 { margin: 0; width: 125%; transform: scaleX(.8); transform-origin: 0 50%;
 h2 { font-size: clamp(44px, 6vw, 92px); text-wrap: balance; }
 mark { position: relative; isolation: isolate; background: none; color: inherit; white-space: nowrap; }
 mark::before { content: ""; position: absolute; inset: .06em -.14em -.17em -.12em; z-index: -1; background: url(/assets/raise/swipe.webp) center/100% 100% no-repeat; filter: saturate(1.35) brightness(1.18); }
-.gobe { display: inline-block; width: auto; height: 1.12em; margin: -.1em -.02em -.1em .02em; vertical-align: -.27em; transform: scaleX(1.25); transform-origin: 0 50%; }
+img.gobe { display: inline-block; width: auto; height: 1.12em; margin: -.1em -.02em -.1em .02em; vertical-align: -.27em; transform: scaleX(1.25); transform-origin: 0 50%; }
+/* The logo wherever the words say GoBe, as on the other pages. */
+span.gobe { display: inline-block; width: 2.55em; height: 1.2em; vertical-align: -.34em; overflow: hidden; text-indent: -99em; text-align: left; white-space: nowrap; letter-spacing: 0; background: url(/assets/gobe-mark.webp) center/100% 100% no-repeat; }
 
 /* the app's own green button */
-.get { display: inline-block; padding: 17px 30px 18px; border: 1.6px solid var(--ink); border-radius: 99px; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 19px; line-height: 1.1; letter-spacing: -.03em; text-decoration: none; box-shadow: 0 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
-.get:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); }
-.get:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+.get { display: inline-block; padding: 17px 30px 18px; border: 1.6px solid var(--ink); border-radius: 99px; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 19px; line-height: 1.1; letter-spacing: -.03em; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.get:hover { background: var(--ink); color: #fff; }
 
 /* 1. the film behind the words */
 .hero { position: relative; overflow: hidden; height: min(100svh, 62vw); min-height: 540px; background: #e4e6ee; }
