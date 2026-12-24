@@ -69,7 +69,7 @@ CSS = """
 :root{
   /* GoBeColors.swift, 1.6: every pen is black ink now, the paper neutral */
   --paper:#F7F7F7; --paper-base:#F7F7F7; --paper-aged:#ECECEC;
-  --ink:#111114; --muted:#52535A; --faint:#7A8298;
+  --ink:#111114; --muted:#2C2D35; --faint:#7A8298;
   --biro:#111114; --ballpoint:#111114;
   --go:#90C808; --go-glow:#C4F03C; --go-dark:#4E7A00; --highlighter:#B4E02E;
   --be:#111114; --be-dark:#000; --red:#E84C3D;
@@ -88,16 +88,16 @@ CSS = """
 html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
 body{
   margin:0; color:var(--ink);
-  background:url('crumple.jpg') center top/1200px repeat, #F2F2F2 url('foil-paper.jpg') center top/100% auto repeat-y;
+  background:#DFE2EA;
   background-blend-mode:overlay, normal;
   font-family:var(--sans); font-size:17px; line-height:1.6;
   -webkit-font-smoothing:antialiased; overflow-x:hidden;
 }
 /* paper fibre, as the app's paperGrain() */
-body::before{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:90;
-  opacity:.035; mix-blend-mode:multiply; background-image:url('grain.svg');
-}
+/* the trailer's foil, still while the page moves over it, and lifted a little
+   as the trailer lifts it behind its words */
+body::before{content:""; position:fixed; z-index:-1; top:0; left:0; width:100%; height:100vh; height:100lvh;
+  background:linear-gradient(#ffffff70,#ffffff70),url('look/foil-wide.webp') center/cover}
 img,video{max-width:100%; height:auto; display:block}
 a{color:var(--ink); text-decoration-color:var(--go); text-underline-offset:3px; text-decoration-thickness:2px}
 a:hover{color:#000}
@@ -123,7 +123,7 @@ h3{font-size:clamp(18px,2vw,22px); line-height:1.2; margin:0 0 10px}
   border-radius:999px; padding:14px 26px; min-height:52px; box-shadow:inset 0 0 0 1.5px var(--ink);
 }
 .btn:hover{background:var(--ink); color:#fff}
-.btn.primary{background:#D1F24D; box-shadow:none}
+.btn.primary{background:#C4F04C; box-shadow:none}
 .btn.primary:hover{background:var(--ink); color:#fff}
 .btn .apple{width:15px; height:18px; flex:none}
 
@@ -135,6 +135,11 @@ h3{font-size:clamp(18px,2vw,22px); line-height:1.2; margin:0 0 10px}
   background:url('gobe-mark.webp') center/100% 100% no-repeat}
 /* pressed to 80% with the heading it's in, so laid that much wider */
 :is(h1,h2,h3) .gobe{width:3.19em}
+/* one swipe of lime felt tip on the words that matter */
+mark{position:relative; isolation:isolate; background:none; color:inherit; white-space:nowrap}
+mark::before{content:""; position:absolute; inset:.05em -.14em -.17em -.12em; z-index:-1;
+  background:url('look/swipe.webp') center/100% 100% no-repeat; filter:saturate(1.35) brightness(1.18)}
+@media (max-aspect-ratio:1/1){body::before{background-image:linear-gradient(#ffffff70,#ffffff70),url('look/foil-tall.webp')}}
 
 .eyebrow{font-family:var(--digital); font-size:19px; line-height:1.3; color:var(--muted); margin:0 0 10px}
 .lede{font-size:clamp(18px,1.6vw,20px); color:var(--muted); max-width:36em}
@@ -289,8 +294,8 @@ main.col blockquote{margin:0 0 16px; padding:4px 0 4px 18px; border-left:3px sol
 /* ---------- Handoff pages (/u/, /g/, /i/, /f/, 404) ---------- */
 .handoff{text-align:center; padding:12px 0 18px}
 .handoff-icon{width:108px; height:108px; margin:0 auto 22px}
-.handoff-people{width:min(100%,400px); margin:0 auto 18px}
-.handoff h1{font-size:clamp(38px,6vw,56px); margin:0 0 14px}
+.handoff-people{width:min(100%,460px); margin:0 auto 18px}
+main.col .handoff h1{font-size:clamp(46px,9vw,76px); line-height:.98; letter-spacing:-.04em; margin:0 0 20px}
 .handoff .lede{margin:0 auto 22px}
 .hero-cta{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:24px 0 18px}
 .invite-code{display:inline-block; font-family:var(--mono); font-weight:600; font-size:clamp(30px,6vw,44px);
@@ -961,7 +966,7 @@ HANDOFF_CSP = (
 
 profile = handoff(
     "Someone sent you their page",
-    "Open it in GoBe",
+    "<mark>open it</mark> in GoBe",
     f"""<p class="lede">If you don't have the app yet, get it first and then tap the link again.</p>
 {WAY_IN}""",
     """<h2>Why can't I see it here?</h2>
@@ -1046,7 +1051,7 @@ GATHERING_CSP = (
 
 gathering = handoff(
     "Someone sent you a group chat",
-    "Open it in GoBe",
+    "<mark>open it</mark> in GoBe",
     f"""<p class="lede">If you don't have the app yet, get it first and then tap the link again.</p>
 {WAY_IN}""",
     """<h2>Why can't I see it here?</h2>
@@ -1133,7 +1138,7 @@ INVITE_CSP = (
 
 invite = handoff(
     "You've been invited",
-    "Come and join the group chat",
+    "come and join <mark>the group chat</mark>",
     f"""<p class="lede">Open the invite in GoBe and you're in. If you don't have the app yet,
 get it first and then tap the link again.</p>
 {WAY_IN}""",
@@ -1172,7 +1177,7 @@ print("wrote i/index.html")
 # link is /i/two/?t=<token>, which the app reads exactly as it reads /i/?t=.
 invite_two = handoff(
     "You've been invited",
-    "Come and say hi",
+    "come and <mark>say hi</mark>",
     f"""<p class="lede">A friend made a chat for the two of you, with a GoBe to look after.
 If you don't have the app yet, get it first and then tap the link again.</p>
 {WAY_IN}""",
@@ -1264,7 +1269,7 @@ GIFT_CSP = (
 
 gift = handoff(
     "Someone made you a gift",
-    "Unwrap it in GoBe",
+    "<mark>unwrap it</mark> in GoBe",
     f"""<p class="lede">If you don't have the app yet, get it first and then tap the link again.
 The gift waits for you for 30 days.</p>
 {WAY_IN}""",
@@ -1350,7 +1355,7 @@ FRIEND_CSP = (
 
 friend = handoff(
     "A friend invited you",
-    "Get GoBe and use their code",
+    "get GoBe and use <mark>their code</mark>",
     f"""<div id="code-box">
 <p class="lede">Your invite code</p>
 <p class="invite-code" id="invite-code"></p>
@@ -1391,7 +1396,7 @@ FILM_CSP = (
 )
 film = f"""<section class="handoff">
 <p class="eyebrow">GoBe 1.5</p>
-<h1>The internet is outside</h1>
+<h1>the internet <mark>is outside</mark></h1>
 <p class="lede">GoBe is a map of photos and notes that people leave where they are.
 You can only open one where it was left, so you walk there.</p>
 <video class="launch-film square" src="{FILM_DIR}/launch-square.mp4" controls playsinline preload="metadata"

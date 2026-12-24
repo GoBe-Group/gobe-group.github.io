@@ -82,6 +82,24 @@ this changed.
 
 ## How it looks
 
+Since 24 Dec 2026 the site wears the look of the launch trailer (the app repo's
+`marketing/launch-film-2026-12-22`, cut 9) and of the app's invite cards:
+
+- One sheet of pale iridescent foil behind everything, still while the page moves.
+  Dark foil, the crowd and the torn packet close the home page, as on an invite card.
+- Lowercase Arial pressed to 80% wide, one swipe of lime felt tip (`<mark>`) on the
+  words that matter. On the home page headings type themselves as they come up; with
+  reduced motion or no script they're simply there.
+- Black and white cut-out people with a white scissor edge, big, over the phones and
+  cards. White or lime bubbles outlined in biro; a blue one for asking `@GoBe`.
+- The pictures are in `assets/look/`. The people are the trailer's, and aren't real.
+- `index`, `support`, `privacy`, `terms` and `404` share `assets/site-<hash>.css` and
+  `.js`: a change gets a new name, and older names stay for pages people have cached.
+  The rest get their style from `build.py`, and `/plus/` and `/t/` from `templates/`.
+
+The home page only shows what the app on the App Store does. The one about raising a
+GoBe, with its film and prices, waits on `site/raise-a-gobe` until that app is out.
+
 On 24 Dec 2026 the owner asked for the logo wherever a page mentions GoBe, and for
 no "claudisms" (claudisms.ai). In practice that has meant:
 
@@ -95,12 +113,12 @@ no "claudisms" (claudisms.ai). In practice that has meant:
   paper are photographs of foil and paper.
 - Plain words: no em dashes, emojis or paired slogans.
 
-## Everything here is generated: edit `build.py`, never the output
+## What is generated: edit `build.py`, never the output
 
-**`build.py` writes every `.html` file and `assets/style.css`.** Editing those
-directly appears to work and is then silently thrown away by the next
-`python3 build.py`, which is a genuinely easy hour to lose. The page copy lives
-in the `home` / `support` blocks of `build.py`; the stylesheet lives in the
+**`build.py` writes the pages in folders (`/i/`, `/plus/` and so on) and
+`assets/style.css`.** `index`, `support` and `404`, and everything round the legal text
+in `privacy` and `terms`, are edited by hand. Editing a written page directly appears to work and is then silently thrown away by the next
+`python3 build.py`, which is a genuinely easy hour to lose. The stylesheet lives in the
 `CSS` constant at the top of it. The trace page source lives in
 `templates/trace.html`. The legal markdown and images under `assets/` are also
 hand-maintained sources.
