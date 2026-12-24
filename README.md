@@ -32,6 +32,13 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
   reach an installed GoBe, and if the page is still open ~1.4s later (nothing
   took the scheme, so the app isn't there) it goes to the App Store product
   page. `?noauto=1` turns the automatic attempt off for looking at the page.
+- `i/index.html` and `i/two/index.html` — where an invite to a group chat
+  (`/i/?t=<token>`) and to a chat for two (`/i/two/?t=<token>`) land when iOS
+  didn't hand them to the app. They work the same; the second is there so that
+  its link preview is the friend's card. The previews are the app's own invite
+  cards (`InviteCard` in the app repo) laid out at 1200 by 630 with nobody's
+  name on them, in `assets/invite/`. If the cards change in the app, remake
+  these, and keep them under 300 KB or WhatsApp may leave the picture out.
 - `t/index.html` — a shared trace link (`/t/?c=<code>`) for visitors without
   the app. It requests a sealed preview from Supabase: the sender, trace kind,
   area, and rough map unless the sender hides locations. The trace content stays

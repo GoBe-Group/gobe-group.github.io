@@ -396,17 +396,37 @@ def deco(name, cls, keep=False):
             f'width="{w}" height="{h}" loading="lazy">')
 
 
-def page(title, body, active="", wrap_class="", base="", description="", csp=CSP, head=""):
+def page(title, body, active="", wrap_class="", base="", description="", csp=CSP, head="", preview=None):
     """Render a full page. `base` prefixes every internal link — pass "/" for
     pages that don't live at the site root (e.g. /u/), so assets still resolve.
 
     `csp` and `head` exist for the one page that needs a script (/u/, which has
-    to reach an installed app); every other page keeps the script-free default."""
+    to reach an installed app); every other page keeps the script-free default.
+
+    `preview` is for a link that is sent to somebody: what the card a chat app
+    makes from it says, as (title, line, picture, what's in the picture). The
+    picture is 1200 by 630. Without one, a page previews as its own title and
+    the icon."""
     def nav(href, label):
         cls = ' class="active"' if active == href else ""
         return f'<a href="{base}{href}"{cls}>{label}</a>'
     main_class = wrap_class or "col"
     desc = description or f"GoBe: leave and find traces of daily moments. {title}."
+    if preview:
+        said, line, picture, seen = (html.escape(part) for part in preview)
+        card = f"""<meta property="og:title" content="{said}">
+<meta property="og:description" content="{line}">
+<meta property="og:image" content="{ORIGIN}/{picture}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{seen}">
+<meta name="twitter:card" content="summary_large_image">"""
+    else:
+        card = f"""<meta property="og:title" content="{html.escape(title)} · GoBe">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:image" content="{ORIGIN}/assets/icon.png">
+<meta name="twitter:card" content="summary">"""
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -418,10 +438,7 @@ def page(title, body, active="", wrap_class="", base="", description="", csp=CSP
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:site_name" content="GoBe">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{html.escape(title)} · GoBe">
-<meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="{ORIGIN}/assets/icon.png">
-<meta name="twitter:card" content="summary">
+{card}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="{base}assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="256x256" href="{base}assets/icon.png">
@@ -1150,19 +1167,79 @@ looks exactly like one that was never real, which is the point.</p>
 <a href="/privacy.html">Privacy Policy</a>.</p>
 </div>
 """
+# The app's two invite cards (`InviteCard` in the app repo) as link previews, for
+# when a chat app makes its own from the link instead of showing the one the
+# invite was sent with. Anybody can see these, so they say who neither is from.
 (HERE / "i").mkdir(exist_ok=True)
 (HERE / "i" / "index.html").write_text(
     page(
         "Invite",
         invite,
         base="/",
-        description="Open your GoBe invite in the app. GoBe: leave and find traces of daily moments.",
+        description="Join me and others looking after a GoBe. There's a place for you in the group chat.",
         csp=INVITE_CSP,
         head=f"<script>{INVITE_JS}</script>\n",
+        preview=(
+            "join the group chat on GoBe",
+            "join me and others looking after a GoBe",
+            "assets/invite/group.jpg",
+            "A GoBe and a crowd of friends by a torn foil packet that says: join me and others looking after a GoBe",
+        ),
     ),
     encoding="utf-8",
 )
 print("wrote i/index.html")
+
+# --- /i/two/ : the same, for a chat made for one friend ---------------------
+#
+# Only so that its preview is the friend's card: two people aren't a group. The
+# link is /i/two/?t=<token>, which the app reads exactly as it reads /i/?t=.
+invite_two = f"""<section class="handoff">
+<div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
+<p class="eyebrow">You have been invited</p>
+<h1>Open this in GoBe.</h1>
+<p class="lede">An invite link opens straight in the app and takes you into the
+chat your friend made. If GoBe isn't on this iPhone yet, you'll be taken to the
+App Store to get it.</p>
+<div class="hero-cta">
+<a class="btn" id="open-in-app" href="{APP_STORE_URL}">Open in GoBe</a>
+<a class="btn" href="{APP_STORE_URL}">Get GoBe</a>
+</div>
+<p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
+<p class="note"><a href="/index.html">What is GoBe?</a> · <a href="/support.html">Need a hand?</a></p>
+</section>
+
+<div class="card">
+<h2>What is this?</h2>
+<p>A friend made a chat for the two of you, with a GoBe in it to look after
+together. Opening the link in the app joins you to it.</p>
+<h2>Why can't I see it here?</h2>
+<p>This page shows nothing about the invitation on purpose. A link can be
+forwarded and a web page is public, so saying who sent it would tell anyone the
+link reached.</p>
+<p class="flush">More on how we handle your data in our
+<a href="/privacy.html">Privacy Policy</a>.</p>
+</div>
+"""
+(HERE / "i" / "two").mkdir(exist_ok=True)
+(HERE / "i" / "two" / "index.html").write_text(
+    page(
+        "Invite",
+        invite_two,
+        base="/",
+        description="Help me look after a GoBe. It's a chat for the two of us.",
+        csp=INVITE_CSP,
+        head=f"<script>{INVITE_JS}</script>\n",
+        preview=(
+            "come and chat on GoBe",
+            "help me look after a GoBe",
+            "assets/invite/friend.jpg",
+            "A GoBe and two friends laughing by a torn foil packet that says: help me look after a GoBe",
+        ),
+    ),
+    encoding="utf-8",
+)
+print("wrote i/two/index.html")
 
 # --- /gift/ : a gift made for somebody not on GoBe yet ----------------------
 #
