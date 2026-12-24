@@ -108,7 +108,9 @@ same film on the same foil, "Raise a GoBe with your partner, friends…", then "
 raising it with?" with six real eggs. The one picked there goes to the web app in the
 address (`?egg=…&with=…`) and is the one they get. `assets/home/home.js` and `home.css` are
 built from the web app's own code (`webapp/src/site/` in the app repo) by its `to-site.mjs`,
-which stops if the words here and in the app differ, so change both. `index.html` is by hand.
+which stops if the words here and in the app differ, so change both. `index.html` and its
+pictures come from there too: change them in the app repo, or the next run puts the old ones
+back. Zorp, which people can play with on the page, is the web app's own code.
 The App Store's version can't raise one yet, and the page says so under the eggs. When it can,
 change that line, and the ones in `support.html`. `site/raise-a-gobe` has the page this
 one's lower half came from, and its film.

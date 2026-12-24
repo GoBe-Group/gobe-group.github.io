@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src https://gobe-group.github.io; style-src 'self'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src https://gobe-group.github.io; style-src 'self'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="darkreader-lock">
 <title>Raise a GoBe with your friends</title>
@@ -18,12 +18,14 @@
 <meta property="og:image" content="https://gobeapp.co.uk/assets/home/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three friends and Zorp, the purple GoBe they’re raising">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="stylesheet" href="/assets/home/home.css">
 <script type="module" src="/assets/home/home.js"></script>
 </head>
+<!-- This page lives in the app's repo, as `webapp/src/site/index.html`, beside its script and styles. `to-site.mjs` there puts all of it here. -->
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -31,14 +33,14 @@
   <nav aria-label="Main">
     <a class="quiet" href="#how">How it grows</a>
     <a class="quiet" href="#apps">What it makes</a>
-    <a class="quiet" href="https://app.gobeapp.co.uk/strangers">Meet strangers</a>
+    <a class="quiet" href="#strangers">Meet a stranger</a>
     <a class="quiet" href="/support">Support</a>
     <a class="glass" href="https://app.gobeapp.co.uk/">Open the app</a>
   </nav>
 </header>
 
 <main id="main">
-  <!-- The app's own welcome, word for word (`webapp/src/screens/Start.tsx` in the app repo). If one changes, so does the other: `to-site.mjs` checks. -->
+  <!-- The app's own welcome, word for word (`src/screens/Start.tsx`). If one changes, so does the other: `to-site.mjs` checks. -->
   <section class="welcome">
     <canvas class="pool" aria-hidden="true"></canvas>
     <div class="welcome-words">
@@ -55,9 +57,69 @@
     </footer>
   </section>
 
+  <!-- Zorp, live (`zorp.ts`), and what it's like. It stays where it is while the words go by. What it says, its moods and its quirks are the app's own. -->
+  <section class="zorp" id="zorp" aria-labelledby="zorp-title">
+    <div class="zorp-head">
+      <h2 id="zorp-title">This one’s called Zorp. <span class="line">Go on, <span class="swipe">poke it.</span></span></h2>
+      <p>It’s always in some mood or other, and it only puts up with so much.</p>
+    </div>
+    <div class="zorp-stage">
+      <p class="say me tail zorp-says" role="status"></p>
+      <button type="button" class="zorp-touch" aria-label="Poke Zorp" disabled>
+        <span class="gobe"></span>
+        <img src="/assets/home/grow-3.webp" alt="Zorp, a purple GoBe with four green eyes and a bolt of lightning on its head" width="415" height="474">
+      </button>
+      <div class="zorp-tags" aria-hidden="true">
+        <span class="zones"><i class="blue"><b>Blue</b></i><i class="green"><b>Green</b></i><i class="yellow"><b>Yellow</b></i><i class="red"><b>Red</b></i></span>
+        <span class="chips"></span>
+      </div>
+    </div>
+    <div class="bit" data-bit="mood">
+      <p class="mood"><b>Zorp is in a good mood.</b> <span>Suspiciously good.</span></p>
+      <div class="pokes" role="group" aria-label="Play with Zorp">
+        <button type="button" class="glass lime" data-touch="tap">Poke it</button>
+        <button type="button" class="glass" data-touch="tickle">Tickle it</button>
+        <button type="button" class="glass" data-touch="hold">Hold it</button>
+        <button type="button" class="glass" data-touch="shake">Shake it</button>
+      </div>
+    </div>
+    <div class="bit" data-bit="quirks">
+      <h2>It gets it <span class="swipe">from you.</span></h2>
+      <p>Every <span class="gobe-word">GoBe</span> has three quirks, which show in how it looks and what it does. They come from how you talk to each other, what you make and how you play with it.</p>
+      <!-- Each of these really does bring out that quirk and no other: `npm run check` asks the app (`GoBeTone.swift`). -->
+      <div class="sends" role="group" aria-label="Send Zorp a message">
+        <button type="button" class="say" data-quirk="frosty">k</button>
+        <button type="button" class="say" data-quirk="spicy">WHO ATE MY CHEESE</button>
+        <button type="button" class="say" data-quirk="bubbly">knock knock</button>
+        <button type="button" class="say" data-quirk="cloudy">what if we just moved to lisbon</button>
+        <button type="button" class="say" data-quirk="sunny">i got the job!!</button>
+        <button type="button" class="say" data-quirk="shiny">be nice about my hair</button>
+        <button type="button" class="say" data-quirk="steely">7.30 outside the station. not 7.35</button>
+        <button type="button" class="say" data-quirk="honey">love you, get milk</button>
+        <button type="button" class="say" data-quirk="sparky">why is it called a spatula</button>
+        <button type="button" class="say" data-quirk="leafy">no rush, kettle’s on</button>
+        <button type="button" class="say" data-quirk="misty">sorry for the essay but</button>
+        <button type="button" class="say" data-quirk="rocky">i’ll be there. i said i would</button>
+      </div>
+      <p class="turned" role="status"><b>Tap what you’d send.</b> <span>Zorp has to try everything, feels everything and loves being looked at.</span></p>
+      <p class="fine">In a real chat that takes weeks. Your iPhone works out the tone of what you send and passes on only that, never the words. On the web it goes by what you make and how you play instead.</p>
+    </div>
+    <div class="bit" data-bit="tricks">
+      <h2>Streaks teach it <span class="swipe">tricks.</span></h2>
+      <p>Talk every day and its foil glows. At 7, 30 and 100 days it glows brighter and learns a trick.</p>
+      <div class="tricks" role="group" aria-label="Zorp’s tricks">
+        <button type="button" class="glass pane" data-trick="7"><b>Shuffle</b><small>7 days</small></button>
+        <button type="button" class="glass pane" data-trick="30"><b>Spin</b><small>30 days</small></button>
+        <button type="button" class="glass pane" data-trick="100"><b>Flip</b><small>100 days</small></button>
+      </div>
+      <p class="fine">A streak can miss one day, two from 30 days and three from 100. Its level stays, and so does everything it has learned.</p>
+      <p class="whisper">how long can you all keep it going?</p>
+    </div>
+  </section>
+
   <section class="pick" id="who" aria-labelledby="who-title">
     <h2 id="who-title">Who are you <span class="swipe long">raising it with?</span></h2>
-    <p>Every chat gets an egg of its own. Pick your first.</p>
+    <p>Every chat gets an egg of its own. Pick your first. Starting one takes <a href="/plus">GoBe Plus</a>, and joining a friend’s is free.</p>
     <ul class="eggs">
       <li><a class="card thin" data-with="friends" href="https://app.gobeapp.co.uk/start"><span class="egg" aria-hidden="true"><canvas></canvas></span><span><b>Friends</b><small>One for the whole group chat</small></span></a></li>
       <li><a class="card thin" data-with="two" href="https://app.gobeapp.co.uk/start"><span class="egg" aria-hidden="true"><canvas></canvas></span><span><b>Just the two of us</b><small>One that belongs to you both</small></span></a></li>
@@ -66,46 +128,63 @@
       <li><a class="card thin" data-with="team" href="https://app.gobeapp.co.uk/start"><span class="egg" aria-hidden="true"><canvas></canvas></span><span><b>A team or a club</b><small>One for the whole team</small></span></a></li>
       <li><a class="card thin" data-with="family" href="https://app.gobeapp.co.uk/start"><span class="egg" aria-hidden="true"><canvas></canvas></span><span><b>Family</b><small>One you all look after</small></span></a></li>
     </ul>
-    <!-- When the iPhone app that raises them is out, the last sentence becomes a link to it. -->
-    <p class="small-print">Starting one here takes <a href="/plus">GoBe Plus</a>. Joining a friend’s is free. The <a href="https://apps.apple.com/gb/app/id6779702391">iPhone app</a> can’t raise one yet, so start in your browser, on your phone or your computer.</p>
+    <!-- When the iPhone app that raises them is out, this becomes a link to it. -->
+    <p class="fine">It works in your browser, on your phone or your computer. The <a href="https://apps.apple.com/gb/app/id6779702391">iPhone app</a> can’t raise one yet.</p>
   </section>
 
   <section class="grows" id="how" aria-labelledby="how-title">
     <h2 id="how-title">It hatches when <span class="swipe long">someone joins.</span></h2>
-    <ol class="grow">
-      <li><img src="/assets/home/grow-0.webp" alt="A purple egg" width="346" height="399" loading="lazy"><h3>An egg</h3><p>Pick one and send it to someone.</p></li>
-      <li><img src="/assets/home/grow-1.webp" alt="A small purple GoBe with four eyes, just hatched" width="267" height="322" loading="lazy"><h3>Level 1</h3><p>They join and it hatches. Give it a name.</p></li>
-      <li><img src="/assets/home/grow-2.webp" alt="The same GoBe, bigger" width="316" height="358" loading="lazy"><h3>Level 2</h3><p>100 messages. It’s bigger, with more to say.</p></li>
-      <li><img src="/assets/home/grow-3.webp" alt="The same GoBe, bigger again and glowing" width="415" height="474" loading="lazy"><h3>Level 3</h3><p>500 messages. It has opinions.</p></li>
-      <li><img src="/assets/home/grow-4.webp" alt="The same GoBe at its biggest, laughing" width="484" height="529" loading="lazy"><h3>Level 4</h3><p>2,000 messages. Nobody else has one like it.</p></li>
-    </ol>
-    <p class="streak">Talk every day and it lights up. Miss a day and it waits for you.</p>
+    <div class="growing">
+      <p class="whisper">who’s in there?</p>
+      <ol class="grow">
+        <li><img src="/assets/home/grow-0.webp" alt="A purple egg" width="346" height="399" loading="lazy"><h3>An egg</h3><p>Pick one and send it to someone. It needs a second person to hatch.</p></li>
+        <li><img src="/assets/home/grow-1.webp" alt="A small purple GoBe with four eyes, just hatched" width="267" height="322" loading="lazy"><h3>Level 1</h3><p>They join and it hatches. Give it a name.</p></li>
+        <li><img src="/assets/home/grow-2.webp" alt="The same GoBe, bigger" width="316" height="358" loading="lazy"><h3>Level 2</h3><p>100 messages. It’s bigger, with more to say.</p></li>
+        <li><img src="/assets/home/grow-3.webp" alt="The same GoBe, bigger again and glowing" width="415" height="474" loading="lazy"><h3>Level 3</h3><p>500 messages. It has opinions.</p></li>
+        <li><img src="/assets/home/grow-4.webp" alt="The same GoBe at its biggest, laughing" width="484" height="529" loading="lazy"><h3>Level 4</h3><p>2,000 messages. It knows everything it’s going to.</p></li>
+      </ol>
+    </div>
   </section>
 
   <section class="ours" aria-labelledby="ours-title">
     <div class="copy">
       <h2 id="ours-title">You all raise the <span class="swipe long">same one.</span></h2>
-      <p>One chat, one GoBe. Name it and it’s named for all of you. Its level, its streak and everything it learns belong to the whole chat.</p>
-      <p>Two friends, a couple, a house of five. Every chat you’re in has its own.</p>
+      <p>There’s one Zorp for the whole chat. Whoever joins becomes an owner. Whoever leaves stops being one, and Zorp stays with everyone else.</p>
+      <p>Name it and it’s named for all of you. Every other chat you’re in has its own.</p>
     </div>
     <div class="scene">
-      <img class="phone" src="/assets/home/screen-zorp.webp" alt="The page of a GoBe called Zorp: Level 3, charged for 12 days, 500 messages. It has just learned how to say “And then what?”" width="640" height="1391" loading="lazy">
-      <img class="person kofi" src="/assets/home/kofi.webp" alt="" loading="lazy">
-      <img class="person priya" src="/assets/home/priya.webp" alt="" loading="lazy">
-      <img class="person tom" src="/assets/home/tom.webp" alt="" loading="lazy">
+      <img class="phone" src="/assets/home/screen-zorp.webp" alt="Zorp’s page in the app: Level 3, charged for 12 days, 500 messages. It has just learned how to say “And then what?”" width="640" height="1391" loading="lazy">
+      <img class="person kofi" src="/assets/home/kofi.webp" alt="" width="460" height="413" loading="lazy">
+      <img class="person priya" src="/assets/home/priya.webp" alt="" width="460" height="394" loading="lazy">
+      <img class="person tom" src="/assets/home/tom.webp" alt="" width="441" height="460" loading="lazy">
     </div>
   </section>
 
   <section class="makes" id="apps" aria-labelledby="makes-title">
     <h2 id="makes-title">Say its name, it makes <span class="swipe long">an app.</span></h2>
+    <p>Everyone in the chat can use what it makes, and there are ready-made ones to add for free. To talk to it, or ask it for something new, you need <a href="/plus">GoBe Plus</a>.</p>
     <ul class="asks" tabindex="0" aria-label="Things GoBes have made">
-      <li><p class="ask"><b>@Zorp</b> make snakes and ladders. loser washes up</p><img class="phone" src="/assets/home/screen-snakes.webp" alt="A neon snakes and ladders board the chat is playing, called Loser washes up" width="640" height="1391" loading="lazy"></li>
-      <li><p class="ask"><b>@Blip</b> keep score of whos late</p><img class="phone" src="/assets/home/screen-late.webp" alt="A leaderboard called Late again, with 18 times late against 1" width="640" height="1391" loading="lazy"></li>
-      <li><p class="ask"><b>@Bean</b> pick our dinner</p><img class="phone" src="/assets/home/screen-dinner.webp" alt="A spinner called Dinner that has landed on leo cooks" width="640" height="1391" loading="lazy"></li>
-      <li><p class="ask"><b>@Kip</b> whos in on sunday</p><img class="phone" src="/assets/home/screen-sunday.webp" alt="A list for Sunday 11am with 3 of 5 people going" width="640" height="1391" loading="lazy"></li>
-      <li id="pages"><p class="ask">a neon page for my band</p><img class="phone" src="/assets/home/screen-band.webp" alt="A neon profile page for a band, with a cassette, gigs and merch" width="640" height="1391" loading="lazy"></li>
+      <li><p class="ask"><b>@Zorp</b> make snakes and ladders. loser washes up</p><img class="phone" src="/assets/home/screen-snakes.webp" alt="A neon snakes and ladders board the chat is playing, called Loser washes up" width="640" height="1391" loading="lazy"><p><b>Housemates</b> Bills and bins, without anyone having to chase.</p></li>
+      <li><p class="ask"><b>@Blip</b> keep score of whos late</p><img class="phone" src="/assets/home/screen-late.webp" alt="A leaderboard called Late again, with 18 times late against 1" width="640" height="1391" loading="lazy"><p><b>Friends</b> Plans that make it out of the chat.</p></li>
+      <li><p class="ask"><b>@Bean</b> pick our dinner</p><img class="phone" src="/assets/home/screen-dinner.webp" alt="A spinner called Dinner that has landed on leo cooks" width="640" height="1391" loading="lazy"><p><b>Just the two of us</b> Dinner, films and weekends, decided together.</p></li>
+      <li><p class="ask"><b>@Kip</b> whos in on sunday</p><img class="phone" src="/assets/home/screen-sunday.webp" alt="A list for Sunday 11am with 3 of 5 people going" width="640" height="1391" loading="lazy"><p><b>A team or a club</b> Everyone turns up knowing the plan.</p></li>
+      <li id="pages"><p class="ask">a neon page for my band</p><img class="phone" src="/assets/home/screen-band.webp" alt="A neon profile page for a band, with a cassette, gigs and merch" width="640" height="1391" loading="lazy"><p><b>Your own page</b> Say what you’re into and it mixes a look for you.</p></li>
     </ul>
-    <p class="plus">Everyone in the chat can use what it makes, and there are ready-made apps to add for free. To talk to it, or ask it for something new, you need <a href="/plus">GoBe Plus</a>.</p>
+  </section>
+
+  <section class="strangers" id="strangers" aria-labelledby="strangers-title">
+    <div class="bag" aria-hidden="true">
+      <span class="peek"><img src="/assets/look/hill.webp" alt="" width="520" height="479" loading="lazy"></span>
+      <img class="bag-egg" src="/assets/home/egg-green.webp" alt="" width="432" height="432" loading="lazy">
+      <img class="packet" src="/assets/look/packet.webp" alt="" width="781" height="568" loading="lazy">
+      <p class="whisper">who’s it going to be?</p>
+    </div>
+    <div class="copy">
+      <h2 id="strangers-title">Or raise one with <span class="swipe long">a stranger.</span></h2>
+      <p>You’re put in a chat with someone at random, and there’s an egg in it. Talk, and a <span class="gobe-word">GoBe</span> hatches. If you both register, you get to keep it.</p>
+      <p>It’s free and you don’t need an account to start. You have to be 18 or over.</p>
+      <a class="glass lime wide" href="https://app.gobeapp.co.uk/strangers">Find someone</a>
+    </div>
   </section>
 
   <section class="end" aria-labelledby="end-title">
@@ -125,6 +204,7 @@
     <a href="/"><img class="wordmark" src="/wordmark.png" alt="GoBe home" width="600" height="279"></a>
     <nav aria-label="Help and information">
       <a href="/plus">GoBe Plus</a>
+      <a href="https://app.gobeapp.co.uk/strangers">Meet a stranger</a>
       <a href="/support">Support</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
@@ -134,7 +214,6 @@
   </div>
   <div class="base">
     <span>© 2026 GoBe</span>
-    <a href="https://app.gobeapp.co.uk/strangers">Make a group chat of strangers into an app (18+)</a>
     <a href="#top">Back to top</a>
   </div>
 </footer>
