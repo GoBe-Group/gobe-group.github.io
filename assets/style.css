@@ -303,7 +303,7 @@ footer.site nav a:hover{text-decoration:underline}
 
 /* /film: the 1.5 launch film on its own page, for sharing. Square on a
    desktop, the vertical cut on a phone. */
-.launch-film{display:block;width:100%;max-width:760px;aspect-ratio:16/9;margin:28px auto 8px;
+.launch-film{display:block;width:100%;max-width:640px;aspect-ratio:1/1;margin:28px auto 8px;
   border-radius:22px;background:#dfe3ea}
 .launch-film.tall{display:none}
 .store-badge{display:inline-block;margin:18px auto 4px}

@@ -360,7 +360,7 @@ footer.site nav a:hover{text-decoration:underline}
 
 /* /film: the 1.5 launch film on its own page, for sharing. Square on a
    desktop, the vertical cut on a phone. */
-.launch-film{display:block;width:100%;max-width:760px;aspect-ratio:16/9;margin:28px auto 8px;
+.launch-film{display:block;width:100%;max-width:640px;aspect-ratio:1/1;margin:28px auto 8px;
   border-radius:22px;background:#dfe3ea}
 .launch-film.tall{display:none}
 .store-badge{display:inline-block;margin:18px auto 4px}
@@ -1276,35 +1276,38 @@ retired(
 )
 
 # ─── /film: the launch film, on a page of its own to link to ────────────────
-# Chats talking and their GoBes growing (`assets/raise/`), with controls. The 1.5 launch film that was
-# here is still in GoBe-Group/gobe-films.
+# The film files break the Cloudflare Workers build whenever they are in this
+# repo (even ignored), so they live in GoBe-Group/gobe-films on GitHub Pages.
+FILM_HOST = "https://gobe-group.github.io"
 # GoBe is on every storefront now, and the country-less link sends each
 # visitor to their own (checked 29 Sep 2026; it used to 404 when UK-only).
 APP_STORE_GLOBAL_URL = f"https://apps.apple.com/app/{APP_STORE_SLUG}/id{APP_STORE_ID}"
+FILM_DIR = FILM_HOST + "/gobe-films/launch"
 FILM_CSP = (
-    "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; font-src 'self'; "
+    "default-src 'none'; img-src 'self'; media-src 'self' " + FILM_HOST + "; style-src 'self'; font-src 'self'; "
     "base-uri 'none'; form-action 'none'"
 )
 film = f"""<section class="handoff">
-<p class="eyebrow">The film</p>
-<h1>raise a GoBe <mark>together</mark></h1>
-<p class="lede">Every chat comes with an egg. The more you talk, the more it grows.</p>
-<video class="launch-film square" src="/assets/raise/hero-land.mp4" controls playsinline preload="metadata"
-  poster="/assets/raise/hero-land.webp" aria-label="Chats talking, and their GoBes growing. There is no sound."></video>
-<video class="launch-film tall" src="/assets/raise/hero-port.mp4" controls playsinline preload="none"
-  poster="/assets/raise/hero-port.webp" aria-label="Chats talking, and their GoBes growing. There is no sound."></video>
+<p class="eyebrow">GoBe 1.5</p>
+<h1>the internet <mark>is outside</mark></h1>
+<p class="lede">GoBe is a map of photos and notes that people leave where they are.
+You can only open one where it was left, so you walk there.</p>
+<video class="launch-film square" src="{FILM_DIR}/launch-square.mp4" controls playsinline preload="metadata"
+  poster="/assets/films/launch.jpg" aria-label="The GoBe launch film"></video>
+<video class="launch-film tall" src="{FILM_DIR}/launch-vertical.mp4" controls playsinline preload="none"
+  poster="/assets/films/launch-vertical.jpg" aria-label="The GoBe launch film"></video>
 <a class="store-badge" href="{APP_STORE_GLOBAL_URL}"><img src="/assets/appstore-badge.svg" alt="Download on the App Store" width="240" height="80"></a>
 <p class="note">Free on iPhone. For ages 16 and over.</p>
-<p class="note"><a href="/index.html#how">How it works</a> &nbsp; <a href="/privacy.html">Privacy</a> &nbsp; <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+<p class="note"><a href="/index.html">How it works</a> &nbsp; <a href="/privacy.html">Privacy</a> &nbsp; <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </section>
 """
 (HERE / "film").mkdir(exist_ok=True)
 (HERE / "film" / "index.html").write_text(
     page(
-        "Raise a GoBe together",
+        "The internet is outside",
         film,
         base="/",
-        description="Every chat on GoBe comes with an egg. The more you talk, the more it grows.",
+        description="GoBe is a map of photos and notes people leave where they are. You can only open one where it was left.",
         csp=FILM_CSP,
     ),
     encoding="utf-8",

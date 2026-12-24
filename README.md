@@ -28,15 +28,10 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
   "Press play and walk", "Leave a trace where you stood", "Go there to read it").
   All of it is generated from the `home` block in `build.py`, **not** edited
   here — see the warning below.
-- `assets/raise/` — the film on `/film`, and everything for the home page about
-  raising a GoBe (`home.css`, `home.js`, the pictures). That page is
-  `index.html` on `site/raise-a-gobe`. The film is `hero-land.mp4` (computers)
-  and `hero-port.mp4` (phones): silent, 24 seconds, drawn in the GoBe app repo
-  in `marketing/launch-film-2026-12-22/concepts/make3/film-home`
-  (`render-all.sh`, then `encode.sh <this repo>/assets/raise`). Safari only
-  plays a film it can ask for in parts, and Workers assets always send the
-  whole file, so `routing.mjs` answers those requests itself (`/assets/raise/*`
-  in `run_worker_first`).
+- The home page about raising a GoBe, and its film, are on `site/raise-a-gobe`.
+  Cloudflare's build fails while new film files are in this repo (September and
+  24 December 2026), so put `hero-land.mp4` and `hero-port.mp4` in
+  GoBe-Group/gobe-films, as for `/film`, before that page goes to `main`.
 - `u/index.html` — where a shared profile link
   (`/u/?h=<handle>`) lands when iOS didn't hand it to the app. Shows no profile
   data by design, only a way into the app: it fires `gobe://u/?h=<handle>` to
