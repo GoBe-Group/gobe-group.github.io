@@ -13,22 +13,30 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
 - `privacy.html` — Privacy Policy (App Store "Privacy Policy URL")
 - `terms.html` — Terms of Service
 - `support.html` — Support & contact (App Store "Support URL")
-- `index.html` — landing page. Since 23 December 2026 it sells raising a GoBe,
-  in the look of the launch trailer, and is written by hand **here**, with
-  everything it uses in `assets/raise/` (`home.css`, `home.js`, the pictures).
-  `build.py` doesn't write it. Neither should the web app's site builder
-  (`webapp/website/build.mjs`), which made the page before this one: leave out
-  its `index.html` when copying its other pages in.
-  The film behind the words is `hero-land.mp4` (computers) and
-  `hero-port.mp4` (phones): silent, 24 seconds, and the last picture runs into
-  the first. It is drawn in the GoBe app repo, in
-  `marketing/launch-film-2026-12-22/concepts/make3/film-home` (`render-all.sh`,
-  then `encode.sh <this repo>/assets/raise`). The still of the same name shows
-  until it plays, and instead of it for anybody who has asked their device for
-  less motion or less data.
-  Safari only plays a film it can ask for in parts, and Workers assets always
-  send the whole file, so `routing.mjs` answers those requests itself
-  (`/assets/raise/*` in `run_worker_first`).
+- `index.html` — landing page. Since 8 Dec 2026 it is the "Build YOUR
+  internet" site, written by hand in the GoBe app repo
+  (`marketing/build-your-internet-2026-12-07/site-simple`) and copied here,
+  with its pictures in `assets/home/`. `build.py` no longer writes it. It was
+  edited here on 24 Dec 2026 (see "How it looks"), so carry those edits over
+  before copying it from the app repo again. The
+  1.5 landing page it replaced was, in the 1.5 look: the page is paper, the
+  iridescent foil is the fog (the screen wrapped round everyday life), torn
+  wherever the page says "go outside", with a biro line round the window as the
+  app draws round its pages. Martian Mono headings, Avenir body, Caveat for the
+  odd handwritten line, all fonts self-hosted. Copy is in the app's own voice:
+  plain, direct, second person, using its words (trace, trail, fog, sealed,
+  "Press play and walk", "Leave a trace where you stood", "Go there to read it").
+  All of it is generated from the `home` block in `build.py`, **not** edited
+  here — see the warning below.
+- `assets/raise/` — the film on `/film`, and everything for the home page about
+  raising a GoBe (`home.css`, `home.js`, the pictures). That page is
+  `index.html` on `site/raise-a-gobe`. The film is `hero-land.mp4` (computers)
+  and `hero-port.mp4` (phones): silent, 24 seconds, drawn in the GoBe app repo
+  in `marketing/launch-film-2026-12-22/concepts/make3/film-home`
+  (`render-all.sh`, then `encode.sh <this repo>/assets/raise`). Safari only
+  plays a film it can ask for in parts, and Workers assets always send the
+  whole file, so `routing.mjs` answers those requests itself (`/assets/raise/*`
+  in `run_worker_first`).
 - `u/index.html` — where a shared profile link
   (`/u/?h=<handle>`) lands when iOS didn't hand it to the app. Shows no profile
   data by design, only a way into the app: it fires `gobe://u/?h=<handle>` to
@@ -90,6 +98,24 @@ this changed.
 
 ## How it looks
 
+Since 24 Dec 2026 the site wears the look of the launch trailer (the app repo's
+`marketing/launch-film-2026-12-22`, cut 9) and of the app's invite cards:
+
+- One sheet of pale iridescent foil behind everything, still while the page moves.
+  Dark foil, the crowd and the torn packet close the home page, as on an invite card.
+- Lowercase Arial pressed to 80% wide, one swipe of lime felt tip (`<mark>`) on the
+  words that matter. On the home page headings type themselves as they come up; with
+  reduced motion or no script they're simply there.
+- Black and white cut-out people with a white scissor edge, big, over the phones and
+  cards. White or lime bubbles outlined in biro; a blue one for asking `@GoBe`.
+- The pictures are in `assets/look/`. The people are the trailer's, and aren't real.
+- `index`, `support`, `privacy`, `terms` and `404` share `assets/site-<hash>.css` and
+  `.js`: a change gets a new name, and older names stay for pages people have cached.
+  The rest get their style from `build.py`, and `/plus/` and `/t/` from `templates/`.
+
+The home page only shows what the app on the App Store does. The one about raising a
+GoBe, with its film and prices, waits on `site/raise-a-gobe` until that app is out.
+
 On 24 Dec 2026 the owner asked for the logo wherever a page mentions GoBe, and for
 no "claudisms" (claudisms.ai). In practice that has meant:
 
@@ -103,12 +129,12 @@ no "claudisms" (claudisms.ai). In practice that has meant:
   paper are photographs of foil and paper.
 - Plain words: no em dashes, emojis or paired slogans.
 
-## Everything here is generated: edit `build.py`, never the output
+## What is generated: edit `build.py`, never the output
 
-**`build.py` writes every `.html` file and `assets/style.css`.** Editing those
-directly appears to work and is then silently thrown away by the next
-`python3 build.py`, which is a genuinely easy hour to lose. The page copy lives
-in the `home` / `support` blocks of `build.py`; the stylesheet lives in the
+**`build.py` writes the pages in folders (`/i/`, `/plus/` and so on) and
+`assets/style.css`.** `index`, `support` and `404`, and everything round the legal text
+in `privacy` and `terms`, are edited by hand. Editing a written page directly appears to work and is then silently thrown away by the next
+`python3 build.py`, which is a genuinely easy hour to lose. The stylesheet lives in the
 `CSS` constant at the top of it. The Plus page's source is
 `templates/plus.html`. The legal markdown and images under `assets/` are also
 hand-maintained sources.

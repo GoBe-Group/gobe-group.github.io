@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F7F7">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-eU3bsdV7uXT8TpLADf94HHWFA3vslX4vyBAr9X+68hE='; script-src 'sha256-CGod+ZOiOr7JQbMMBHvyiTGNByJeBCWSLXhze/gD0A0='; img-src 'self'; connect-src https://hoskgiuquxykoywiggjk.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-qi91wbMbVIpbpY5+AmjX+dxavGUy5iZ96ytkdit4seE='; script-src 'sha256-CGod+ZOiOr7JQbMMBHvyiTGNByJeBCWSLXhze/gD0A0='; img-src 'self'; connect-src https://hoskgiuquxykoywiggjk.supabase.co; base-uri 'none'; form-action 'none'">
 <!--
   gobeapp.co.uk/plus — GoBe Plus, bought on the web with Stripe.
 
@@ -25,21 +25,16 @@
   the keychain: the access token only ever goes to Supabase.
 
   It looks like the app (GoBeColors.swift): paper and black ink, the blue biro, the green felt tip coloured in behind what's
-  on, and buttons of the app's soft foil. Headings in the app's digital face,
+  on; and like the launch trailer: its foil behind, lime buttons. Headings in the app's digital face,
   Arial pressed to 80% width and never bold.
 -->
 <style>
   :root {
-    --paper: #F7F7F7; --card: #FFFFFF; --ink: #111114; --ink-soft: #2E2F36; --muted: #52535A;
+    --paper: #DFE2EA; --card: #FFFFFF; --ink: #111114; --ink-soft: #2E2F36; --muted: #2C2D35;
     --biro: #2331B8; --biro-line: rgba(35, 49, 184, .7); --cobalt: #1E45D8; --red: #C8321F;
     --digital: Arial, "Helvetica Neue", Helvetica, sans-serif;
     --sans: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     --felt-rim: inset 0 0 0 1.5px rgba(108, 170, 20, .6);
-    --foil-light: linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 38%, rgba(0,0,0,0) 68%, rgba(0,0,0,.06) 100%);
-    --foil-rim: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.35);
-    --lift: 0 2.5px 7px rgba(30,30,46,.22), 0 .6px 1.2px rgba(0,0,0,.08);
-    --lift-up: 0 5px 13px rgba(30,30,46,.24), 0 1px 2px rgba(0,0,0,.08);
-    --lift-down: 0 1px 2.5px rgba(30,30,46,.2);
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -48,10 +43,17 @@
     font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased;
     display: flex; justify-content: center; padding: 34px 24px 60px; overflow-x: hidden;
   }
-  /* paper fibre, as in the app */
+  /* the trailer's foil, still while the page moves over it */
   body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90;
-    opacity: .04; mix-blend-mode: multiply; background-image: url("/assets/grain.svg");
+    content: ""; position: fixed; z-index: -1; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh;
+    background: linear-gradient(#ffffff70, #ffffff70), url("/assets/look/foil-wide.webp") center / cover;
+  }
+  @media (max-aspect-ratio: 1/1) { body::before { background-image: linear-gradient(#ffffff70, #ffffff70), url("/assets/look/foil-tall.webp"); } }
+  /* one swipe of lime felt tip on the words that matter */
+  mark { position: relative; isolation: isolate; background: none; color: inherit; white-space: nowrap; }
+  mark::before {
+    content: ""; position: absolute; inset: .05em -.14em -.17em -.12em; z-index: -1;
+    background: url("/assets/look/swipe.webp") center / 100% 100% no-repeat; filter: saturate(1.35) brightness(1.18);
   }
   /* the logo, wherever the page says GoBe; the word is still there to read out */
   .gobe {
@@ -74,7 +76,7 @@
     font-family: var(--digital); font-weight: 400; letter-spacing: -.01em; color: var(--ink);
     width: 125%; transform: scaleX(.8); transform-origin: 0 0; text-wrap: balance;
   }
-  h1 { font-size: clamp(40px, 11vw, 54px); line-height: 1.02; margin: 0 0 14px; }
+  h1 { font-size: clamp(48px, 13.4vw, 66px); line-height: .98; letter-spacing: -.045em; margin: 0 0 22px; }
   .lede { margin: 0 0 28px; color: var(--ink-soft); font-size: 18px; line-height: 1.5; }
   .say { font-size: 34px; line-height: 1.08; margin: 0 0 10px; }
   /* the green felt tip, coloured in behind what's on */
@@ -96,20 +98,16 @@
   input::placeholder { color: #8A8C99; }
   input:focus { outline: 2.5px solid var(--cobalt); outline-offset: 1px; border-color: var(--cobalt); }
 
-  /* the one thing to do: a pill of the app's soft foil, lifted off the page */
+  /* the one thing to do: the lime pill on the app's invite cards */
   .button {
-    display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: center;
-    margin: 0 0 12px; padding: 14px 24px 13px; border: 0; border-radius: 999px; cursor: pointer;
-    font: 600 17px/1.1 var(--sans); letter-spacing: -.005em; color: var(--ink); text-decoration: none;
-    text-shadow: 0 1px 0 rgba(255,255,255,.8);
-    background: var(--foil-light), #ECEDF0 url("/assets/foil-button.jpg") 30% 40% / 100% auto no-repeat;
-    box-shadow: var(--foil-rim), var(--lift);
+    display: flex; width: 100%; min-height: 54px; align-items: center; justify-content: center;
+    margin: 0 0 12px; padding: 14px 24px 15px; border: 0; border-radius: 999px; cursor: pointer;
+    font: 400 19px/1.1 var(--digital); letter-spacing: -.03em; color: var(--ink); text-decoration: none; background: #C4F04C;
   }
-  .button:hover { color: var(--ink); box-shadow: var(--foil-rim), var(--lift-up); }
-  .button:active { box-shadow: var(--foil-rim), var(--lift-down); }
-  .button[disabled] { cursor: default; opacity: .5; box-shadow: var(--foil-rim); }
+  .button:hover { color: var(--ink); background: #D3FB62; }
+  .button[disabled] { cursor: default; opacity: .5; }
   @media (prefers-reduced-motion: no-preference) {
-    .button { transition: transform .12s ease, box-shadow .12s ease; }
+    .button { transition: transform .12s ease, background .12s ease; }
     .button:not([disabled]):hover { transform: translateY(-1px); }
     .button:not([disabled]):active { transform: translateY(1px); }
   }
@@ -159,7 +157,7 @@
 <body>
 <main>
   <a class="brand" href="/"><img src="/assets/gobe-logo.png" alt="GoBe" width="520" height="231"><span>Plus</span></a>
-  <h1 id="title">Talk to your GoBes, <span class="felt">and have them build.</span></h1>
+  <h1 id="title">talk to your GoBes <mark>and have them build</mark></h1>
   <p class="lede" id="sub">Raising a <span class="gobe">GoBe</span> is free. With <span class="gobe">GoBe</span> Plus it talks to you, and makes apps for the chat it lives in.</p>
 
   <p class="error" id="error" role="alert" hidden></p>
