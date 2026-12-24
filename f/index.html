@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'sha256-v3VwtiHi6YJJIDBYT/wtJMfcdYcafOQvqc1EWLgkkmQ='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>You&#x27;re invited · GoBe</title>
-<meta name="description" content="A friend invited you to GoBe. Get the app and bring their invite code.">
+<title>A friend invited you · GoBe</title>
+<meta name="description" content="GoBe is a messaging app where every chat raises a GoBe. Get it, then find your friend by their username. You don&#x27;t need a code.">
 <meta property="og:site_name" content="GoBe">
 <meta property="og:type" content="website">
-<meta property="og:title" content="You&#x27;re invited · GoBe">
-<meta property="og:description" content="A friend invited you to GoBe. Get the app and bring their invite code.">
+<meta property="og:title" content="A friend invited you · GoBe">
+<meta property="og:description" content="GoBe is a messaging app where every chat raises a GoBe. Get it, then find your friend by their username. You don&#x27;t need a code.">
 <meta property="og:image" content="https://gobeapp.co.uk/assets/icon.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -18,68 +18,22 @@
 <link rel="icon" type="image/png" sizes="256x256" href="/assets/icon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
-<script>(function(){
-  var STORE = "https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391";
-  var q = new URLSearchParams(location.search);
-  var raw = q.get('c');
-  if (!raw) {
-    try { raw = decodeURIComponent(location.pathname.replace(/^\/f\/?/, '')); }
-    catch (e) { raw = ''; }
-  }
-  var code = (raw || '').trim().replace(/\/+$/, '').toUpperCase();
-  var ok = /^[A-Z0-9]{4,12}$/.test(code);
-  var auto = q.get('noauto') !== '1';
-  var gone = false;
-  function go() { if (!gone) { gone = true; location.replace(STORE); } }
-
-  function start() {
-    var shown = document.getElementById('invite-code');
-    var get = document.getElementById('get-gobe');
-    var open = document.getElementById('open-in-app');
-    if (shown) shown.textContent = ok ? code : '';
-    if (!ok) {
-      var box = document.getElementById('code-box');
-      if (box) box.hidden = true;
-    }
-    if (open && ok) open.href = 'gobe://f/?c=' + encodeURIComponent(code);
-    if (get) {
-      get.addEventListener('click', function (event) {
-        if (!ok || !navigator.clipboard) return;
-        event.preventDefault();
-        navigator.clipboard.writeText(code).then(go, go);
-      });
-    }
-    if (auto) setTimeout(go, 1600);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
-  } else {
-    start();
-  }
-})();</script>
 </head>
 <body>
 <div class="frame" aria-hidden="true"></div>
 <main class="col">
 <header class="site"><div class="bar">
 <a class="brand" href="/index.html"><img src="/assets/gobe-logo.png" alt="GoBe" width="520" height="231"></a>
-<nav class="top"><a href="/index.html#how">How it works</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a><a class="get" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Get the app</a></nav>
+<nav class="top"><a href="/index.html#how">How it grows</a><a href="/index.html#apps">What it makes</a><a href="/support.html">Support</a><a class="get" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Get the app</a></nav>
 </div></header>
 <section class="handoff">
 <div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
 <p class="eyebrow">A friend invited you</p>
-<h1>Get GoBe, and bring their code.</h1>
-<div id="code-box">
-<p class="lede">Your invite code</p>
-<p class="invite-code" id="invite-code"></p>
-<p class="note">Taking you to the App Store. Once GoBe is on your phone, open
-this link again and the code goes in by itself: it puts points on your GoBe
-Score straight away, and on theirs once you leave your first trace.</p>
-</div>
+<h1>Come and raise one together.</h1>
+<p class="lede">GoBe is a messaging app where every chat raises a GoBe. Get it, then find your friend by their username. You don't need a code.</p>
 <div class="hero-cta">
-<a class="btn" id="get-gobe" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Get GoBe</a>
-<a class="btn" id="open-in-app" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Already have it? Open GoBe</a>
+<a class="btn" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Get GoBe</a>
+<a class="btn" href="https://app.gobeapp.co.uk/">Open in your browser</a>
 </div>
 <p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
 <p class="note"><a href="/index.html">What is GoBe?</a> · <a href="/support.html">Need a hand?</a></p>

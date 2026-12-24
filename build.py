@@ -2,7 +2,7 @@
 """Refresh GoBe's legal documents from Markdown and build link handoffs.
 
 Run:  python3 build.py
-Outputs: privacy.html, terms.html, t/index.html,
+Outputs: privacy.html, terms.html, the link pages (u, g, i, gift, f, t), film, plus,
          assets/style.css, assets/grain.svg, .well-known/security.txt, .nojekyll
 
 Security posture (static site, so hardened at the document level):
@@ -48,6 +48,8 @@ APP_STORE_URL = f"https://apps.apple.com/gb/app/{APP_STORE_SLUG}/id{APP_STORE_ID
 # iOS didn't hand the universal link over (in-app browsers strip them, and a
 # "Safari" breadcrumb tap turns them off for the session).
 APP_SCHEME = "gobe"
+# GoBe in a browser. It opens the same chats, pages and chat invites as the app.
+WEB_APP = "https://app.gobeapp.co.uk"
 
 # Content-Security-Policy — everything same-origin, no scripts, no third parties.
 CSP = ("default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; "
@@ -108,6 +110,7 @@ body::before{
   border:3px solid var(--ink); border-radius:30px;
 }
 img,video{max-width:100%; height:auto; display:block}
+[hidden]{display:none!important}
 a{color:var(--ink); text-decoration-color:var(--go); text-underline-offset:3px; text-decoration-thickness:2px}
 a:hover{color:#000}
 p{margin:0 0 16px}
@@ -369,7 +372,7 @@ main.col h1::after{content:""; display:inline-block; width:.62em; height:.62em; 
 
 /* /film: the 1.5 launch film on its own page, for sharing. Square on a
    desktop, the vertical cut on a phone. */
-.launch-film{display:block;width:100%;max-width:640px;aspect-ratio:1/1;margin:28px auto 8px;
+.launch-film{display:block;width:100%;max-width:760px;aspect-ratio:16/9;margin:28px auto 8px;
   border-radius:22px;background:#dfe3ea;box-shadow:0 24px 50px rgba(16,26,69,.18)}
 .launch-film.tall{display:none}
 .store-badge{display:inline-block;margin:18px auto 4px}
@@ -406,7 +409,7 @@ def page(title, body, active="", wrap_class="", base="", description="", csp=CSP
         cls = ' class="active"' if active == href else ""
         return f'<a href="{base}{href}"{cls}>{label}</a>'
     main_class = wrap_class or "col"
-    desc = description or f"GoBe: leave and find traces of daily moments. {title}."
+    desc = description or f"GoBe: raise one together in every chat. {title}."
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -433,7 +436,7 @@ def page(title, body, active="", wrap_class="", base="", description="", csp=CSP
 <main class="{main_class}">
 <header class="site"><div class="bar">
 <a class="brand" href="{base}index.html"><img src="{base}assets/gobe-logo.png" alt="GoBe" width="520" height="231"></a>
-<nav class="top">{nav('index.html#how','How it works')}{nav('privacy.html','Privacy')}{nav('terms.html','Terms')}{nav('support.html','Support')}<a class="get" href="{APP_STORE_URL}">Get the app</a></nav>
+<nav class="top">{nav('index.html#how','How it grows')}{nav('index.html#apps','What it makes')}{nav('support.html','Support')}<a class="get" href="{APP_STORE_URL}">Get the app</a></nav>
 </div></header>
 {body}
 </main>
@@ -566,6 +569,8 @@ wk.mkdir(exist_ok=True)
                         # Both forms: "/u/" is the link we actually share
                         # (the handle rides in ?h=), "/u/*" covers the older
                         # pretty-path links that are still out there.
+                        # Not /f/, /gift/ or /t/: GoBe 2.0 has nowhere to put
+                        # them (`ChatLink`), so their pages here say so instead.
                         "components": [
                             {"/": "/u/", "comment": "profile links"},
                             {"/": "/u/*", "comment": "profile links (path form)"},
@@ -573,12 +578,6 @@ wk.mkdir(exist_ok=True)
                             {"/": "/g/*", "comment": "gathering links (path form)"},
                             {"/": "/i/", "comment": "invite links"},
                             {"/": "/i/*", "comment": "invite links (path form)"},
-                            {"/": "/f/", "comment": "friend invite links"},
-                            {"/": "/f/*", "comment": "friend invite links (path form)"},
-                            {"/": "/gift/", "comment": "gift links"},
-                            {"/": "/gift/*", "comment": "gift links (path form)"},
-                            {"/": "/t/", "comment": "trace links"},
-                            {"/": "/t/*", "comment": "trace links (path form)"},
                         ],
                     }
                 ]
@@ -846,9 +845,8 @@ HOME_CSP = (
 # Both are attempted in that order: fire the scheme, and if we're still here a
 # beat later, the app isn't there to take it, so go to the App Store.
 #
-# It still shows NO profile data — not the name, avatar, or traces. Profiles in
-# GoBe are behind sign-in and bond-gated, and a public web page would quietly
-# undo that. The handle sits in the URL, is passed to the app, and is never
+# It still shows NO profile data. Who can see a page is its owner's choice, and
+# GoBe on the web asks the server before showing one; this page can't. The handle sits in the URL, is passed to the app, and is never
 # rendered here.
 #
 # The one script on the whole site lives here, because only JavaScript can read
@@ -898,6 +896,9 @@ HANDOFF_JS = f"""(function(){{
       if (appURL) openBtn.href = appURL;
       openBtn.addEventListener('click', reach);
     }}
+    // Pages open in GoBe on the web too.
+    var web = document.getElementById('open-on-web');
+    if (web && ok) web.href = '{WEB_APP}/u/' + encodeURIComponent(handle);
     // On an iPhone the whole point of the link is to land in the app, so don't
     // wait for a second tap. Elsewhere (desktop, Android) there's no app to
     // reach, so the page just explains itself and offers the App Store.
@@ -920,11 +921,12 @@ HANDOFF_CSP = (
 profile = f"""<section class="handoff">
 <div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
 <p class="eyebrow">Someone shared their GoBe</p>
-<h1>Open this profile in GoBe.</h1>
-<p class="lede">Profile links open straight in the app. If GoBe isn't on this
-iPhone yet, you'll be taken to the App Store to get it.</p>
+<h1>Open their page.</h1>
+<p class="lede">It opens in the app if you have GoBe on your iPhone. You can also
+see it in your browser.</p>
 <div class="hero-cta">
 <a class="btn" id="open-in-app" href="{APP_STORE_URL}">Open in GoBe</a>
+<a class="btn" id="open-on-web" href="{WEB_APP}/">Open in your browser</a>
 <a class="btn" href="{APP_STORE_URL}">Get GoBe</a>
 </div>
 <p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
@@ -932,10 +934,9 @@ iPhone yet, you'll be taken to the App Store to get it.</p>
 </section>
 
 <div class="card">
-<h2>Why can't I see the profile here?</h2>
-<p>GoBe profiles aren't public web pages. What someone has posted is visible inside
-the app, to people they've added, not to anyone holding a link. So this page hands
-you over to the app rather than showing you their traces.</p>
+<h2>Why can't I see it here?</h2>
+<p>Everyone on GoBe chooses who can open their page: anyone with the link, or only people
+who are signed in. This page can't tell which, so it leaves that to GoBe.</p>
 <p class="flush">More on how we handle your data in our
 <a href="/privacy.html">Privacy Policy</a>.</p>
 </div>
@@ -943,10 +944,10 @@ you over to the app rather than showing you their traces.</p>
 (HERE / "u").mkdir(exist_ok=True)
 (HERE / "u" / "index.html").write_text(
     page(
-        "Profile",
+        "Someone's page",
         profile,
         base="/",
-        description="Open this GoBe profile in the app. GoBe: leave and find traces of daily moments.",
+        description="Someone shared their page on GoBe. Open it in the app or your browser.",
         csp=HANDOFF_CSP,
         head=f"<script>{HANDOFF_JS}</script>\n",
     ),
@@ -954,13 +955,13 @@ you over to the app rather than showing you their traces.</p>
 )
 print("wrote u/index.html")
 
-# --- /g/ : a shared community or event -------------------------------------
+# --- /g/ : a shared group ---------------------------------------------------
 #
 # The same two jobs as /u/, and the same refusal to show anything: installed,
-# reach the app over gobe://; not installed, land on the App Store. A gathering
-# has a name, a blurb and a place, and none of them is rendered here — a link is
-# forwardable and a web page is public, so publishing what a gathering is would
-# quietly hand strangers the thing the app only shows to people who joined.
+# reach the app over gobe://; not installed, land on the App Store. These are
+# the groups made before GoBe 2.0 (communities and events), whose chats are
+# still in the app. A group has a name and members, and neither is rendered
+# here: a link is forwardable and a web page is public.
 #
 # The id is a UUID rather than a name, because two running clubs in two cities
 # can both be called "Tuesday runners" and a link that opens the wrong one is
@@ -1018,10 +1019,10 @@ GATHERING_CSP = (
 
 gathering = f"""<section class="handoff">
 <div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
-<p class="eyebrow">Someone shared a gathering</p>
-<h1>Open this in GoBe.</h1>
-<p class="lede">Community and event links open straight in the app. If GoBe isn't
-on this iPhone yet, you'll be taken to the App Store to get it.</p>
+<p class="eyebrow">Someone shared a group</p>
+<h1>Open the group's chat.</h1>
+<p class="lede">It opens in the app if you have GoBe on your iPhone. If you don't, you'll
+be taken to the App Store to get it.</p>
 <div class="hero-cta">
 <a class="btn" id="open-in-app" href="{APP_STORE_URL}">Open in GoBe</a>
 <a class="btn" href="{APP_STORE_URL}">Get GoBe</a>
@@ -1032,13 +1033,11 @@ on this iPhone yet, you'll be taken to the App Store to get it.</p>
 
 <div class="card">
 <h2>What is this?</h2>
-<p>A <strong>community</strong> is a standing group pinned to a place on the map.
-An <strong>event</strong> is the same thing with a date on it. People join them,
-and a trace left to one can be opened by everyone who joined, from anywhere.</p>
+<p>A group chat on GoBe. If the group is open to anyone, you can join it from the link.
+If it isn't, only the people already in it can open the chat.</p>
 <h2>Why can't I see it here?</h2>
-<p>Gatherings aren't public web pages. What has been left to one is visible inside
-the app, to the people who joined it, not to anyone holding a link. So this page
-hands you over to the app rather than showing you what's there.</p>
+<p>Group chats aren't web pages. What's said in one is for the people in it, so this page
+shows nothing about it, not even its name.</p>
 <p class="flush">More on how we handle your data in our
 <a href="/privacy.html">Privacy Policy</a>.</p>
 </div>
@@ -1046,10 +1045,10 @@ hands you over to the app rather than showing you what's there.</p>
 (HERE / "g").mkdir(exist_ok=True)
 (HERE / "g" / "index.html").write_text(
     page(
-        "Gathering",
+        "A group",
         gathering,
         base="/",
-        description="Open this GoBe community or event in the app. GoBe: leave and find traces of daily moments.",
+        description="Someone shared a group on GoBe. Open its chat in the app.",
         csp=GATHERING_CSP,
         head=f"<script>{GATHERING_JS}</script>\n",
     ),
@@ -1057,20 +1056,23 @@ hands you over to the app rather than showing you what's there.</p>
 )
 print("wrote g/index.html")
 
-# --- /i/ : an invitation to a gathering -------------------------------------
+# --- /i/ : an invitation to a chat ------------------------------------------
 #
 # The same handoff as /g/, and one important difference: the thing in the URL is
 # a secret rather than an identifier. Opening this link inside the app spends it
-# and puts the holder into the gathering, so this page is careful in two ways
+# and puts the holder into the chat, so this page is careful in two ways
 # /g/ does not have to be.
 #
-# It renders nothing about the invitation — not the gathering, not who sent it,
+# It renders nothing about the invitation — not the chat, not who sent it,
 # not the token — and it sets no referrer, so the secret cannot leak sideways
 # into an analytics request or a referer header on the way to the App Store.
 # (`meta name="referrer" content="no-referrer"` is already on every page here.)
 #
 # The token is validated as URL-safe base64 before it is handed anywhere, so
 # nothing from the URL can steer the scheme link.
+#
+# A chat's invite (`c_`: an egg sent to a friend) also opens in GoBe on the web,
+# so it has a button for that. An older group's can only be opened by the app.
 INVITE_JS = f"""(function(){{
   var STORE = {json.dumps(APP_STORE_URL)};
   var q = new URLSearchParams(location.search);
@@ -1106,6 +1108,11 @@ INVITE_JS = f"""(function(){{
       if (appURL) openBtn.href = appURL;
       openBtn.addEventListener('click', reach);
     }}
+    var web = document.getElementById('open-on-web');
+    if (web && ok && token.indexOf('c_') === 0) {{
+      web.href = '{WEB_APP}/i/?t=' + encodeURIComponent(token);
+      web.hidden = false;
+    }}
     if (iOS && appURL && !q.has('noauto')) reach();
   }}
 
@@ -1123,13 +1130,13 @@ INVITE_CSP = (
 
 invite = f"""<section class="handoff">
 <div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
-<p class="eyebrow">You have been invited</p>
-<h1>Open this in GoBe.</h1>
-<p class="lede">An invite link opens straight in the app and takes you into the
-community or event that sent it. If GoBe isn't on this iPhone yet, you'll be
-taken to the App Store to get it.</p>
+<p class="eyebrow">Someone invited you</p>
+<h1>Join their chat on GoBe.</h1>
+<p class="lede">The invite opens in the app and takes you straight to the chat. If you
+get GoBe from the App Store first, come back and tap the link again.</p>
 <div class="hero-cta">
 <a class="btn" id="open-in-app" href="{APP_STORE_URL}">Open in GoBe</a>
+<a class="btn" id="open-on-web" href="{WEB_APP}/" hidden>Open in your browser</a>
 <a class="btn" href="{APP_STORE_URL}">Get GoBe</a>
 </div>
 <p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
@@ -1138,14 +1145,13 @@ taken to the App Store to get it.</p>
 
 <div class="card">
 <h2>What is this?</h2>
-<p>Somebody in a GoBe <strong>community</strong> or <strong>event</strong> sent
-you a way in. Opening the link in the app joins you to it, without waiting for
-anyone to approve you.</p>
+<p>GoBe is a messaging app where every chat raises a GoBe together. It starts as an egg
+and hatches when a second person joins in, so whoever sent this may be waiting on you.
+Opening the link puts you in their chat. It's free.</p>
 <h2>Why can't I see it here?</h2>
-<p>This page shows nothing about the invitation on purpose. A link can be
-forwarded and a web page is public, so naming the gathering here would hand it
-to anyone the link reached. It also means an invite that has been withdrawn
-looks exactly like one that was never real, which is the point.</p>
+<p>A link can be forwarded and a web page is public, so this page doesn't say which chat it
+is or who sent it. You'll see both once you open it. If the invite has been taken back,
+GoBe will tell you.</p>
 <p class="flush">More on how we handle your data in our
 <a href="/privacy.html">Privacy Policy</a>.</p>
 </div>
@@ -1153,10 +1159,10 @@ looks exactly like one that was never real, which is the point.</p>
 (HERE / "i").mkdir(exist_ok=True)
 (HERE / "i" / "index.html").write_text(
     page(
-        "Invite",
+        "You're invited",
         invite,
         base="/",
-        description="Open your GoBe invite in the app. GoBe: leave and find traces of daily moments.",
+        description="Someone invited you to their chat on GoBe. Open it to join.",
         csp=INVITE_CSP,
         head=f"<script>{INVITE_JS}</script>\n",
     ),
@@ -1164,234 +1170,88 @@ looks exactly like one that was never real, which is the point.</p>
 )
 print("wrote i/index.html")
 
-# --- /gift/ : a gift made for somebody not on GoBe yet ----------------------
+# --- /gift/, /f/ and /t/ : links from before GoBe 2.0 ------------------------
 #
-# Where a gift link lands (/gift/?t=CODE, sent by text from the app's gift
-# composer) when iOS didn't hand it to the app: the association file claims
-# /gift/, so with GoBe installed the link opens it directly. Until 18 Oct 2026
-# there was no page here at all, and every gift sent by text opened on the 404.
-#
-# Like /i/, the code is a way in rather than a name: whoever opens it in the
-# app is handed the gift, so the page renders nothing about it (not who sent
-# it, not the code) and sends no referrer. The code is checked against the
-# app's own alphabet before it goes anywhere near the scheme link.
-GIFT_JS = f"""(function(){{
-  var STORE = {json.dumps(APP_STORE_URL)};
-  var q = new URLSearchParams(location.search);
-  // Accept both shapes: /gift/?t=<code> (what we send) and /gift/<code>.
-  var raw = q.get('t');
-  if (!raw) {{
-    try {{ raw = decodeURIComponent(location.pathname.replace(/^\\/gift\\/?/, '')); }}
-    catch (e) {{ raw = ''; }}
-  }}
-  var code = (raw || '').toUpperCase().replace(/[\\s-]/g, '').replace(/\\/+$/, '');
-  var ok = /^[A-HJ-NP-Z2-9]{{8}}$/.test(code);
-  var appURL = ok ? '{APP_SCHEME}://gift/?t=' + encodeURIComponent(code) : null;
-  var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-  function reach(event) {{
-    if (!appURL) return;
-    if (event) event.preventDefault();
-    var timer = setTimeout(function () {{
-      if (document.visibilityState !== 'hidden') location.replace(STORE);
-    }}, 1400);
-    function cancel() {{ clearTimeout(timer); }}
-    document.addEventListener('visibilitychange', function () {{
-      if (document.hidden) cancel();
-    }});
-    window.addEventListener('pagehide', cancel);
-    location.href = appURL;
-  }}
-
-  function start() {{
-    var openBtn = document.getElementById('open-in-app');
-    if (openBtn) {{
-      if (appURL) openBtn.href = appURL;
-      openBtn.addEventListener('click', reach);
-    }}
-    if (iOS && appURL && !q.has('noauto')) reach();
-  }}
-
-  if (document.readyState === 'loading') {{
-    document.addEventListener('DOMContentLoaded', start);
-  }} else {{
-    start();
-  }}
-}})();"""
-
-GIFT_CSP = (
-    "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; "
-    "script-src 'sha256-{hash}'; base-uri 'none'; form-action 'none'"
-).format(hash=base64.b64encode(hashlib.sha256(GIFT_JS.encode("utf-8")).digest()).decode())
-
-gift = f"""<section class="handoff">
+# Gifts, invite codes for a GoBe Score and traces on the map all went when GoBe
+# became chats (2.0, December 2026). The app no longer opens their links, but the
+# links are still in people's messages, so each has a page that says what
+# happened and what GoBe is now. No script, and nothing from the link is read.
+def retired(slug, title, eyebrow, headline, lede, answer):
+    body = f"""<section class="handoff">
 <div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
-<p class="eyebrow">Somebody wrapped you a gift</p>
-<h1>Unwrap it in GoBe.</h1>
-<p class="lede">A gift link opens straight in the app, still sealed. If GoBe
-isn't on this iPhone yet, you'll be taken to the App Store to get it: once it's
-on, tap the link again and the gift is there. It waits for you for 30 days.</p>
+<p class="eyebrow">{eyebrow}</p>
+<h1>{headline}</h1>
+<p class="lede">{lede}</p>
 <div class="hero-cta">
-<a class="btn" id="open-in-app" href="{APP_STORE_URL}">Open in GoBe</a>
 <a class="btn" href="{APP_STORE_URL}">Get GoBe</a>
+<a class="btn" href="{WEB_APP}/">Open in your browser</a>
 </div>
 <p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
 <p class="note"><a href="/index.html">What is GoBe?</a> · <a href="/support.html">Need a hand?</a></p>
 </section>
-
+""" + (f"""
 <div class="card">
-<h2>What is this?</h2>
-<p>Somebody on GoBe made you a <strong>gift bag</strong>: things they wrote or
-photographed, stickers they found, a deal. Join GoBe to open it and the two of
-you are friends. Already on GoBe? You get the gift, and an add from them that
-is yours to say yes or no to.</p>
-<h2>Why can't I see it here?</h2>
-<p>This page shows nothing about the gift on purpose. A link can be forwarded
-and a web page is public, so naming who sent it here would hand that to anyone
-the link reached.</p>
-<p class="flush">More on how we handle your data in our
-<a href="/privacy.html">Privacy Policy</a>.</p>
+<h2>What happened to it?</h2>
+<p>{answer}</p>
+<p class="flush">The <a href="/privacy.html#section-7">Privacy Policy</a> says what happens to things
+made in earlier versions.</p>
 </div>
-"""
-(HERE / "gift").mkdir(exist_ok=True)
-(HERE / "gift" / "index.html").write_text(
-    page(
-        "Gift",
-        gift,
-        base="/",
-        description="Unwrap your GoBe gift in the app. GoBe: leave and find traces of daily moments.",
-        csp=GIFT_CSP,
-        head=f"<script>{GIFT_JS}</script>\n",
-    ),
-    encoding="utf-8",
+""" if answer else "")
+    (HERE / slug).mkdir(exist_ok=True)
+    (HERE / slug / "index.html").write_text(
+        page(title, body, base="/", description=re.sub(r"\s+", " ", lede)), encoding="utf-8")
+    print(f"wrote {slug}/index.html")
+
+
+retired(
+    "gift", "A gift link", "This link is from an earlier GoBe", "Gifts can't be opened any more.",
+    "GoBe is now a messaging app where every chat raises a GoBe together.",
+    "Gift bags were part of the map, which GoBe stopped using in version 2.0. If a friend "
+    "sent you this, message them and ask what was in it.",
 )
-print("wrote gift/index.html")
-
-# --- /f/ : a friend's invite code ------------------------------------------
-#
-# Where a friend's invite link lands (/f/?c=CODE). The link is for getting
-# GoBe, so the page goes on to the App Store by itself after a moment, long
-# enough to see the code. The button copies the code on the way out for
-# anybody quicker than that (a tap is the only moment a page may write to the
-# clipboard). Once GoBe is on the phone the same link opens the app instead
-# (the association file claims /f/), and the app fills the code in itself.
-# `?noauto=1` holds the page still, for looking at it.
-#
-# A code is not a secret the way a gathering invite is: it is meant to be
-# typed and shown, so showing it here costs nothing.
-FRIEND_JS = f"""(function(){{
-  var STORE = {json.dumps(APP_STORE_URL)};
-  var q = new URLSearchParams(location.search);
-  var raw = q.get('c');
-  if (!raw) {{
-    try {{ raw = decodeURIComponent(location.pathname.replace(/^\\/f\\/?/, '')); }}
-    catch (e) {{ raw = ''; }}
-  }}
-  var code = (raw || '').trim().replace(/\\/+$/, '').toUpperCase();
-  var ok = /^[A-Z0-9]{{4,12}}$/.test(code);
-  var auto = q.get('noauto') !== '1';
-  var gone = false;
-  function go() {{ if (!gone) {{ gone = true; location.replace(STORE); }} }}
-
-  function start() {{
-    var shown = document.getElementById('invite-code');
-    var get = document.getElementById('get-gobe');
-    var open = document.getElementById('open-in-app');
-    if (shown) shown.textContent = ok ? code : '';
-    if (!ok) {{
-      var box = document.getElementById('code-box');
-      if (box) box.hidden = true;
-    }}
-    if (open && ok) open.href = '{APP_SCHEME}://f/?c=' + encodeURIComponent(code);
-    if (get) {{
-      get.addEventListener('click', function (event) {{
-        if (!ok || !navigator.clipboard) return;
-        event.preventDefault();
-        navigator.clipboard.writeText(code).then(go, go);
-      }});
-    }}
-    if (auto) setTimeout(go, 1600);
-  }}
-
-  if (document.readyState === 'loading') {{
-    document.addEventListener('DOMContentLoaded', start);
-  }} else {{
-    start();
-  }}
-}})();"""
-
-FRIEND_CSP = (
-    "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; "
-    "script-src 'sha256-{hash}'; base-uri 'none'; form-action 'none'"
-).format(hash=base64.b64encode(hashlib.sha256(FRIEND_JS.encode("utf-8")).digest()).decode())
-
-friend = f"""<section class="handoff">
-<div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
-<p class="eyebrow">A friend invited you</p>
-<h1>Get GoBe, and bring their code.</h1>
-<div id="code-box">
-<p class="lede">Your invite code</p>
-<p class="invite-code" id="invite-code"></p>
-<p class="note">Taking you to the App Store. Once GoBe is on your phone, open
-this link again and the code goes in by itself: it puts points on your GoBe
-Score straight away, and on theirs once you leave your first trace.</p>
-</div>
-<div class="hero-cta">
-<a class="btn" id="get-gobe" href="{APP_STORE_URL}">Get GoBe</a>
-<a class="btn" id="open-in-app" href="{APP_STORE_URL}">Already have it? Open GoBe</a>
-</div>
-<p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
-<p class="note"><a href="/index.html">What is GoBe?</a> · <a href="/support.html">Need a hand?</a></p>
-</section>
-"""
-(HERE / "f").mkdir(exist_ok=True)
-(HERE / "f" / "index.html").write_text(
-    page(
-        "You're invited",
-        friend,
-        base="/",
-        description="A friend invited you to GoBe. Get the app and bring their invite code.",
-        csp=FRIEND_CSP,
-        head=f"<script>{FRIEND_JS}</script>\n",
-    ),
-    encoding="utf-8",
+retired(
+    "t", "A trace link", "This link is from an earlier GoBe", "Traces can't be opened any more.",
+    "GoBe is now a messaging app where every chat raises a GoBe together.",
+    "Traces were notes and photos left on a map, which GoBe stopped using in version 2.0. "
+    "If a friend sent you this, message them and ask what it said.",
 )
-print("wrote f/index.html")
+retired(
+    "f", "A friend invited you", "A friend invited you", "Come and raise one together.",
+    "GoBe is a messaging app where every chat raises a GoBe. Get it, then find your friend by "
+    "their username. You don't need a code.",
+    "",
+)
 
 # ─── /film: the launch film, on a page of its own to link to ────────────────
-# The film files break the Cloudflare Workers build whenever they are in this
-# repo (even ignored), so they live in GoBe-Group/gobe-films on GitHub Pages.
-FILM_HOST = "https://gobe-group.github.io"
+# The same film as the home page's, with controls. The 1.5 launch film that was
+# here is still in GoBe-Group/gobe-films.
 # GoBe is on every storefront now, and the country-less link sends each
 # visitor to their own (checked 29 Sep 2026; it used to 404 when UK-only).
 APP_STORE_GLOBAL_URL = f"https://apps.apple.com/app/{APP_STORE_SLUG}/id{APP_STORE_ID}"
-FILM_DIR = FILM_HOST + "/gobe-films/launch"
 FILM_CSP = (
-    "default-src 'none'; img-src 'self'; media-src 'self' " + FILM_HOST + "; style-src 'self'; font-src 'self'; "
+    "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; font-src 'self'; "
     "base-uri 'none'; form-action 'none'"
 )
 film = f"""<section class="handoff">
-<p class="eyebrow">GoBe 1.5</p>
-<h1>The internet is outside.</h1>
-<p class="lede">GoBe is a map of photos and notes that people leave where they are.
-You can only open one where it was left, so you walk there.</p>
-<video class="launch-film square" src="{FILM_DIR}/launch-square.mp4" controls playsinline preload="metadata"
-  poster="/assets/films/launch.jpg" aria-label="The GoBe launch film"></video>
-<video class="launch-film tall" src="{FILM_DIR}/launch-vertical.mp4" controls playsinline preload="none"
-  poster="/assets/films/launch-vertical.jpg" aria-label="The GoBe launch film"></video>
+<p class="eyebrow">The film</p>
+<h1>Raise a GoBe together.</h1>
+<p class="lede">Every chat comes with an egg. The more you talk, the more it grows.</p>
+<video class="launch-film square" src="/assets/raise/hero-land.mp4" controls playsinline preload="metadata"
+  poster="/assets/raise/hero-land.webp" aria-label="Chats talking, and their GoBes growing. There is no sound."></video>
+<video class="launch-film tall" src="/assets/raise/hero-port.mp4" controls playsinline preload="none"
+  poster="/assets/raise/hero-port.webp" aria-label="Chats talking, and their GoBes growing. There is no sound."></video>
 <a class="store-badge" href="{APP_STORE_GLOBAL_URL}"><img src="/assets/appstore-badge.svg" alt="Download on the App Store" width="240" height="80"></a>
 <p class="note">Free on iPhone · For ages 16+</p>
-<p class="note"><a href="/index.html">How it works</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+<p class="note"><a href="/index.html#how">How it grows</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </section>
 """
 (HERE / "film").mkdir(exist_ok=True)
 (HERE / "film" / "index.html").write_text(
     page(
-        "The internet is outside",
+        "Raise a GoBe together",
         film,
         base="/",
-        description="GoBe is a map of photos and notes people leave where they are. You can only open one where it was left.",
+        description="Every chat on GoBe comes with an egg. The more you talk, the more it grows.",
         csp=FILM_CSP,
     ),
     encoding="utf-8",
@@ -1399,30 +1259,8 @@ You can only open one where it was left, so you walk there.</p>
 print("wrote film/index.html")
 
 
-# --- Trace links ---
-# The public page may show only the preview returned by trace_link_preview.
-# Keep its source template out of the uploaded assets; hash its inline CSS and
-# script so this page can use a strict CSP while loading the preview and map.
-trace_page = (HERE / "templates" / "trace.html").read_text(encoding="utf-8")
-trace_page = trace_page.replace("__APP_STORE_URL__", APP_STORE_URL)
-trace_style = re.search(r"<style>(.*?)</style>", trace_page, re.S)
-trace_script = re.search(r"<script>(.*?)</script>", trace_page, re.S)
-if not trace_style or not trace_script:
-    raise ValueError("Trace page must have one inline style and script block")
 def csp_hash(content):
     return base64.b64encode(hashlib.sha256(content.encode("utf-8")).digest()).decode()
-TRACE_CSP = (
-    "default-src 'none'; "
-    "style-src 'sha256-" + csp_hash(trace_style.group(1)) + "'; "
-    "script-src 'sha256-" + csp_hash(trace_script.group(1)) + "'; "
-    "img-src 'self' https://tile.openstreetmap.org; "
-    "connect-src https://hoskgiuquxykoywiggjk.supabase.co; "
-    "base-uri 'none'; form-action 'none'"
-)
-trace_page = trace_page.replace("__TRACE_CSP__", TRACE_CSP)
-(HERE / "t").mkdir(exist_ok=True)
-(HERE / "t" / "index.html").write_text(trace_page, encoding="utf-8")
-print("wrote t/index.html")
 
 
 # --- GoBe Plus on the web (/plus/) ---

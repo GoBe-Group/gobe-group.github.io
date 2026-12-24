@@ -1,6 +1,6 @@
 # GoBe — Terms of Service
 
-**Last updated:** 1 December 2026
+**Last updated:** 23 December 2026
 
 > This is the hosted version of GoBe's Terms of Service. It is generated from and kept in sync with the in-app version.
 
@@ -14,7 +14,7 @@ You must be at least 16 years old to create a GoBe account or use the App. Durin
 
 ## 3. Description of the Service
 
-GoBe is a messaging app and a user-to-user service. You can message people you have both added, one to one or in groups, and invite people into a group with a link. Anyone in a chat can ask GoBe to turn it into a small app for what the group is sorting out, such as a vote, a rota, a sign-up list or a game, by starting a message with “@GoBe” (section 8). You can also make a page about yourself that other people on GoBe can visit, sign and ask questions on. You use GoBe signed in, with an Apple ID or with an email-verified username and password. GoBe is free to use; GoBe Plus is an optional paid subscription that lets your groups ask GoBe for more apps (section 9).
+GoBe is a messaging app and a user-to-user service. You can message people you have both added, one to one or in groups, and invite people into a group with a link. Someone with GoBe Plus can ask GoBe to turn a chat into a small app for what the group is sorting out, such as a vote, a rota, a sign-up list or a game, by starting a message with “@GoBe” (section 8). Ready-made apps are free for everyone. You can also make a page about yourself that other people on GoBe can visit, sign and ask questions on. You use GoBe signed in, with an Apple ID or with an email-verified username and password. GoBe is free to use; GoBe Plus is an optional paid subscription for talking to the GoBes your chats raise and for having GoBe make apps for your chats (section 9).
 
 ## 4. Your Account
 
@@ -61,15 +61,19 @@ You are solely responsible for Your Content and for ensuring you have the rights
 
 When someone asks GoBe for an app, or to change one or how a chat looks, the request is turned into an app by an AI model provided by Anthropic, or by GoBe's own servers for small changes and ready-made apps. What it makes is shown to the chat to look over, and the group decides whether to use it. As the Privacy Policy explains, the request and some details of the chat are sent to Anthropic to do this, and if the people who run a chat's app allow it, its last 30 messages too.
 
+When you talk to a GoBe, its answers are written by the same AI model. A GoBe is a character, not a person. It can be wrong, and it is not a source of advice.
+
 AI-made apps can be wrong, incomplete or not what you meant. Check what an app says before relying on it, especially for dates, money, places, scores or anything that matters, and do not use one for anything where a mistake could cause harm, such as medical, legal, financial or safety decisions. An app's contents are put in by the people in the chat; they are Your Content and theirs, not ours.
 
 We may limit how many apps can be built, refuse a request, or stop an app that breaks these Terms.
 
 ## 9. GoBe Plus
 
-GoBe Plus is an optional subscription that lets your groups ask GoBe for more apps than the free allowance. Its plans, prices and allowances are shown in the App before you subscribe, together with any free trial and the date you will first be charged.
+GoBe Plus is an optional subscription. With it you can talk to the GoBes your chats raise, and ask GoBe to make or change apps for your chats, up to the plan's allowance. Raising a GoBe, ready-made apps and using the apps in your chats are free. Its plans, prices and allowances are shown in the App before you subscribe, together with any free trial and the date you will first be charged.
 
 GoBe Plus is bought, billed and renewed through Apple's App Store, under Apple's terms. Your subscription renews automatically at the end of each period, at the price shown when you subscribed, unless you cancel at least 24 hours before the end of the current period. You can manage or cancel it at any time in your Apple account settings; deleting the App or your GoBe account does not cancel it. If you cancel, GoBe Plus stays on until the end of the period you have paid for. If you started a free trial, you will be charged when it ends unless you cancel before then, and GoBe reminds you before it does. Refunds are handled by Apple under its policies and your consumer rights.
+
+If you buy GoBe Plus on our website instead, it is billed through Stripe and renews automatically in the same way. You can change or cancel it at any time at gobeapp.co.uk/plus, and deleting your GoBe account cancels it.
 
 We may change what GoBe Plus includes or its price. A price change applies only from your next renewal, after Apple has told you about it and, where required, asked for your agreement.
 

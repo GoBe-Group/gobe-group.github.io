@@ -1,7 +1,7 @@
 {
   "name": "GoBe",
   "short_name": "GoBe",
-  "description": "Turn your group chat into an app.",
+  "description": "Raise a GoBe together. It makes your chat's apps.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0c11",

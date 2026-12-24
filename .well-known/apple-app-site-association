@@ -29,30 +29,6 @@
           {
             "/": "/i/*",
             "comment": "invite links (path form)"
-          },
-          {
-            "/": "/f/",
-            "comment": "friend invite links"
-          },
-          {
-            "/": "/f/*",
-            "comment": "friend invite links (path form)"
-          },
-          {
-            "/": "/gift/",
-            "comment": "gift links"
-          },
-          {
-            "/": "/gift/*",
-            "comment": "gift links (path form)"
-          },
-          {
-            "/": "/t/",
-            "comment": "trace links"
-          },
-          {
-            "/": "/t/*",
-            "comment": "trace links (path form)"
           }
         ]
       }

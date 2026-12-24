@@ -35,10 +35,18 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
   reach an installed GoBe, and if the page is still open ~1.4s later (nothing
   took the scheme, so the app isn't there) it goes to the App Store product
   page. `?noauto=1` turns the automatic attempt off for looking at the page.
-- `t/index.html` — a shared trace link (`/t/?c=<code>`) for visitors without
-  the app. It requests a sealed preview from Supabase: the sender, trace kind,
-  area, and rough map unless the sender hides locations. The trace content stays
-  inside GoBe. Its source is `templates/trace.html`, built by `build.py`.
+- `i/index.html` — a chat's invite (`/i/?t=<token>`), which is a secret: the
+  page says nothing about it. It tries the app like `/u/`, and offers GoBe in
+  the browser (`app.gobeapp.co.uk/i/?t=…`) for a chat's own invite (`c_…`). On
+  the app host the same path is the web app's join page (`routing.mjs`).
+- `g/index.html` — a group from before GoBe 2.0, whose chat is still in the app.
+- `gift/`, `f/` and `t/` — links GoBe 1.x handed out. The app has nowhere to
+  open them now, so they aren't in the association file, and each page says
+  what happened.
+- `apps.html` with `assets/index-*`, `worker-*` and `foil-*` — GoBe in a
+  browser, built from `webapp/` in the app repo (`npm run build`). Copy
+  `dist/index.html` here as `apps.html` with the files it names, without the
+  source maps.
 - `404.html` — ordinary "not found", except for the old pretty profile links
   (`/u/ada`), which have no file behind them and are redirected to `/u/?h=ada`.
   `wrangler.jsonc` sets `not_found_handling: "404-page"` so Workers serves it.
@@ -51,8 +59,7 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
   `wrangler.jsonc` points the asset directory at the repo root.
 
 Scripted pages pin their inline code with CSP hashes computed by `build.py`.
-The `/t/` page alone can request a preview from Supabase and grey map tiles from
-OpenStreetMap. The legal pages keep the site's script-free policy.
+Only `/plus/` may call Supabase. The legal pages load nothing from outside.
 
 **Universal links need Apple's CDN, not just this site.** iOS reads the
 association from `app-site-association.cdn-apple.com/a/v1/gobeapp.co.uk`, not
@@ -76,13 +83,13 @@ this changed.
 directly appears to work and is then silently thrown away by the next
 `python3 build.py`, which is a genuinely easy hour to lose. The page copy lives
 in the `home` / `support` blocks of `build.py`; the stylesheet lives in the
-`CSS` constant at the top of it. The trace page source lives in
-`templates/trace.html`. The legal markdown and images under `assets/` are also
+`CSS` constant at the top of it. The Plus page's source is
+`templates/plus.html`. The legal markdown and images under `assets/` are also
 hand-maintained sources.
 
 `privacy.html` and `terms.html` are generated from `gobe-privacy-policy.md` and
 `gobe-terms-of-service.md`, which are kept word-for-word in sync with the in-app
-Swift docs. After editing a `.md` file, or anything in `build.py`, regenerate
+Swift docs (`scripts/export_legal_markdown.py` in the app repo writes both). After editing a `.md` file, or anything in `build.py`, regenerate
 with:
 
 ```

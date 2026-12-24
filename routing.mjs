@@ -2,6 +2,8 @@
 const APP = "app.gobeapp.co.uk";
 const SITE = "gobeapp.co.uk";
 const appPath = /^\/(apps|try|chats|me|make|strangers|(?:c|m|round|u)\/[^/]+)\/?$/;
+// A chat's invite: the app's own page in the web app, the way into the app or the browser everywhere else.
+const invitePath = /^\/i\/?$/;
 const sitePath = /^\/(?:index|privacy|terms|support|plus|film)(?:\.html)?\/?$/;
 
 // Safari only plays a film it can ask for in parts, and the asset host always sends the whole file. The home page's are 3 MB at most.
@@ -43,7 +45,7 @@ export default {
       if (appHome) url.pathname = "/";
       return Response.redirect(url.href, 302);
     }
-    if (onApp && (path === "/" || isAppPath)) {
+    if (onApp && (path === "/" || isAppPath || invitePath.test(path))) {
       // Fetch the React shell without changing the browser's route or query.
       return env.ASSETS.fetch(new Request(new URL("/apps", url), request));
     }

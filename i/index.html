@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'sha256-nzjticUic1ST3uOFfpITz29G1zO1MRx1zUt9LUqAUuU='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'sha256-zWOCVfMQpjgDe2ngFFw07My4arMEFV1kEXB3VCUsHkk='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Invite · GoBe</title>
-<meta name="description" content="Open your GoBe invite in the app. GoBe: leave and find traces of daily moments.">
+<title>You&#x27;re invited · GoBe</title>
+<meta name="description" content="Someone invited you to their chat on GoBe. Open it to join.">
 <meta property="og:site_name" content="GoBe">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Invite · GoBe">
-<meta property="og:description" content="Open your GoBe invite in the app. GoBe: leave and find traces of daily moments.">
+<meta property="og:title" content="You&#x27;re invited · GoBe">
+<meta property="og:description" content="Someone invited you to their chat on GoBe. Open it to join.">
 <meta property="og:image" content="https://gobeapp.co.uk/assets/icon.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -53,6 +53,11 @@
       if (appURL) openBtn.href = appURL;
       openBtn.addEventListener('click', reach);
     }
+    var web = document.getElementById('open-on-web');
+    if (web && ok && token.indexOf('c_') === 0) {
+      web.href = 'https://app.gobeapp.co.uk/i/?t=' + encodeURIComponent(token);
+      web.hidden = false;
+    }
     if (iOS && appURL && !q.has('noauto')) reach();
   }
 
@@ -68,17 +73,17 @@
 <main class="col">
 <header class="site"><div class="bar">
 <a class="brand" href="/index.html"><img src="/assets/gobe-logo.png" alt="GoBe" width="520" height="231"></a>
-<nav class="top"><a href="/index.html#how">How it works</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a><a class="get" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Get the app</a></nav>
+<nav class="top"><a href="/index.html#how">How it grows</a><a href="/index.html#apps">What it makes</a><a href="/support.html">Support</a><a class="get" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Get the app</a></nav>
 </div></header>
 <section class="handoff">
 <div class="handoff-mark"><img src="/assets/icon-rounded.png" alt="" width="108" height="108"></div>
-<p class="eyebrow">You have been invited</p>
-<h1>Open this in GoBe.</h1>
-<p class="lede">An invite link opens straight in the app and takes you into the
-community or event that sent it. If GoBe isn't on this iPhone yet, you'll be
-taken to the App Store to get it.</p>
+<p class="eyebrow">Someone invited you</p>
+<h1>Join their chat on GoBe.</h1>
+<p class="lede">The invite opens in the app and takes you straight to the chat. If you
+get GoBe from the App Store first, come back and tap the link again.</p>
 <div class="hero-cta">
 <a class="btn" id="open-in-app" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Open in GoBe</a>
+<a class="btn" id="open-on-web" href="https://app.gobeapp.co.uk/" hidden>Open in your browser</a>
 <a class="btn" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Get GoBe</a>
 </div>
 <p class="note">Free on the App Store · Made in the UK · For ages 16+</p>
@@ -87,14 +92,13 @@ taken to the App Store to get it.</p>
 
 <div class="card">
 <h2>What is this?</h2>
-<p>Somebody in a GoBe <strong>community</strong> or <strong>event</strong> sent
-you a way in. Opening the link in the app joins you to it, without waiting for
-anyone to approve you.</p>
+<p>GoBe is a messaging app where every chat raises a GoBe together. It starts as an egg
+and hatches when a second person joins in, so whoever sent this may be waiting on you.
+Opening the link puts you in their chat. It's free.</p>
 <h2>Why can't I see it here?</h2>
-<p>This page shows nothing about the invitation on purpose. A link can be
-forwarded and a web page is public, so naming the gathering here would hand it
-to anyone the link reached. It also means an invite that has been withdrawn
-looks exactly like one that was never real, which is the point.</p>
+<p>A link can be forwarded and a web page is public, so this page doesn't say which chat it
+is or who sent it. You'll see both once you open it. If the invite has been taken back,
+GoBe will tell you.</p>
 <p class="flush">More on how we handle your data in our
 <a href="/privacy.html">Privacy Policy</a>.</p>
 </div>
