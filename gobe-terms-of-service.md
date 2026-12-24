@@ -1,20 +1,20 @@
 # GoBe — Terms of Service
 
-**Last updated:** 23 December 2026
+**Last updated:** 24 December 2026
 
 > This is the hosted version of GoBe's Terms of Service. It is generated from and kept in sync with the in-app version.
 
 ## 1. Acceptance of Terms
 
-These Terms of Service ("Terms") govern your access to and use of the GoBe mobile application (the "App"), operated by Hamed Bakayoko, an individual sole trader (trading as "GoBe") based at 124 City Road, London EC1V 2NX, United Kingdom ("GoBe," "we," "us," or "our"). By selecting the account-creation action and creating an account, you agree to these Terms. Our Privacy Policy is provided alongside these Terms and explains how we process personal information; it is a notice, not part of this contract. If you do not agree to these Terms, do not create an account or use the App.
+These Terms of Service ("Terms") govern your access to and use of the GoBe mobile application and the GoBe web app at app.gobeapp.co.uk (together, the "App"), operated by Hamed Bakayoko, an individual sole trader (trading as "GoBe") based at 124 City Road, London EC1V 2NX, United Kingdom ("GoBe," "we," "us," or "our"). By selecting the account-creation action and creating an account, or by starting a chat as a guest, you agree to these Terms. Our Privacy Policy is provided alongside these Terms and explains how we process personal information; it is a notice, not part of this contract. If you do not agree to these Terms, do not create an account, start a chat as a guest or use the App.
 
 ## 2. Eligibility
 
-You must be at least 16 years old to create a GoBe account or use the App. During sign-up you are required to enter your date of birth to confirm your age. By creating an account, you represent that you meet this minimum age and that the date of birth you provide is accurate. If we learn that an account belongs to someone under 16, we will close the account and delete the associated data.
+You must be at least 16 years old to create a GoBe account or use the App. You must be at least 18 to meet strangers on GoBe, with or without an account. During sign-up you are required to enter your date of birth or your age. By creating an account, you represent that you meet this minimum age and that the date of birth or age you provide is accurate. By starting a chat with a stranger, you represent that you are 18 or over. If we learn that an account belongs to someone under 16, we will close the account and delete the associated data.
 
 ## 3. Description of the Service
 
-GoBe is a messaging app and a user-to-user service. You can message people you have both added, one to one or in groups, and invite people into a group with a link. Someone with GoBe Plus can ask GoBe to turn a chat into a small app for what the group is sorting out, such as a vote, a rota, a sign-up list or a game, by starting a message with “@GoBe” (section 8). Ready-made apps are free for everyone. You can also make a page about yourself that other people on GoBe can visit, sign and ask questions on. You use GoBe signed in, with an Apple ID or with an email-verified username and password. GoBe is free to use; GoBe Plus is an optional paid subscription for talking to the GoBes your chats raise and for having GoBe make apps for your chats (section 9).
+GoBe is a messaging app and a user-to-user service. You can message people you have both added, one to one or in groups, and invite people into a group with a link. Someone with GoBe Plus can ask GoBe to turn a chat into a small app for what the group is sorting out, such as a vote, a rota, a sign-up list or a game, by starting a message with “@GoBe” (section 8). Ready-made apps are free for everyone. You can also make a page about yourself that other people on GoBe can visit, sign and ask questions on. You use GoBe signed in, with an Apple ID or a verified email address, except that on the web you can meet a stranger as a guest, without an account (section 5b). GoBe Plus is an optional paid subscription for talking to the GoBes your chats raise and for having GoBe make apps for your chats. In the web app it is also needed for a few other things, which section 9 lists. Everything else is free.
 
 ## 4. Your Account
 
@@ -28,6 +28,8 @@ When using GoBe, you agree not to:
 - Send messages or invites that are unwanted, repeated or automated (spam), or add people to groups to harass them;
 - Impersonate any person or entity, or misrepresent your affiliation with one;
 - Share another person's private information, including where they live or are, without their consent;
+- Save, copy or share what a stranger said or showed you in a chat, except to report it;
+- Meet strangers on GoBe if you are under 18, or carry on a chat with someone you believe is under 18;
 - Upload content you don't have the right to share, or that infringes someone else's intellectual property or privacy;
 - Use “@GoBe” requests to try to make GoBe produce anything this section forbids, or to get around its limits or safeguards;
 - Attempt to interfere with, disrupt, reverse-engineer, or gain unauthorised access to the App or its backend systems;
@@ -43,11 +45,21 @@ Whoever starts a group runs it, and may add and remove people and rename it; if 
 
 Your page is visible to other signed-in GoBe users. You are responsible for what you put on it, and for what you keep on it from others: you can take down any guestbook entry and choose which questions to answer. Do not use a page to target or expose another person. GoBe is not the organiser of anything arranged in a chat: any real-world plan or gathering is yours, and its safety, permissions and legality are yours too.
 
+## 5b. Meeting Strangers
+
+GoBe can put you in a chat with someone you do not know, either as a guest on the web or signed in. We do not check who people are, and we do not check their names, pictures or messages before you see them. Do not share anything that could identify you, such as your full name, address, workplace or bank details, and be careful about meeting anyone in person.
+
+As a guest, you are responsible for the name and picture you use and for what you say. Only use a picture you have the right to use. Section 5 applies to guests in the same way as to everyone else.
+
+When a GoBe hatches in a guest chat, it is kept only if both of you create an account within 24 hours. If either of you leaves, reports the chat or does not create an account in time, the chat and its GoBe are deleted for both of you and cannot be brought back. If you both keep it, what you both said stays in the chat.
+
+You can leave a guest chat at any time by pressing Next, and you can report it while you are in it or for a short time after it ends. We may stop someone from starting guest chats, automatically if more than one person reports them, and we may give information to the police or another authority where the law requires or allows it. If you or someone else is in immediate danger, call the emergency services first.
+
 ## 6. Content Moderation, Reporting & Illegal Content
 
 We operate systems and processes to help keep GoBe safe and to detect and remove illegal content and content that breaches these Terms, including under the UK Online Safety Act 2023 and other platform-safety laws that apply where we offer the App.
 
-You can report any message, page, guestbook entry, question or user that you believe is illegal, harmful, or in breach of these Terms, using the in-app reporting tools or by emailing contact@gobeapp.co.uk, and you can block anyone. Tell us what the content is, where you found it, and why you are reporting it. We aim to review reports of serious harm without undue delay, and we will remove content we find to be illegal or in breach of these Terms.
+You can report any message, page, guestbook entry, question or user that you believe is illegal, harmful, or in breach of these Terms, using the in-app reporting tools or by emailing contact@gobeapp.co.uk, and you can block anyone who has an account. You can report a stranger in a guest chat without having an account yourself. Tell us what the content is, where you found it, and why you are reporting it. We aim to review reports of serious harm without undue delay, and we will remove content we find to be illegal or in breach of these Terms.
 
 If we remove content, restrict features, or suspend or close an account, we will explain the main reason where the law requires and provide any review or appeal route required in your country. If you believe content on GoBe infringes your intellectual property or privacy rights, contact us at the same address with enough detail to identify the content and your rights, and we will deal with it under our notice-and-takedown process.
 
@@ -69,7 +81,7 @@ We may limit how many apps can be built, refuse a request, or stop an app that b
 
 ## 9. GoBe Plus
 
-GoBe Plus is an optional subscription. With it you can talk to the GoBes your chats raise, and ask GoBe to make or change apps for your chats, up to the plan's allowance. Raising a GoBe, ready-made apps and using the apps in your chats are free. Its plans, prices and allowances are shown in the App before you subscribe, together with any free trial and the date you will first be charged.
+GoBe Plus is an optional subscription. With it you can talk to the GoBes your chats raise, and ask GoBe to make or change apps for your chats, up to the plan's allowance. Ready-made apps and using the apps in your chats are free, and so is raising a GoBe in the iPhone app. In the web app, starting a chat with a new GoBe and joining a ten-minute round with strangers need GoBe Plus. Joining a chat someone invites you to, and meeting a stranger as a guest, do not. Its plans, prices and allowances are shown in the App before you subscribe, together with any free trial and the date you will first be charged.
 
 GoBe Plus is bought, billed and renewed through Apple's App Store, under Apple's terms. Your subscription renews automatically at the end of each period, at the price shown when you subscribed, unless you cancel at least 24 hours before the end of the current period. You can manage or cancel it at any time in your Apple account settings; deleting the App or your GoBe account does not cancel it. If you cancel, GoBe Plus stays on until the end of the period you have paid for. If you started a free trial, you will be charged when it ends unless you cancel before then, and GoBe reminds you before it does. Refunds are handled by Apple under its policies and your consumer rights.
 
@@ -93,7 +105,7 @@ As a consumer, you have legal rights that these Terms do not affect. In the UK, 
 
 ## 13. Termination
 
-You may stop using the App and delete your account at any time using “Delete account” in the App's Settings. We may suspend or terminate your access to the App if we reasonably believe you have violated these Terms, where necessary to comply with the law, or if we discontinue the App — and, where it is reasonable to do so, we will give you notice. If we close your account for reasons that are not your fault while you have GoBe Plus, you may ask Apple for a refund of the unused period. Sections of these Terms that by their nature should survive termination — such as content licences already granted, disclaimers, and limitations of liability — will survive.
+You may stop using the App and delete your account at any time using “Delete account” in the iPhone app's Settings, or by emailing contact@gobeapp.co.uk if you only use the web. A guest has no account to delete: leave the chat, and it is deleted as the Privacy Policy describes. We may suspend or terminate your access to the App if we reasonably believe you have violated these Terms, where necessary to comply with the law, or if we discontinue the App — and, where it is reasonable to do so, we will give you notice. If we close your account for reasons that are not your fault while you have GoBe Plus, you may ask Apple for a refund of the unused period. Sections of these Terms that by their nature should survive termination — such as content licences already granted, disclaimers, and limitations of liability — will survive.
 
 ## 14. Changes to These Terms
 

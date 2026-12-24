@@ -1,14 +1,18 @@
 # GoBe — Privacy Policy
 
-**Last updated:** 23 December 2026
+**Last updated:** 24 December 2026
 
 > This is the hosted version of GoBe's Privacy Policy. It is generated from and kept in sync with the in-app version.
 
 ## 1. Introduction
 
-This Privacy Policy explains what information Hamed Bakayoko, an individual sole trader (trading as “GoBe,” “we,” “us,” or “our”) of 124 City Road, London EC1V 2NX, United Kingdom, collects through the GoBe mobile app (the “App”), how we use and store it, who we share it with, and the choices and rights you have. We are the data controller for your personal data and are registered with the UK Information Commissioner's Office (ICO) under registration number C1991885. This is a privacy notice, not a contract. Creating an account confirms that you were shown this notice; where we rely on consent, we ask for that consent separately.
+This Privacy Policy explains what information Hamed Bakayoko, an individual sole trader (trading as “GoBe,” “we,” “us,” or “our”) of 124 City Road, London EC1V 2NX, United Kingdom, collects through the GoBe mobile app and the GoBe web app at app.gobeapp.co.uk (together, the “App”), how we use and store it, who we share it with, and the choices and rights you have. We are the data controller for your personal data and are registered with the UK Information Commissioner's Office (ICO) under registration number C1991885. This is a privacy notice, not a contract. Creating an account, or starting a chat as a guest, confirms that you were shown this notice; where we rely on consent, we ask for that consent separately.
 
 GoBe is a messaging app. You talk to the people you have added, one to one or in groups, and a group chat can become a small app for whatever the group is sorting out (a vote, a rota, who's bringing what) by asking GoBe for one. You can also make a page about yourself that other people on GoBe can visit.
+
+On the web, you can also meet a stranger without having an account. Section 4a explains what we keep when you do.
+
+The web app does less than the iPhone app. It does not read your contacts, send notifications, make link previews or work out quirks from what you write, so what this policy says about those applies only to the iPhone app.
 
 Earlier versions of GoBe were built around a map. The current version of GoBe does not use your location, your phone's motion sensors or Bluetooth, and does not ask for access to them. If you used an earlier version, section 7 explains what happens to what you made with it.
 
@@ -18,12 +22,15 @@ GoBe offers two ways to create and sign in to your account.
 
 - Sign in with Apple — Apple shares your name and email address with us, including the private, randomly generated “relay” email Apple provides if you choose to hide your real email address.
 - Email and username sign-up — we collect the email address you give us (confirmed with a one-time code sent to it), and the username and password you choose. Passwords are handled by our authentication provider and are never stored in plain text.
+- Email sign-up on the web — we collect your email address (confirmed with a one-time code sent to it) and the username you choose. You are not asked for a password.
 
 We use this information to create your GoBe account, to sign you in, and to identify you across sessions. Sign-in and sessions are handled by Supabase, which issues and stores the access and refresh tokens that keep you signed in.
 
 ## 3. Profile Information & Your Page
 
 When you set up your profile, we collect the display name and username you choose, your date of birth (you must be at least 16), your phone number, and, optionally, a profile picture you choose or take with the camera.
+
+If you create your account on the web, we ask for your age instead of your date of birth, and we do not ask for a phone number. If you were a guest first (section 4a), the name you used is filled in for you to keep or change, and your guest picture becomes your profile picture. You can change it in the iPhone app.
 
 Your phone number. Setting up an account requires a phone number. We store it in international format and use it to secure and recover your account, to contact you about your account where email is not enough, to help prevent one person from creating many accounts, and to let people who already have your number find you (section 6). It is never shown on your profile, never returned to another user by search or any other feature, and never shared with advertisers or data brokers. It is held separately from the rest of your profile, readable only by your own account. We confirm it by texting you a one-time code when you add it, so that a number on an account belongs to the person using it; a number can be confirmed on only one GoBe account. The code is sent by our provider Prelude (see section 11). We do not use it for marketing. It is deleted with your account.
 
@@ -33,7 +40,7 @@ Your page. You can make a page about yourself: text, photos, links, songs and th
 
 ## 4. Messages & Group Chats
 
-You can message someone once you have both added each other, start a group with people you have added, and talk in the chat of a community or event you joined in an earlier version of GoBe.
+You can message someone once you have both added each other, or once you have both kept a chat you met in (section 4a), start a group with people you have added, and talk in the chat of a community or event you joined in an earlier version of GoBe.
 
 What we store. What you write, photos you send, replies, reactions, edits and deletions, who sent each message, which chat it is in, when it was sent and how far each person has read. A group's name, emoji, look and its members, including who runs it (its admins), are stored too. Photos you send are kept in private storage that only the people in that chat can open.
 
@@ -48,6 +55,28 @@ Leaving and deleting. If you leave a group, its chat closes to you. If you delet
 Suggestions worked out on your phone. GoBe can suggest turning a chat into an app when the messages look like a plan being made. That suggestion is worked out on your phone from the messages already on it; nothing is sent to us or anyone else to make it. You can switch suggestions off in Settings.
 
 Your chat's GoBe. Every chat has a GoBe, and over weeks it picks up quirks from the chat, such as being a bit sunny or a bit stubborn, which show in how it looks and behaves. For this, the App works out on your phone the tone of each message you send and each emoji you react with, and sends us a tally (for example, “sunny 0.6, steely 0.4”). What you wrote is not part of the tally, and other people's messages are not looked at. The App also sends a tally of how you play with the chat's GoBe, and our servers count what the chat does with its app and its GoBe. All of this goes into one running total for the chat, which does not say who added what. So that nobody counts for too much in a day, we also keep how much you added that day, but not to which quirks, until someone next adds to the total on a later day. People in the chat see the GoBe's three strongest quirks, never the tally. You can stop your messages counting in Settings (GoBe quirks), on each phone you use. If you are under 18, it starts switched off.
+
+## 4a. Meeting Strangers
+
+GoBe can put you in a chat with someone you do not know. This is only for people aged 18 and over. There are two ways to do it: as a guest on the web, with one other person, or signed in, in a ten-minute round with two others.
+
+As a guest. You do not need an account. You confirm that you are 18 or over, and you can give a name and a picture if you want to. We do not ask for your email address, phone number or location, and we do not tell the other person where you are.
+
+What the other person sees. They see the name and picture you gave, what you write, and whether you are there. Your picture starts blurred on their screen until they choose to see it. We do not check pictures before they are shown. Remember that the other person is a stranger and could copy or screenshot anything you share.
+
+What we store for a guest. Your name and picture if you gave them, your messages and when you sent them, who you were put with, and when you were last there. We also store a scrambled version of a random key kept in your browser, which is how we know it is you when you come back, and a scrambled version of your IP address, which we use to limit misuse. We do not store your IP address itself with your chat. Guest chats are encrypted in transit but are not end-to-end encrypted, and we do not read them unless someone reports one or the law requires us to.
+
+What stays in your browser. The random key, the name and picture you gave, and which chat you are in are kept in your browser's storage so that the chat works and is still there when you come back. We do not use them for tracking or advertising. You can remove them at any time by clearing the site's data in your browser, but you will then lose any chat you have not kept.
+
+Keeping a GoBe. Once you have each sent three messages, a GoBe hatches and you both have 24 hours to create an account. If you both do, the chat becomes an ordinary GoBe chat between your two accounts. Everything you both said moves into it, and the other person sees your profile name and picture. It does not add you to each other's people. If only one of you creates an account, the chat is still deleted, and that person keeps their account unless they delete it.
+
+How long we keep it. A guest chat ends when either of you leaves or reports it, when one of you goes quiet before the GoBe has hatched, or when the 24 hours run out. Its messages, and the names and pictures shown in it, are deleted about an hour after that, or, for the name and picture you gave, about an hour after you close the page if that is later. We wait the hour so that you can still report someone who has left. The record of who was put with whom is deleted about a day after the chat ends, and the scrambled key and IP address about seven days after you last used it.
+
+Automatic checks. Links and contact details are refused automatically in guest messages, and so are some words in names. If more than one person reports someone within a day, GoBe automatically stops them starting another guest chat until the next day. If many people report chats from the same internet connection, this can apply to everyone using it. If you think this happened to you by mistake, email us and a person will look at it.
+
+Reporting. You can report a guest chat while you are in it or for a short time after it ends. We then keep a copy of the whole chat, the name and picture of the person you reported, the reason you chose, and the scrambled identifiers of you both. We use it to review the report, keep people safe and meet our duties under the Online Safety Act 2023. We keep a report until we have reviewed it, and delete it once it is reviewed and at least 90 days old, unless the law requires us to keep it longer. The other person is not told who we heard from, though in a chat of two they may guess.
+
+Signed in, with two others. In a ten-minute round you see each other's profile name and picture. If all three of you choose to keep the chat, it becomes an ordinary group. If not, the chat and anything made in it are deleted when the round ends. We keep a record of which accounts were in a round and who chose to keep it until one of you deletes their account, so that we can apply limits, avoid putting the same people together again soon, and look into misuse.
 
 ## 5. Group Apps & Requests to GoBe's AI
 
@@ -88,7 +117,7 @@ What you made with an earlier version. If you used an earlier version of GoBe, t
 
 ## 8. How We Use Your Information
 
-We use the information described above to: provide GoBe's features (messages, groups, group apps, pages and finding people you know); create and secure your account; sign you in across devices and sessions; show your profile, page and messages to the people they are meant for; moderate content and keep the service safe; apply your GoBe Plus plan; keep the App reliable and improve it; respond to support requests; and meet legal obligations.
+We use the information described above to: provide GoBe's features (messages, groups, group apps, pages, finding people you know and meeting strangers); create and secure your account; sign you in across devices and sessions; show your profile, page and messages to the people they are meant for; moderate content and keep the service safe; apply your GoBe Plus plan; keep the App reliable and improve it; respond to support requests; and meet legal obligations.
 
 Notifications. If notifications are on, we tell you about new messages in your chats (each chat can be muted) and when someone asks to add you or adds you back. The current version of GoBe does not send reminders to go anywhere or do anything, and does not send marketing by notification. The App's icon shows how many messages you have not read.
 
@@ -100,9 +129,9 @@ We do not sell your personal information, we do not share it with advertisers or
 
 Where the UK GDPR, EU GDPR, or a similar law requires a legal basis, we rely on:
 
-- Contract — to create and run your account and provide the features you use, including sending your messages and building the apps your groups ask for.
+- Contract — to create and run your account and provide the features you use, including sending your messages, building the apps your groups ask for, and putting you in a chat with a stranger when you ask us to, whether or not you have an account.
 - Consent — for device permissions (notifications, contacts, camera and photos) and, where it was given in an earlier version, marketing email. Marketing email is sent only with your consent under regulation 22 of the Privacy and Electronic Communications Regulations 2003. You can withdraw consent in the App, in iOS Settings, or through the unsubscribe link in any marketing email, without affecting earlier lawful processing, although the related feature may stop working.
-- Legitimate interests — to secure and improve GoBe, prevent abuse, understand which features are used, fix crashes, let people who know each other find one another, and moderate content, after balancing those interests against your rights.
+- Legitimate interests — to secure and improve GoBe, prevent abuse (including limiting guest chats and reviewing reports about them), understand which features are used, fix crashes, let people who know each other find one another, and moderate content, after balancing those interests against your rights.
 - Legal obligation — to comply with privacy, safety, consumer, and other applicable laws and lawful requests.
 - Vital interests or public interest — only in the exceptional circumstances in which applicable law permits and the basis genuinely applies.
 
@@ -110,7 +139,7 @@ Where another privacy law uses different grounds, we process information only fo
 
 ## 10. Where Your Information Is Stored
 
-GoBe's backend runs on Supabase. Your account, profile, page, messages, groups and group apps are stored in a Supabase Postgres database, and photos (profile pictures, photos on pages and photos sent in chats) in Supabase Storage. Our Supabase project is hosted in the EU (Frankfurt).
+GoBe's backend runs on Supabase. Your account, profile, page, messages, groups and group apps are stored in a Supabase Postgres database, and photos (profile pictures, photos on pages and photos sent in chats) in Supabase Storage. Guest chats, including the pictures guests give, are stored in the same database, where no other user can open them. Our Supabase project is hosted in the EU (Frankfurt).
 
 Photo storage is private: a photo cannot be opened by someone simply because they have guessed or obtained a link to it. Access is checked against who you are each time, so a photo sent in a chat opens only for the people in that chat.
 
@@ -119,18 +148,20 @@ Photo storage is private: a photo cannot be opened by someone simply because the
 We share information with a limited number of service providers who help us run GoBe:
 
 - Apple — provides Sign in with Apple, push notification delivery, and App Store purchases of GoBe Plus.
-- Supabase — provides our database, file storage, server functions and sign-in, and stores the data described in this policy on our behalf, hosted in the EU.
+- Supabase — provides our database, file storage, server functions and sign-in, and stores the data described in this policy on our behalf, hosted in the EU. Like any host, it also processes your IP address to answer requests and keep the service secure.
 - Prelude — sends the one-time codes that confirm your phone number, by text message. Prelude receives your phone number, the code, and technical signals used to block fraudulent requests (such as your IP address), and nothing else about your account.
 - Stripe — takes payment when you buy GoBe Plus on our website instead of in the App. Stripe collects your card details itself, and we never see them. We give Stripe your email address and your account's internal ID so the subscription is linked to your account, and Stripe tells us whether it is active.
 - Anthropic — provides the AI model that builds group apps from “@GoBe” requests and answers when you talk to a GoBe, as described in section 5. Anthropic is based in the United States.
-- PostHog — provides usage statistics and crash reports, hosted in the EU. We record a small, fixed set of app events (for example that a message was sent or a group app was made, never what it said) and, if the App crashes, where in the code it happened. These events are linked to your account's internal ID so that we can tell how many people use a feature and fix problems that affect particular accounts. They never include your name, email, phone number, contacts, messages, photos or anything you type. We do not record your screen. Your analytics history is deleted from PostHog when you delete your account.
-- Cloudflare — provides DNS, content delivery and security for our website. When you visit it, Cloudflare processes your IP address and basic request information to serve the page and block abusive traffic. It has no access to your GoBe account.
+- PostHog — provides usage statistics and crash reports, hosted in the EU. We record a small, fixed set of app events (for example that a message was sent or a group app was made, never what it said) and, if the App crashes, where in the code it happened. These events are linked to your account's internal ID so that we can tell how many people use a feature and fix problems that affect particular accounts. They never include your name, email, phone number, contacts, messages, photos or anything you type. We do not record your screen. PostHog is used in the iPhone app only, not in the web app or for guests. Your analytics history is deleted from PostHog when you delete your account.
+- Cloudflare — provides DNS, content delivery and security for our website and web app. When you visit either, Cloudflare processes your IP address and basic request information to serve the page and block abusive traffic. It has no access to your GoBe account.
 
 We do not share your personal information with advertisers or data brokers. We may disclose information if required by law, to protect the rights and safety of GoBe or its users, or in connection with a sale of the business, in which case we will make reasonable efforts to notify you.
 
 ## 12. Data Retention
 
-We keep your account, profile, page, messages and the rest of the information described here for as long as your account is active. If you delete your account, which you can do at any time in Settings, we delete your account and everything linked to it: your profile, your page and everything on it, every message and photo you have sent, your votes and entries in group apps (or, where they belong to a group, their link to you), your connections, your block list and your analytics history. Some of this is deleted at once and the rest within 30 days. Groups you were in carry on without you. We keep limited records longer only where we must for legal, security or fraud-prevention purposes, such as a report under review, and only for as long as that requires.
+We keep your account, profile, page, messages and the rest of the information described here for as long as your account is active. If you delete your account, which you can do at any time in Settings in the iPhone app, or by emailing contact@gobeapp.co.uk if you only use the web, we delete your account and everything linked to it: your profile, your page and everything on it, every message and photo you have sent, your votes and entries in group apps (or, where they belong to a group, their link to you), your connections, your block list and your analytics history. Some of this is deleted at once and the rest within 30 days. Groups you were in carry on without you. We keep limited records longer only where we must for legal, security or fraud-prevention purposes, such as a report under review, and only for as long as that requires.
+
+Guest chats are kept for much less time. Section 4a sets out how long.
 
 Apple keeps its own record of any GoBe Plus purchase, which you manage with Apple. Cancelling GoBe Plus does not delete your account, and deleting your account does not cancel a subscription: cancel it in your Apple account settings.
 
@@ -138,11 +169,13 @@ Apple keeps its own record of any GoBe Plus purchase, which you manage with Appl
 
 Depending on where you live, you may have rights to know or access the information we hold about you; correct, delete, or receive a portable copy of it; object to or restrict processing; withdraw consent; opt out of certain disclosures, targeted advertising, or profiling; appeal a refused request; and complain to a privacy authority. We do not sell personal information or use it for third-party targeted advertising.
 
-In the App you can edit your profile and page, delete messages and chats, leave groups, switch off read receipts, chat suggestions, GoBe quirks and being findable by phone number, block and unblock people, and delete your account. You can revoke device permissions in iOS Settings, and stop marketing email with the unsubscribe link in any such email. You may also email contact@gobeapp.co.uk. We may verify your identity before completing a request and will respond within the period required by the law that applies to you. We will not discriminate against you for exercising a privacy right.
+In the App you can edit your profile and page, delete messages and chats, leave groups, switch off read receipts, chat suggestions, GoBe quirks and being findable by phone number, block and unblock people, and delete your account. You can revoke device permissions in iOS Settings, and stop marketing email with the unsubscribe link in any such email. You may also email contact@gobeapp.co.uk. If you were a guest, you have the same rights, but we do not know who you are: tell us roughly when the chat was and the name you used, so that we can look for it before it is deleted. We may verify your identity before completing a request and will respond within the period required by the law that applies to you. We will not discriminate against you for exercising a privacy right.
 
 ## 14. Children & Users Under 18
 
-GoBe is not for anyone under 16. We use the date of birth entered at sign-up to enforce that rule and do not permit an account to be created when the stated age is under 16. If we discover that we collected information from an under-16 user, we will close the account and delete the information unless law requires limited retention.
+GoBe is not for anyone under 16. We use the date of birth or age entered at sign-up to enforce that rule and do not permit an account to be created when the stated age is under 16. If we discover that we collected information from an under-16 user, we will close the account and delete the information unless law requires limited retention.
+
+Meeting strangers is only for people aged 18 and over. Guests must confirm that they are, and anyone keeping a chat they met in must have an account with an age of 18 or over. If you think someone under 18 is using it, report the chat or email us.
 
 For users aged 16 or 17, we apply high-privacy defaults and minimise collection. In the UK we take account of the ICO's Age Appropriate Design Code. In the United States, GoBe is a general-audience service and is not directed to children under 13; if we gain actual knowledge that we collected a child's information, we will delete it and take the action required by COPPA. Parents or guardians may contact contact@gobeapp.co.uk.
 
