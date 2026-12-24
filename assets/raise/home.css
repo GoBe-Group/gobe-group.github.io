@@ -1,0 +1,133 @@
+/* The home page of gobeapp.co.uk: raise a GoBe together. In the look of the launch trailer (cut 9): the app's silver foil, Arial pressed to 80%, one pass of lime, people cut out of photographs, the real app on whole phones. White page, ink, biro blue; black outlines belong to the GoBes. */
+:root { color-scheme: light; --ink: #0b0c11; --biro: #2331b8; --lime: #bceb55; --edge: clamp(20px, 5.5vw, 104px); --big: clamp(46px, 6.9vw, 136px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: #fff; font: 18px/1.4 Arial, Helvetica, sans-serif; letter-spacing: -.015em; }
+[hidden] { display: none !important; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid #2551fb; outline-offset: 4px; }
+::selection { color: var(--ink); background: var(--lime); }
+.skip { position: fixed; top: -12rem; left: 1rem; z-index: 20; padding: 12px; background: #fff; }
+.skip:focus { top: 1rem; }
+.read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the words: set at their full width, then pressed to 80% as in the app */
+h1, h2 { margin: 0; width: 125%; transform: scaleX(.8); transform-origin: 0 50%; font-weight: 400; font-size: var(--big); line-height: .94; letter-spacing: -.045em; }
+h2 { font-size: clamp(44px, 6vw, 92px); text-wrap: balance; }
+mark { position: relative; isolation: isolate; background: none; color: inherit; white-space: nowrap; }
+mark::before { content: ""; position: absolute; inset: .06em -.14em -.17em -.12em; z-index: -1; background: url(/assets/raise/swipe.webp) center/100% 100% no-repeat; filter: saturate(1.35) brightness(1.18); }
+.gobe { display: inline-block; width: auto; height: 1.12em; margin: -.1em -.02em -.1em .02em; vertical-align: -.27em; transform: scaleX(1.25); transform-origin: 0 50%; }
+
+/* the app's own green button */
+.get { display: inline-block; padding: 17px 30px 18px; border: 1.6px solid var(--ink); border-radius: 99px; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 19px; line-height: 1.1; letter-spacing: -.03em; text-decoration: none; box-shadow: 0 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.get:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); }
+.get:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
+
+/* 1. the film behind the words */
+.hero { position: relative; overflow: hidden; height: min(100svh, 62vw); min-height: 540px; background: #e4e6ee; }
+.film, .film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+header { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); padding: clamp(14px, 2vw, 26px) var(--edge); }
+.brand { flex: none; }
+.brand img { width: 104px; }
+header nav { display: flex; gap: clamp(14px, 1.7vw, 26px); font-size: 16px; }
+header nav a, footer a { text-decoration: none; }
+header nav a:hover, footer a:hover { text-decoration: underline; text-decoration-thickness: 2px; color: var(--biro); }
+.hero .words { position: absolute; z-index: 2; left: var(--edge); top: 52%; width: min(35.5vw, 640px); translate: 0 -50%; }
+.hero .words p { margin: clamp(18px, 2vw, 30px) 0 clamp(20px, 2.3vw, 34px); max-width: 18.5em; font-size: clamp(17px, 1.7vw, 28px); line-height: 1.22; letter-spacing: -.03em; }
+.hold { position: absolute; z-index: 3; left: var(--edge); bottom: 18px; min-width: 44px; padding: 8px 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
+.hold:hover { color: var(--biro); text-decoration: underline; text-underline-offset: 4px; }
+
+/* 2. the egg to Level 4: one GoBe, all on one line of biro */
+.how { padding: clamp(76px, 9vw, 150px) var(--edge) clamp(64px, 8vw, 130px); }
+.grow { --k: clamp(.33px, .0405vw, .95px); position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, .78fr) minmax(0, .82fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 clamp(14px, 2vw, 32px); margin: clamp(26px, 3.4vw, 52px) 0 0; padding: 0; list-style: none; }
+.grow::before { content: ""; position: absolute; left: 0; right: 0; top: calc(530 * var(--k) - 1px); height: 2px; background: var(--biro); }
+.grow li { position: relative; display: grid; grid-template-rows: calc(530 * var(--k)) auto auto; align-content: start; justify-items: center; text-align: center; }
+.grow img { align-self: end; width: calc(var(--w) * var(--k)); height: auto; max-width: none; margin-bottom: calc(var(--foot, 0) * var(--k) * -1); }
+/* --foot: how far its glow goes below its feet, so all of them stand on the line */
+.grow li:nth-child(1) { --w: 346; } .grow li:nth-child(2) { --w: 267; } .grow li:nth-child(3) { --w: 316; } .grow li:nth-child(4) { --w: 415; --foot: 19; } .grow li:nth-child(5) { --w: 484; --foot: 33; }
+.grow h3 { margin: 0; padding: 20px 0 8px; font-weight: 400; font-size: clamp(24px, 2.2vw, 34px); line-height: 1; letter-spacing: -.045em; }
+.grow p { margin: 0; max-width: 13em; line-height: 1.3; }
+.streak { margin: clamp(38px, 4.4vw, 68px) 0 0; font-size: clamp(22px, 2.3vw, 34px); line-height: 1.2; letter-spacing: -.04em; text-align: center; text-wrap: balance; }
+
+/* 3. one GoBe for everybody in the chat */
+.ours { display: flex; justify-content: space-between; align-items: center; gap: 5vw; overflow: hidden; padding: 0 var(--edge); background: var(--biro); color: #fff; }
+.ours .copy { width: min(46%, 640px); padding: 80px 0; }
+.ours p { margin: 24px 0 0; max-width: 25em; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.3; }
+.ours h2 + p { margin-top: clamp(30px, 2.8vw, 44px); }
+.ours mark { color: var(--ink); }
+.scene { position: relative; flex: none; width: min(46%, 640px); height: clamp(560px, 56vw, 860px); }
+.phone, .asks img { border-radius: 13.5% / 6.3%; box-shadow: 0 0 0 max(5px, .5vw) var(--ink), 0 0 0 calc(max(5px, .5vw) + 1.5px) #ffffff8c, 0 24px 50px #0d0b3a66; }
+.scene .phone { position: absolute; left: 50%; top: 9%; width: 56%; translate: -50% 0; }
+.scene img:not(.phone) { position: absolute; bottom: -2%; filter: drop-shadow(0 6px 12px #0d0b3a55); }
+.kofi { left: -3%; width: 40%; z-index: 2; } .priya { left: 31%; width: 39%; transform: scaleX(-1); } .tom { right: -4%; width: 43%; z-index: 1; }
+
+/* 4. what it makes, on the phones it was made on */
+.makes { padding: clamp(76px, 9vw, 150px) 0 clamp(64px, 8vw, 130px); background: #fff; }
+.makes h2, .plus { margin-inline: var(--edge); }
+.makes h2 { width: calc((100% - 2 * var(--edge)) * 1.25); }
+.asks { display: grid; grid-template-columns: repeat(5, minmax(200px, 1fr)); gap: clamp(20px, 2.4vw, 42px); margin: clamp(30px, 4vw, 60px) 0 0; padding: 12px var(--edge) 56px; list-style: none; overflow-x: auto; scrollbar-width: none; scroll-padding: var(--edge); }
+.asks::-webkit-scrollbar { display: none; }
+.asks li { display: grid; grid-template-rows: 1fr auto; gap: 26px; }
+.ask { position: relative; align-self: end; justify-self: start; margin: 0; padding: 11px 16px 12px; border-radius: 18px; background: #1f35ea; color: #fff; font-size: 16px; line-height: 1.22; }
+.ask b { color: #c9f24a; }
+.ask::after { content: ""; position: absolute; left: 22px; top: calc(100% - 1px); border: solid transparent; border-width: 13px 15px 0 0; border-top-color: #1f35ea; }
+.plus { margin-block: 0; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.35; max-width: 34em; }
+.plus a { color: var(--biro); font-weight: 700; }
+
+/* 5. everybody, and what they raised */
+.end { position: relative; overflow: hidden; height: min(100svh, 60vw); min-height: 600px; background: #e4e6ee; }
+.end .film, .end .film img { object-position: 50% 100%; }
+.end .words { position: relative; z-index: 2; padding: clamp(30px, 3.6vw, 66px) var(--edge) 0; text-align: center; }
+.end h2 { width: 100%; font-size: clamp(44px, 5.4vw, 88px); transform-origin: 50% 50%; }
+.end .get { margin-top: clamp(20px, 2.2vw, 34px); }
+.caret::after { content: ""; display: inline-block; width: .06em; height: .8em; margin-left: .05em; vertical-align: -.06em; background: var(--biro); }
+
+footer { padding: 34px var(--edge) 30px; font-size: 16px; }
+.base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 34px; }
+.base nav { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.small { margin-top: 24px; font-size: 14px; color: #44464f; }
+
+@media (max-width: 1200px) { header nav a:first-child { display: none; } }
+/* phones, and anything taller than it is wide: the words on top, the chats under them */
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  :root { --big: clamp(54px, 17.6vw, 132px); }
+  h2 { font-size: clamp(44px, 13.4vw, 96px); }
+  .hero { height: max(100svh, 178vw); min-height: 0; max-height: none; }
+  .hero .film, .hero .film img { object-position: 50% 0; }
+  header { padding: max(12px, env(safe-area-inset-top)) var(--edge) 0; }
+  .brand img { width: 84px; }
+  header nav { margin-left: auto; font-size: 15px; }
+  .hero .words { top: calc(16.5vw + 8px); width: auto; right: var(--edge); translate: none; }
+  .hero h1 { line-height: .9; }
+  .hero .words p { margin: 5.4vw 0 4.2vw; font-size: clamp(17px, 4.7vw, 32px); max-width: 19em; }
+  .get { padding: 14px 24px 15px; font-size: 18px; }
+  .hold { left: auto; right: 12px; bottom: 12px; padding: 7px 13px; border-radius: 99px; background: #fffffff0; }
+  .grow::before { content: none; }
+  .grow { --k: .43px; grid-template-columns: 1fr; gap: 0; margin-top: 30px; }
+  .grow li { grid-template-columns: 46% 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 18px; justify-items: start; text-align: left; padding: 14px 0; }
+  .grow li + li { border-top: 2px solid var(--biro); }
+  .grow img { grid-row: 1 / -1; align-self: center; justify-self: center; }
+  .grow h3 { grid-row: 2; padding: 0 0 5px; font-size: 28px; }
+  .grow p { grid-row: 3; font-size: 17px; }
+  .streak { font-size: 24px; text-align: left; }
+  .ours { flex-direction: column; align-items: stretch; gap: 0; }
+  .ours .copy { width: auto; padding: 72px 0 0; }
+  .ours p { font-size: 18px; margin-top: 18px; }
+  .ours h2 + p { margin-top: 28px; }
+  .scene { width: min(100%, 480px); height: min(150vw, 700px); margin: 34px auto 0; }
+  .scene .phone { width: 64%; top: 2%; }
+  .asks { grid-template-columns: repeat(5, min(62vw, 300px)); gap: 24px; scroll-snap-type: x proximity; padding-bottom: 46px; }
+  .asks li { scroll-snap-align: start; }
+  .end { height: max(100svh, 178vw); max-height: none; }
+  .end h2 { font-size: clamp(44px, 13.4vw, 96px); }
+  .end .words { padding-top: 15vw; }
+  .base nav { gap: 10px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .get { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .grow li img { transform-origin: 50% 100%; }
+  .js .grow:not(.in) li img { opacity: 0; transform: translateY(24px) scale(.6); }
+  .js .grow.in li img { transition: opacity .2s, transform .5s cubic-bezier(.3, 1.7, .5, 1); transition-delay: calc(var(--i) * .16s); }
+  .grow li:nth-child(1) { --i: 0; } .grow li:nth-child(2) { --i: 1; } .grow li:nth-child(3) { --i: 2; } .grow li:nth-child(4) { --i: 3; } .grow li:nth-child(5) { --i: 4; }
+}

@@ -13,19 +13,22 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
 - `privacy.html` — Privacy Policy (App Store "Privacy Policy URL")
 - `terms.html` — Terms of Service
 - `support.html` — Support & contact (App Store "Support URL")
-- `index.html` — landing page. Since 8 Dec 2026 it is the "Build YOUR
-  internet" site, written by hand in the GoBe app repo
-  (`marketing/build-your-internet-2026-12-07/site-simple`) and copied here,
-  with its pictures in `assets/home/`. `build.py` no longer writes it. The
-  1.5 landing page it replaced was, in the 1.5 look: the page is paper, the
-  iridescent foil is the fog (the screen wrapped round everyday life), torn
-  wherever the page says "go outside", with a biro line round the window as the
-  app draws round its pages. Martian Mono headings, Avenir body, Caveat for the
-  odd handwritten line, all fonts self-hosted. Copy is in the app's own voice:
-  plain, direct, second person, using its words (trace, trail, fog, sealed,
-  "Press play and walk", "Leave a trace where you stood", "Go there to read it").
-  All of it is generated from the `home` block in `build.py`, **not** edited
-  here — see the warning below.
+- `index.html` — landing page. Since 23 December 2026 it sells raising a GoBe,
+  in the look of the launch trailer, and is written by hand **here**, with
+  everything it uses in `assets/raise/` (`home.css`, `home.js`, the pictures).
+  `build.py` doesn't write it. Neither should the web app's site builder
+  (`webapp/website/build.mjs`), which made the page before this one: leave out
+  its `index.html` when copying its other pages in.
+  The film behind the words is `hero-land.mp4` (computers) and
+  `hero-port.mp4` (phones): silent, 24 seconds, and the last picture runs into
+  the first. It is drawn in the GoBe app repo, in
+  `marketing/launch-film-2026-12-22/concepts/make3/film-home` (`render-all.sh`,
+  then `encode.sh <this repo>/assets/raise`). The still of the same name shows
+  until it plays, and instead of it for anybody who has asked their device for
+  less motion or less data.
+  Safari only plays a film it can ask for in parts, and Workers assets always
+  send the whole file, so `routing.mjs` answers those requests itself
+  (`/assets/raise/*` in `run_worker_first`).
 - `u/index.html` — where a shared profile link
   (`/u/?h=<handle>`) lands when iOS didn't hand it to the app. Shows no profile
   data by design, only a way into the app: it fires `gobe://u/?h=<handle>` to
