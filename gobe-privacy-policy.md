@@ -1,6 +1,6 @@
 # GoBe — Privacy Policy
 
-**Last updated:** 24 December 2026
+**Last updated:** 26 December 2026
 
 > This is the hosted version of GoBe's Privacy Policy. It is generated from and kept in sync with the in-app version.
 
@@ -153,6 +153,7 @@ We share information with a limited number of service providers who help us run 
 - Stripe — takes payment when you buy GoBe Plus on our website instead of in the App. Stripe collects your card details itself, and we never see them. We give Stripe your email address and your account's internal ID so the subscription is linked to your account, and Stripe tells us whether it is active.
 - Anthropic — provides the AI model that builds group apps from “@GoBe” requests and answers when you talk to a GoBe, as described in section 5. Anthropic is based in the United States.
 - PostHog — provides usage statistics and crash reports, hosted in the EU. We record a small, fixed set of app events (for example that a message was sent or a group app was made, never what it said) and, if the App crashes, where in the code it happened. These events are linked to your account's internal ID so that we can tell how many people use a feature and fix problems that affect particular accounts. They never include your name, email, phone number, contacts, messages, photos or anything you type. We do not record your screen. PostHog is used in the iPhone app only, not in the web app or for guests. Your analytics history is deleted from PostHog when you delete your account.
+- GIPHY: provides the GIFs you can search for and add to chats and pages. GIPHY receives the words you search for and how its GIF picker is used. Your phone loads GIFs straight from GIPHY, so GIPHY also receives your IP address and basic request information, including when you see a GIF somebody else added. We do not give GIPHY your name, your account or your messages.
 - Cloudflare — provides DNS, content delivery and security for our website and web app. When you visit either, Cloudflare processes your IP address and basic request information to serve the page and block abusive traffic. It has no access to your GoBe account.
 
 We do not share your personal information with advertisers or data brokers. We may disclose information if required by law, to protect the rights and safety of GoBe or its users, or in connection with a sale of the business, in which case we will make reasonable efforts to notify you.
