@@ -1,6 +1,6 @@
 # GoBe — Privacy Policy
 
-**Last updated:** 24 December 2026
+**Last updated:** 27 December 2026
 
 > This is the hosted version of GoBe's Privacy Policy. It is generated from and kept in sync with the in-app version.
 
@@ -18,11 +18,11 @@ Earlier versions of GoBe were built around a map. The current version of GoBe do
 
 ## 2. Account & Sign-In Information
 
-GoBe offers two ways to create and sign in to your account.
+You make an account with an email address and a phone number. If you made yours with Sign in with Apple, you can still sign in that way.
 
-- Sign in with Apple — Apple shares your name and email address with us, including the private, randomly generated “relay” email Apple provides if you choose to hide your real email address.
-- Email and username sign-up — we collect the email address you give us (confirmed with a one-time code sent to it), and the username and password you choose. Passwords are handled by our authentication provider and are never stored in plain text.
-- Email sign-up on the web — we collect your email address (confirmed with a one-time code sent to it) and the username you choose. You are not asked for a password.
+- Sign in with Apple: Apple shares your name and email address with us, including the private, randomly generated “relay” email Apple provides if you choose to hide your real email address.
+- Email and username sign-up: we collect the email address you give us (confirmed with a one-time code sent to it), and the username and password you choose. Passwords are handled by our authentication provider and are never stored in plain text.
+- Email sign-up on the web: we collect your email address and your phone number (each confirmed with a one-time code sent to it) and the username you choose. You are not asked for a password.
 
 We use this information to create your GoBe account, to sign you in, and to identify you across sessions. Sign-in and sessions are handled by Supabase, which issues and stores the access and refresh tokens that keep you signed in.
 
@@ -30,9 +30,9 @@ We use this information to create your GoBe account, to sign you in, and to iden
 
 When you set up your profile, we collect the display name and username you choose, your date of birth (you must be at least 16), your phone number, and, optionally, a profile picture you choose or take with the camera.
 
-If you create your account on the web, we ask for your age instead of your date of birth, and we do not ask for a phone number. If you were a guest first (section 4a), the name you used is filled in for you to keep or change, and your guest picture becomes your profile picture. You can change it in the iPhone app.
+If you create your account on the web, we ask for your age instead of your date of birth. If you were a guest first (section 4a), the name you used is filled in for you to keep or change, and your guest picture becomes your profile picture. You can change it in the iPhone app.
 
-Your phone number. Setting up an account requires a phone number. We store it in international format and use it to secure and recover your account, to contact you about your account where email is not enough, to help prevent one person from creating many accounts, and to let people who already have your number find you (section 6). It is never shown on your profile, never returned to another user by search or any other feature, and never shared with advertisers or data brokers. It is held separately from the rest of your profile, readable only by your own account. We confirm it by texting you a one-time code when you add it, so that a number on an account belongs to the person using it; a number can be confirmed on only one GoBe account. The code is sent by our provider Prelude (see section 11). We do not use it for marketing. It is deleted with your account.
+Your phone number. Setting up an account requires a phone number, in the iPhone app and on the web. If your account is from before we asked for one, we ask the next time you use GoBe. We store it in international format and use it to secure and recover your account, to contact you about your account where email is not enough, to help prevent one person from creating many accounts, and to let people who already have your number find you (section 6). It is never shown on your profile, never returned to another user by search or any other feature, and never shared with advertisers or data brokers. It is held separately from the rest of your profile, readable only by your own account. We confirm it by texting you a one-time code when you add it, so that a number on an account belongs to the person using it; a number can be confirmed on only one GoBe account. The code is sent by our provider Twilio (see section 11). We do not use it for marketing. It is deleted with your account.
 
 Being found. Other signed-in users can search for people by display name or username. Search results show only your display name, username, profile picture and profile line. Anyone you have blocked, and anyone who has blocked you, is left out of your results and you out of theirs.
 
@@ -98,8 +98,9 @@ GoBe can help you find people you already know who are also on GoBe.
 
 - Being findable. Once your phone number has been confirmed by a code (section 3), people who already have that number in their contacts can find you on GoBe. A number that has not been confirmed is not used for this. This is on by default, and you can switch it off at any time in the App's Settings. For this, our servers keep an irreversible scrambled version of your number (a salted cryptographic hash), and that is what the matching uses: it never shows your number to anyone. Switching it off deletes that value.
 - Finding others. If you ask GoBe to check your contacts, the App asks for access to your address book and reads it on your device only. Your contacts are never uploaded. The App downloads a deliberately incomplete list of scrambled values, compares it against your contacts on the device, and sends back only the small number of entries that already appear to match, in scrambled form, so that we can tell you who they are. Contacts that do not match are never disclosed to us in any form.
+- Choosing who to invite. If you pick somebody from your contacts to raise a GoBe with you, the App shows you your contacts' names, pictures and numbers on your device only, and opens a text to that person in Messages. You see it before it goes, and it is you who sends it. We are never told who you looked at or who you asked. Your phone remembers the first names of the people you asked, to show you who they are. We are told only how many invites were sent and by what kind of app.
 
-We use this only to show you people you may know. We do not build a picture of people who are not GoBe users, we do not keep your address book, and we do not share any of it. Because being findable is on by default, we rely on our legitimate interest in helping people who already know each other find one another on GoBe; you can object at any time by switching it off.
+We use this only to show you people you may know and to let you invite the ones you pick. We do not build a picture of people who are not GoBe users, we do not keep your address book, and we do not share any of it. Because being findable is on by default, we rely on our legitimate interest in helping people who already know each other find one another on GoBe; you can object at any time by switching it off.
 
 ## 7. Other Information We Keep
 
@@ -129,11 +130,11 @@ We do not sell your personal information, we do not share it with advertisers or
 
 Where the UK GDPR, EU GDPR, or a similar law requires a legal basis, we rely on:
 
-- Contract — to create and run your account and provide the features you use, including sending your messages, building the apps your groups ask for, and putting you in a chat with a stranger when you ask us to, whether or not you have an account.
-- Consent — for device permissions (notifications, contacts, camera and photos) and, where it was given in an earlier version, marketing email. Marketing email is sent only with your consent under regulation 22 of the Privacy and Electronic Communications Regulations 2003. You can withdraw consent in the App, in iOS Settings, or through the unsubscribe link in any marketing email, without affecting earlier lawful processing, although the related feature may stop working.
-- Legitimate interests — to secure and improve GoBe, prevent abuse (including limiting guest chats and reviewing reports about them), understand which features are used, fix crashes, let people who know each other find one another, and moderate content, after balancing those interests against your rights.
-- Legal obligation — to comply with privacy, safety, consumer, and other applicable laws and lawful requests.
-- Vital interests or public interest — only in the exceptional circumstances in which applicable law permits and the basis genuinely applies.
+- Contract: to create and run your account and provide the features you use, including sending your messages, building the apps your groups ask for, and putting you in a chat with a stranger when you ask us to, whether or not you have an account.
+- Consent: for device permissions (notifications, contacts, camera and photos) and, where it was given in an earlier version, marketing email. Marketing email is sent only with your consent under regulation 22 of the Privacy and Electronic Communications Regulations 2003. You can withdraw consent in the App, in iOS Settings, or through the unsubscribe link in any marketing email, without affecting earlier lawful processing, although the related feature may stop working.
+- Legitimate interests: to secure and improve GoBe, prevent abuse (including limiting guest chats and reviewing reports about them), understand which features are used, fix crashes, let people who know each other find one another, and moderate content, after balancing those interests against your rights.
+- Legal obligation: to comply with privacy, safety, consumer, and other applicable laws and lawful requests.
+- Vital interests or public interest: only in the exceptional circumstances in which applicable law permits and the basis genuinely applies.
 
 Where another privacy law uses different grounds, we process information only for purposes permitted by that law.
 
@@ -147,13 +148,14 @@ Photo storage is private: a photo cannot be opened by someone simply because the
 
 We share information with a limited number of service providers who help us run GoBe:
 
-- Apple — provides Sign in with Apple, push notification delivery, and App Store purchases of GoBe Plus.
-- Supabase — provides our database, file storage, server functions and sign-in, and stores the data described in this policy on our behalf, hosted in the EU. Like any host, it also processes your IP address to answer requests and keep the service secure.
-- Prelude — sends the one-time codes that confirm your phone number, by text message. Prelude receives your phone number, the code, and technical signals used to block fraudulent requests (such as your IP address), and nothing else about your account.
-- Stripe — takes payment when you buy GoBe Plus on our website instead of in the App. Stripe collects your card details itself, and we never see them. We give Stripe your email address and your account's internal ID so the subscription is linked to your account, and Stripe tells us whether it is active.
-- Anthropic — provides the AI model that builds group apps from “@GoBe” requests and answers when you talk to a GoBe, as described in section 5. Anthropic is based in the United States.
-- PostHog — provides usage statistics and crash reports, hosted in the EU. We record a small, fixed set of app events (for example that a message was sent or a group app was made, never what it said) and, if the App crashes, where in the code it happened. These events are linked to your account's internal ID so that we can tell how many people use a feature and fix problems that affect particular accounts. They never include your name, email, phone number, contacts, messages, photos or anything you type. We do not record your screen. PostHog is used in the iPhone app only, not in the web app or for guests. Your analytics history is deleted from PostHog when you delete your account.
-- Cloudflare — provides DNS, content delivery and security for our website and web app. When you visit either, Cloudflare processes your IP address and basic request information to serve the page and block abusive traffic. It has no access to your GoBe account.
+- Apple: provides Sign in with Apple, push notification delivery, and App Store purchases of GoBe Plus.
+- Supabase: provides our database, file storage, server functions and sign-in, and stores the data described in this policy on our behalf, hosted in the EU. Like any host, it also processes your IP address to answer requests and keep the service secure.
+- Twilio: sends the one-time codes that confirm your phone number, by text message. Twilio receives your phone number and the code you type, keeps a record of the texts it sends, and checks requests for fraud. We give it nothing else about your account. Twilio is based in the United States.
+- Stripe: takes payment when you buy GoBe Plus on our website instead of in the App. Stripe collects your card details itself, and we never see them. We give Stripe your email address and your account's internal ID so the subscription is linked to your account, and Stripe tells us whether it is active.
+- Anthropic: provides the AI model that builds group apps from “@GoBe” requests and answers when you talk to a GoBe, as described in section 5. Anthropic is based in the United States.
+- PostHog: provides usage statistics and crash reports, hosted in the EU. We record a small, fixed set of app events (for example that a message was sent or a group app was made, never what it said) and, if the App crashes, where in the code it happened. These events are linked to your account's internal ID so that we can tell how many people use a feature and fix problems that affect particular accounts. They never include your name, email, phone number, contacts, messages, photos or anything you type. We do not record your screen. PostHog is used in the iPhone app only, not in the web app or for guests. Your analytics history is deleted from PostHog when you delete your account.
+- GIPHY: provides the GIFs you can search for and add to chats and pages. GIPHY receives the words you search for and how its GIF picker is used. Your phone loads GIFs straight from GIPHY, so GIPHY also receives your IP address and basic request information, including when you see a GIF somebody else added. We do not give GIPHY your name, your account or your messages.
+- Cloudflare: provides DNS, content delivery and security for our website and web app. When you visit either, Cloudflare processes your IP address and basic request information to serve the page and block abusive traffic. It has no access to your GoBe account.
 
 We do not share your personal information with advertisers or data brokers. We may disclose information if required by law, to protect the rights and safety of GoBe or its users, or in connection with a sale of the business, in which case we will make reasonable efforts to notify you.
 
@@ -181,11 +183,11 @@ For users aged 16 or 17, we apply high-privacy defaults and minimise collection.
 
 ## 15. Security
 
-We use reasonable technical and organisational measures — including encrypted connections (HTTPS/TLS), and database and storage access controls that check who you are on every request — to protect your information. Our service providers maintain their own security programmes for the systems they operate on our behalf. No method is completely secure. If a personal data breach occurs, we will notify affected people and the appropriate authorities where and within the time required by applicable law.
+We use reasonable technical and organisational measures to protect your information, including encrypted connections (HTTPS/TLS), and database and storage access controls that check who you are on every request. Our service providers maintain their own security programmes for the systems they operate on our behalf. No method is completely secure. If a personal data breach occurs, we will notify affected people and the appropriate authorities where and within the time required by applicable law.
 
 ## 16. International Data Transfers
 
-Our primary servers are hosted in the EU (Frankfurt). Information may also be processed in other countries by the providers listed above, in particular in the United States by Anthropic when a group asks GoBe to build an app, and by Apple. Depending on the originating country, we rely on adequacy decisions (including the UK Extension to the EU-US Data Privacy Framework where a provider is certified), contractual safeguards such as approved standard contractual clauses or the UK International Data Transfer Agreement/Addendum, or another lawful transfer mechanism. You may contact us for information about the safeguard relevant to your data.
+Our primary servers are hosted in the EU (Frankfurt). Information may also be processed in other countries by the providers listed above, in particular in the United States by Anthropic when a group asks GoBe to build an app, by Twilio when it texts you a code, and by Apple. Depending on the originating country, we rely on adequacy decisions (including the UK Extension to the EU-US Data Privacy Framework where a provider is certified), contractual safeguards such as approved standard contractual clauses or the UK International Data Transfer Agreement/Addendum, or another lawful transfer mechanism. You may contact us for information about the safeguard relevant to your data.
 
 ## 17. Changes to This Policy
 

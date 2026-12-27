@@ -16,6 +16,12 @@ export default {
     // The file's own name isn't an address of the app's: "/apps" is.
     const isFile = path === "/apps.html";
 
+    // Typed without https, or an old link: the same page, where nobody on the way can read or change it.
+    if (url.protocol === "http:" && (onApp || onSite)) {
+      url.protocol = "https:";
+      return Response.redirect(url.href, 301);
+    }
+
     if ((onSite && isAppPath) || (onApp && isFile)) {
       url.hostname = APP;
       if (isFile) url.pathname = "/apps";

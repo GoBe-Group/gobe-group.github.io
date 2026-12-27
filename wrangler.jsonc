@@ -18,7 +18,9 @@
       "/", "/apps", "/apps/", "/apps.html", "/try", "/try/",
       "/start", "/start/", "/chats", "/chats/", "/friends", "/friends/", "/me", "/me/", "/make", "/make/", "/strangers", "/strangers/",
       "/c/*", "/m/*", "/round/*", "/u/*", "/i", "/i/", "/i/two", "/i/two/",
-      "/index*", "/privacy*", "/terms*", "/support*", "/plus*", "/film*"
+      "/index*", "/privacy*", "/terms*", "/support*", "/plus*", "/film*",
+      // Here for http to go to https (routing.mjs): every page there is.
+      "/u", "/u/", "/f", "/f/*", "/g", "/g/*", "/t", "/t/*", "/gift", "/gift/*", "/demo*"
     ],
     // Unmatched paths get 404.html rather than Cloudflare's bare "not found".
     // That page also rescues the old pretty profile links (/u/ada), which have

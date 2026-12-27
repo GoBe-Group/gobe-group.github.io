@@ -1288,10 +1288,10 @@ FILM_CSP = (
     "base-uri 'none'; form-action 'none'"
 )
 film = f"""<section class="handoff">
-<p class="eyebrow">GoBe 1.5</p>
+<p class="eyebrow">The GoBe 1.5 film</p>
 <h1>the internet <mark>is outside</mark></h1>
-<p class="lede">GoBe is a map of photos and notes that people leave where they are.
-You can only open one where it was left, so you walk there.</p>
+<p class="lede">From when GoBe was a map of photos and notes that people left where they were.
+The map has gone. GoBe is now a messaging app where every chat raises a GoBe together.</p>
 <video class="launch-film square" src="{FILM_DIR}/launch-square.mp4" controls playsinline preload="metadata"
   poster="/assets/films/launch.jpg" aria-label="The GoBe launch film"></video>
 <video class="launch-film tall" src="{FILM_DIR}/launch-vertical.mp4" controls playsinline preload="none"
@@ -1307,7 +1307,7 @@ You can only open one where it was left, so you walk there.</p>
         "The internet is outside",
         film,
         base="/",
-        description="GoBe is a map of photos and notes people leave where they are. You can only open one where it was left.",
+        description="The film from when GoBe was a map of photos and notes. It's now a messaging app where every chat raises a GoBe together.",
         csp=FILM_CSP,
     ),
     encoding="utf-8",
