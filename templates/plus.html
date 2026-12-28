@@ -15,8 +15,8 @@
 <!--
   gobeapp.co.uk/plus — GoBe Plus, bought on the web with Stripe.
 
-  Sign in with a code texted to the account's number (the app's own way in), or,
-  for an account from before that, one emailed to it or a username and password; the page then asks `plus-web` for the plans, this account's plan,
+  Sign in with a code emailed to the account, a username and password, or, once a
+  number is on the account, a code texted to it; the page then asks `plus-web` for the plans, this account's plan,
   a Stripe Checkout page, or Stripe's billing portal. Nothing here makes
   anybody Plus: `stripe-webhook` does, once Stripe says it is paid, and the
   app reads it from `my_plan` like any other Plus (docs/plus.md, "On the web").
@@ -167,13 +167,13 @@
   <!-- Signing in -->
   <section id="signin" hidden>
     <div class="card">
-      <form id="numberForm">
+      <form id="numberForm" hidden>
         <label for="number">The phone number on your <span class="gobe">GoBe</span> account</label>
         <input id="number" type="tel" autocomplete="tel" required placeholder="07700 900123">
         <button class="button" type="submit" id="textCode">Text me a code</button>
         <p class="fine">Outside the UK, start with + and your country code.</p>
       </form>
-      <form id="emailForm" hidden>
+      <form id="emailForm">
         <label for="email">The email on your <span class="gobe">GoBe</span> account</label>
         <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
         <button class="button" type="submit" id="sendCode">Email me a code</button>
@@ -192,12 +192,12 @@
         <button class="button" type="submit">Sign in</button>
       </form>
       <p class="fine flush ways" id="ways">
-        <button class="link" type="button" data-way="number" hidden>Use your phone number</button>
-        <button class="link" type="button" data-way="email">Use an email</button>
+        <button class="link" type="button" data-way="email" hidden>Use an email</button>
         <button class="link" type="button" data-way="password">Use a username</button>
+        <button class="link" type="button" data-way="number">Use your phone number</button>
       </p>
     </div>
-    <p class="fine">Joined before <span class="gobe">GoBe</span> asked for a number? Use your email or username. If you signed up with Apple, it’s the email on your Apple account, or the private one Apple made for you.</p>
+    <p class="fine">If you signed up with Apple, it’s the email on your Apple account. If you hid it from us, add your phone number in the iPhone app (2.1 or later), then sign in here with that.</p>
   </section>
 
   <!-- Choosing a plan -->
@@ -471,8 +471,8 @@
       $("code").value = ""; $("code").focus();
     } catch (err) {
       error(err.code !== "otp_disabled" ? err.message : to.phone
-        ? "There’s no account with that number. If you joined before we asked for one, use your email or username."
-        : "There’s no account with that email. Try your phone number.");
+        ? "There’s no account with that number. Use your email or username."
+        : "There’s no account with that email. Check it, or use your username.");
     } finally { button.disabled = false; }
   }
 
