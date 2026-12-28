@@ -1,6 +1,6 @@
 # GoBe — Privacy Policy
 
-**Last updated:** 27 December 2026
+**Last updated:** 28 December 2026
 
 > This is the hosted version of GoBe's Privacy Policy. It is generated from and kept in sync with the in-app version.
 
@@ -21,7 +21,7 @@ Earlier versions of GoBe were built around a map. The current version of GoBe do
 You make an account with an email address and a phone number. If you made yours with Sign in with Apple, you can still sign in that way.
 
 - Sign in with Apple: Apple shares your name and email address with us, including the private, randomly generated “relay” email Apple provides if you choose to hide your real email address.
-- Email and username sign-up: we collect the email address you give us (confirmed with a one-time code sent to it), and the username and password you choose. Passwords are handled by our authentication provider and are never stored in plain text.
+- Email sign-up: we collect the email address you give us (confirmed with a one-time code sent to it) and the username you choose. You sign back in with a code we email to you. An account made in an earlier version of the App may also have a password, which our authentication provider handles and never stores in plain text.
 - Email sign-up on the web: we collect your email address and your phone number (each confirmed with a one-time code sent to it) and the username you choose. You are not asked for a password.
 
 We use this information to create your GoBe account, to sign you in, and to identify you across sessions. Sign-in and sessions are handled by Supabase, which issues and stores the access and refresh tokens that keep you signed in.
@@ -122,7 +122,7 @@ We use the information described above to: provide GoBe's features (messages, gr
 
 Notifications. If notifications are on, we tell you about new messages in your chats (each chat can be muted) and when someone asks to add you or adds you back. The current version of GoBe does not send reminders to go anywhere or do anything, and does not send marketing by notification. The App's icon shows how many messages you have not read.
 
-Email. We use the email address on your account for service email, which we send because you have an account: confirming your address, resetting your password, security notices, a reply when you contact us, and notice of a material change to this policy or our Terms. Earlier versions let people choose to receive occasional marketing email. The App no longer offers that, and anyone who chose it can stop it with the one-click unsubscribe link in any such email, which works without signing in. We keep a dated record of that choice and every change to it.
+Email. We use the email address on your account for service email, which we send because you have an account: confirming your address, codes to sign in or to reset a password, security notices, a reply when you contact us, and notice of a material change to this policy or our Terms. Earlier versions let people choose to receive occasional marketing email. The App no longer offers that, and anyone who chose it can stop it with the one-click unsubscribe link in any such email, which works without signing in. We keep a dated record of that choice and every change to it.
 
 We do not sell your personal information, we do not share it with advertisers or data brokers, and we do not use your messages, pages or app contents for advertising.
 
