@@ -1,6 +1,6 @@
 # GoBe — Terms of Service
 
-**Last updated:** 24 December 2026
+**Last updated:** 28 December 2026
 
 > This is the hosted version of GoBe's Terms of Service. It is generated from and kept in sync with the in-app version.
 
@@ -10,11 +10,11 @@ These Terms of Service ("Terms") govern your access to and use of the GoBe mobil
 
 ## 2. Eligibility
 
-You must be at least 16 years old to create a GoBe account or use the App. You must be at least 18 to meet strangers on GoBe, with or without an account. During sign-up you are required to enter your date of birth or your age. By creating an account, you represent that you meet this minimum age and that the date of birth or age you provide is accurate. By starting a chat with a stranger, you represent that you are 18 or over. If we learn that an account belongs to someone under 16, we will close the account and delete the associated data.
+You must be at least 16 years old to create a GoBe account or use the App. You must be at least 18 to meet strangers on GoBe, with or without an account. By creating an account, you confirm that you meet this minimum age. If you are asked for your age, it must be accurate. By starting a chat with a stranger, you represent that you are 18 or over. If we learn that an account belongs to someone under 16, we will close the account and delete the associated data.
 
 ## 3. Description of the Service
 
-GoBe is a messaging app and a user-to-user service. You can message people you have both added, one to one or in groups, and invite people into a group with a link. Someone with GoBe Plus can ask GoBe to turn a chat into a small app for what the group is sorting out, such as a vote, a rota, a sign-up list or a game, by starting a message with “@GoBe” (section 8). Ready-made apps are free for everyone. You can also make a page about yourself that other people on GoBe can visit, sign and ask questions on. You use GoBe signed in, with an Apple ID or a verified email address, except that on the web you can meet a stranger as a guest, without an account (section 5b). GoBe Plus is an optional paid subscription for talking to the GoBes your chats raise and for having GoBe make apps for your chats. In the web app it is also needed for a few other things, which section 9 lists. Everything else is free.
+GoBe is a messaging app and a user-to-user service. You can message people you have both added, one to one or in groups, and invite people into a group with a link. Someone with GoBe Plus can ask GoBe to turn a chat into a small app for what the group is sorting out, such as a vote, a rota, a sign-up list or a game, by starting a message with “@GoBe” (section 8). Ready-made apps are free for everyone. You can also make a page about yourself that other people on GoBe can visit, sign and ask questions on. You use GoBe signed in, with a verified phone number, except that on the web you can meet a stranger as a guest, without an account (section 5b). With an account from before we asked for a number, you can still sign in with an Apple ID or a verified email address, and then add your number. GoBe Plus is an optional paid subscription for talking to the GoBes your chats raise and for having GoBe make apps for your chats. In the web app it is also needed for a few other things, which section 9 lists. Everything else is free.
 
 ## 4. Your Account
 

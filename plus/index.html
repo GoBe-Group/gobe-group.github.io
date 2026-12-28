@@ -11,12 +11,12 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F7F7">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-qi91wbMbVIpbpY5+AmjX+dxavGUy5iZ96ytkdit4seE='; script-src 'sha256-CGod+ZOiOr7JQbMMBHvyiTGNByJeBCWSLXhze/gD0A0='; img-src 'self'; connect-src https://hoskgiuquxykoywiggjk.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-xc0XaBF/Yj/XM4eEd7+eW8wowe7O85q3BbYe17q1/wY='; script-src 'sha256-qFJtqi++6DjXfzb1RJ2QNzv+P+EakREo8aQQLspR6Ck='; img-src 'self'; connect-src https://hoskgiuquxykoywiggjk.supabase.co; base-uri 'none'; form-action 'none'">
 <!--
   gobeapp.co.uk/plus — GoBe Plus, bought on the web with Stripe.
 
-  Sign in with the emailed code (the app's own way in) or a username and
-  password; the page then asks `plus-web` for the plans, this account's plan,
+  Sign in with a code texted to the account's number (the app's own way in), or,
+  for an account from before that, one emailed to it or a username and password; the page then asks `plus-web` for the plans, this account's plan,
   a Stripe Checkout page, or Stripe's billing portal. Nothing here makes
   anybody Plus: `stripe-webhook` does, once Stripe says it is paid, and the
   app reads it from `my_plan` like any other Plus (docs/plus.md, "On the web").
@@ -146,6 +146,8 @@
   .plan .week { display: block; font-size: 14px; color: var(--ink-soft); }
   .plan .tag { display: block; margin-top: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
 
+  .ways { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .ways[hidden] { display: none; }
   .fine { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 12px; }
   .flush { margin: 0; }
   .error { color: var(--red); font-weight: 600; font-size: 15px; margin: 0 0 14px; }
@@ -165,7 +167,13 @@
   <!-- Signing in -->
   <section id="signin" hidden>
     <div class="card">
-      <form id="emailForm">
+      <form id="numberForm">
+        <label for="number">The phone number on your <span class="gobe">GoBe</span> account</label>
+        <input id="number" type="tel" autocomplete="tel" required placeholder="07700 900123">
+        <button class="button" type="submit" id="textCode">Text me a code</button>
+        <p class="fine">Outside the UK, start with + and your country code.</p>
+      </form>
+      <form id="emailForm" hidden>
         <label for="email">The email on your <span class="gobe">GoBe</span> account</label>
         <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
         <button class="button" type="submit" id="sendCode">Email me a code</button>
@@ -174,7 +182,7 @@
         <label for="code">The code we sent to <span id="sentTo"></span></label>
         <input id="code" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{6,10}" placeholder="123456">
         <button class="button" type="submit">Sign in</button>
-        <p class="fine"><button class="link" type="button" id="otherEmail">Use another email</button></p>
+        <p class="fine"><button class="link" type="button" id="back">Go back</button></p>
       </form>
       <form id="passwordForm" hidden>
         <label for="username">Username</label>
@@ -183,9 +191,13 @@
         <input id="password" type="password" autocomplete="current-password" required>
         <button class="button" type="submit">Sign in</button>
       </form>
-      <p class="fine flush"><button class="link" type="button" id="togglePassword">Sign in with a username instead</button></p>
+      <p class="fine flush ways" id="ways">
+        <button class="link" type="button" data-way="number" hidden>Use your phone number</button>
+        <button class="link" type="button" data-way="email">Use an email</button>
+        <button class="link" type="button" data-way="password">Use a username</button>
+      </p>
     </div>
-    <p class="fine">Signed up with Apple? Use the email in <span class="gobe">GoBe</span>: open Settings, then Account. If it's a private relay address, the code still reaches you.</p>
+    <p class="fine">Joined before <span class="gobe">GoBe</span> asked for a number? Use your email or username. If you signed up with Apple, it’s the email on your Apple account, or the private one Apple made for you.</p>
   </section>
 
   <!-- Choosing a plan -->
@@ -253,14 +265,52 @@
   }
   function forget() { localStorage.removeItem(SESSION_KEY); }
 
+  // What Supabase Auth says, in words (`phone.ts` in the web app). Its own aren't for showing.
+  const NOT_NOW = "We can’t send texts just now. Try again in a little while.";
+  const WORDS = {
+    over_sms_send_rate_limit: "A code is already on its way. Give it a minute before asking for another.",
+    over_email_send_rate_limit: "A code is already on its way. Give it a minute before asking for another.",
+    over_request_rate_limit: "That’s a few tries now. Give it ten minutes, then send a new code.",
+    otp_expired: "That code didn’t match, or it’s run out. Check it, or send a new one.",
+    sms_send_failed: "We couldn’t send a text to that number. Check it and try again.",
+    validation_failed: "That doesn’t look right. Check it and try again.",
+    phone_provider_disabled: NOT_NOW,
+  };
+  function inWords(code, said) {
+    const why = code === "sms_send_failed" ? Number((/errors\/(\d+)/.exec(said) || [])[1]) : 0;
+    let words = WORDS[code] || "That didn’t work. Try again in a minute.";
+    if ([20003, 20005, 21608, 70051].includes(why)) words = NOT_NOW;
+    if ([21408, 60605].includes(why)) words = "We can’t text numbers in that country yet.";
+    if ([60203, 60212, 20429].includes(why)) words = WORDS.over_request_rate_limit;
+    if (code === "over_sms_send_rate_limit" && said && !said.includes("only request this after")) words = NOT_NOW;
+    return Object.assign(new Error(words), { code });
+  }
+
+  // One way of writing a number, by the app's rules (`numbers.ts` in the web app). Without a country code it's a UK one.
+  function e164(raw) {
+    const typed = raw.replace(/\p{Cf}/gu, "").replace(/\uFF0B/g, "+").trim().split(/[xX;,]/)[0];
+    if (!typed || !/^[+0-9 ()\-./\u00A0\u2009\u202F\u2010-\u2014]+$/.test(typed)) return null;
+    const plus = /^[^0-9]*\+/.test(typed);
+    let digits = (plus ? typed.replace("(0)", "") : typed).replace(/[^0-9]/g, "");
+    if (!digits) return null;
+    if (plus || digits.startsWith("00") || (digits.startsWith("44") && digits.length > 10)) {
+      digits = digits.replace(/^00/, "");
+      if (digits.startsWith("440")) digits = "44" + digits.slice(2).replace(/^0+/, "");
+    } else digits = "44" + digits.replace(/^0+/, "");
+    const [least, most] = digits.startsWith("447") ? [12, 12] : digits.startsWith("44") ? [11, 12] : [8, 15];
+    return digits.length >= least && digits.length <= most && !digits.startsWith("0") ? "+" + digits : null;
+  }
+
+  const offline = () => { throw new Error("We couldn’t connect. Check your internet and try again."); };
+
   async function auth(path, body) {
     const res = await fetch(SUPABASE_URL + "/auth/v1/" + path, {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: ANON_KEY },
       body: JSON.stringify(body),
-    });
+    }).catch(offline);
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.msg || data.error_description || data.message || "That didn't work. Try again.");
+    if (!res.ok) throw inWords(String(data.error_code || data.code || ""), String(data.msg || data.message || ""));
     return data;
   }
 
@@ -281,7 +331,7 @@
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: ANON_KEY, Authorization: "Bearer " + bearer },
       body: JSON.stringify(Object.assign({ action }, extra)),
-    });
+    }).catch(offline);
     const data = await res.json().catch(() => ({}));
     if (res.status === 401) { forget(); show("signin"); }
     if (!res.ok) throw new Error(data.error || "That didn't work. Try again.");
@@ -397,38 +447,56 @@
 
   // MARK: actions
 
-  let signingInWithPassword = false;
-  $("togglePassword").onclick = () => {
-    signingInWithPassword = !signingInWithPassword;
-    $("emailForm").hidden = signingInWithPassword;
-    $("codeForm").hidden = true;
-    $("passwordForm").hidden = !signingInWithPassword;
-    $("togglePassword").textContent = signingInWithPassword ? "Get an emailed code instead" : "Sign in with a username instead";
+  const FORMS = { number: "numberForm", email: "emailForm", password: "passwordForm", code: "codeForm" };
+  // What the code was sent to: `{ type, phone }` or `{ type, email }`.
+  let sent = null;
+
+  function way(which) {
+    error("");
+    for (const w in FORMS) $(FORMS[w]).hidden = w !== which;
+    $("ways").hidden = which === "code";
+    for (const b of $("ways").children) b.hidden = b.dataset.way === which;
+  }
+  for (const b of $("ways").children) b.onclick = () => way(b.dataset.way);
+
+  // Only an account that's there: this page never makes one.
+  async function sendCode(to, button) {
+    button.disabled = true;
+    try {
+      const where = to.phone ? { phone: to.phone } : { email: to.email };
+      await auth("otp", Object.assign({ create_user: false }, where));
+      sent = to;
+      $("sentTo").textContent = to.phone || to.email;
+      way("code");
+      $("code").value = ""; $("code").focus();
+    } catch (err) {
+      error(err.code !== "otp_disabled" ? err.message : to.phone
+        ? "There’s no account with that number. If you joined before we asked for one, use your email or username."
+        : "There’s no account with that email. Try your phone number.");
+    } finally { button.disabled = false; }
+  }
+
+  $("numberForm").onsubmit = (e) => {
+    e.preventDefault(); error("");
+    const phone = e164($("number").value);
+    if (!phone) { error("That doesn’t look like a phone number. Check it and try again."); return; }
+    sendCode({ type: "sms", phone }, $("textCode"));
   };
 
-  $("emailForm").onsubmit = async (e) => {
+  $("emailForm").onsubmit = (e) => {
     e.preventDefault(); error("");
-    const email = $("email").value.trim();
-    $("sendCode").disabled = true;
-    try {
-      // Only an account made in the app: the web never makes one.
-      await auth("otp", { email, create_user: false });
-      $("sentTo").textContent = email;
-      $("emailForm").hidden = true; $("codeForm").hidden = false; $("code").focus();
-    } catch (err) {
-      error(/signups not allowed|not found/i.test(err.message) ? "There's no account with that email. Make one in the app first." : err.message);
-    } finally { $("sendCode").disabled = false; }
+    sendCode({ type: "email", email: $("email").value.trim() }, $("sendCode"));
   };
 
   $("codeForm").onsubmit = async (e) => {
     e.preventDefault(); error("");
     try {
-      keep(await auth("verify", { type: "email", email: $("sentTo").textContent, token: $("code").value.trim() }));
+      keep(await auth("verify", Object.assign({ token: $("code").value.trim() }, sent)));
       await refresh();
     } catch (err) { error(err.message); }
   };
 
-  $("otherEmail").onclick = () => { $("codeForm").hidden = true; $("emailForm").hidden = false; };
+  $("back").onclick = () => way(sent && sent.email ? "email" : "number");
 
   $("passwordForm").onsubmit = async (e) => {
     e.preventDefault(); error("");
@@ -437,7 +505,7 @@
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: ANON_KEY, Authorization: "Bearer " + ANON_KEY },
         body: JSON.stringify({ username: $("username").value.trim(), password: $("password").value }),
-      });
+      }).catch(offline);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error === "too_many_attempts" ? "Too many tries. Wait a few minutes." : "That username and password don't match.");
       keep(data);

@@ -1321,8 +1321,9 @@ def csp_hash(content):
 
 # --- GoBe Plus on the web (/plus/) ---
 # Sells GoBe Plus through Stripe Checkout for people who'd rather pay on the web
-# (the app itself sells it through Apple). Sign in is the app's own: an emailed
-# code from Supabase Auth, or a username and password through `username-login`.
+# (the app itself sells it through Apple). Sign in is the app's own: a code
+# texted to the account's number, or, for an account from before that, one
+# emailed to it or a username and password through `username-login`.
 # The page then talks only to the `plus-web` edge function, which hands back a
 # Stripe Checkout or billing-portal URL to go to; nothing on this site touches
 # a card. Source: `templates/plus.html` (kept in step with `web/plus/index.html`
