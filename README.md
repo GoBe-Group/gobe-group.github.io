@@ -47,7 +47,9 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
   `.well-known/app-links-gobeapp.json` doesn't. `routing.mjs` serves the second
   one on `gobeapp.co.uk`, so an invite there opens this site first. iPhones that
   already have the app keep the old list until iOS reads it again.
-- `assets/invite/{group,two}.{jpg,mp4}` — the link previews, made from
+- `assets/invite/{group,two}.jpg` and their films, `invite/{group,two}.mp4` in
+  GoBe-Group/gobe-films (Cloudflare's build fails when new films are in this
+  repo, so copy them there) — the link previews, made from
   `templates/invite-preview.html` by `templates/invite-preview.mjs`. Messages
   plays the film. Chat apps keep a picture by its address, so give new ones new
   names, and keep the pictures under 300 KB or WhatsApp may leave them out.
