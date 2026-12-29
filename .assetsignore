@@ -5,6 +5,7 @@
 build.py
 *.md
 wrangler.jsonc
+.git
 .gitignore
 .assetsignore
 .claude
