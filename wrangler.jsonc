@@ -18,6 +18,7 @@
       "/", "/apps", "/apps/", "/apps.html", "/try", "/try/",
       "/start", "/start/", "/chats", "/chats/", "/friends", "/friends/", "/me", "/me/", "/make", "/make/", "/strangers", "/strangers/",
       "/c/*", "/m/*", "/round/*", "/u/*", "/i", "/i/", "/i/two", "/i/two/",
+      "/.well-known/apple-app-site-association",
       "/index*", "/privacy*", "/terms*", "/support*", "/plus*", "/film*",
       // Here for http to go to https (routing.mjs): every page there is. No
       // "/u/": "/u/*" covers it, and Cloudflare won't deploy a rule it can do without.

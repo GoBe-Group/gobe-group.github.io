@@ -1,6 +1,6 @@
 # GoBe — Privacy Policy
 
-**Last updated:** 28 December 2026
+**Last updated:** 29 December 2026
 
 > This is the hosted version of GoBe's Privacy Policy. It is generated from and kept in sync with the in-app version.
 
@@ -18,22 +18,23 @@ Earlier versions of GoBe were built around a map. The current version of GoBe do
 
 ## 2. Account & Sign-In Information
 
-In the iPhone app you make an account with Sign in with Apple. Apple shares your name and email address with us, including the private, randomly generated “relay” email Apple provides if you choose to hide your real email address. On the web, and in versions of the App before 2.1, you make one with an email address, which we check by sending a one-time code to it. You also choose a username, and a display name if Apple has not given us one. On the web and from version 2.1 of the App, we do not ask a new account for a password.
+You make an account, in the App or on the web, with a phone number. We check it by texting a one-time code to it. You also choose a username and a display name. We do not ask for a password.
 
 You sign back in the same way. Some accounts have another way in as well:
 
-- Phone number: once you have confirmed a number (section 3), you can sign in with a one-time code that we text to it.
-- Email: if your account has an email address, you can sign in with a one-time code sent to it. An account made in a version of the App before 2.1 may also have a password, which our authentication provider handles and never stores in plain text.
+- Email: an account made with an email address in a version of the App before 2.1, or on the web before then, is opened with a one-time code sent to that address. A new account cannot be made this way.
+- Apple: an account made with Sign in with Apple in a version of the App before 2.1 is opened with it in the App. Apple shared your name and email address with us then, including the private, randomly generated “relay” email Apple provides if you chose to hide your real email address. A new account cannot be made this way.
+- Password: an account made in a version of the App before 2.1 may still have a password. The current App and web app do not ask for it. Our authentication provider handles it and never stores it in plain text.
 
-We use this information to create your GoBe account, to sign you in, and to identify you across sessions. Sign-in and sessions are handled by Supabase, which issues and stores the access and refresh tokens that keep you signed in.
+We use this information to create your GoBe account, to sign you in, and to identify you across sessions. Sign-in and sessions are handled by Supabase, which issues and stores the access and refresh tokens that keep you signed in. An account made with a phone number is also given a random internal address, which receives no email and is used only to sign you in.
 
 ## 3. Profile Information & Your Page
 
-When you set up your profile, we collect the username and display name you choose, your phone number if you add one and, optionally, a profile picture you choose or take with the camera. On the web and from version 2.1 of the App, we do not ask a new account for a date of birth. If you gave one in an earlier version, we keep the age worked out from it.
+When you set up your profile, we collect the username and display name you choose, your phone number and, optionally, a profile picture you choose or take with the camera. On the web and from version 2.1 of the App, we do not ask a new account for a date of birth. If you gave one in an earlier version, we keep the age worked out from it.
 
 On the web, we ask for your age before you meet strangers or keep a chat you met in (section 4a), because that is only for people aged 18 and over. If you were a guest first (section 4a), the name you used is filled in for you to keep or change, and your guest picture becomes your profile picture. You can change it in the iPhone app.
 
-Your phone number. Adding one is optional, in the iPhone app and on the web. We ask for it when you make an account, and again from time to time until you have added one. We store it in international format and use it to sign you in, to secure and recover your account, to contact you about your account where email is not enough, to help prevent one person from creating many accounts, and to let people who already have your number find you (section 6). It is never shown on your profile, never returned to another user by search or any other feature, and never shared with advertisers or data brokers. It is held separately from the rest of your profile, readable only by your own account. We confirm it by texting you a one-time code when you add it and each time you sign in with it, so that a number on an account belongs to the person using it; a number can be confirmed on only one GoBe account, and you can change yours in the iPhone app's Settings. The code is sent by our provider Twilio (see section 11). We do not use it for marketing. It is deleted with your account.
+Your phone number. A new account is made with a phone number. If yours was made earlier with an email address or with Apple, adding a number is optional: we ask for it from time to time until you have added one. We store it in international format and use it to sign you in, to secure and recover your account, to contact you about your account where email is not enough, to help prevent one person from creating many accounts, and to let people who already have your number find you (section 6). It is never shown on your profile, never returned to another user by search or any other feature, and never shared with advertisers or data brokers. It is held separately from the rest of your profile, readable only by your own account. We confirm it by texting you a one-time code when you add it and each time you sign in with it, so that a number on an account belongs to the person using it; a number can be confirmed on only one GoBe account, and you can change yours in the iPhone app's Settings. The code is sent by our provider Prelude (see section 11). We do not use it for marketing. It is deleted with your account.
 
 Being found. Other signed-in users can search for people by display name or username. Search results show only your display name, username, profile picture and profile line. Anyone you have blocked, and anyone who has blocked you, is left out of your results and you out of theirs.
 
@@ -43,7 +44,7 @@ Your page. You can make a page about yourself: text, photos, links, songs and th
 
 You can message someone once you have both added each other, or once you have both kept a chat you met in (section 4a), start a group with people you have added, and talk in the chat of a community or event you joined in an earlier version of GoBe.
 
-What we store. What you write, photos you send, replies, reactions, edits and deletions, who sent each message, which chat it is in, when it was sent and how far each person has read. A group's name, emoji, look and its members, including who runs it (its admins), are stored too. Photos you send are kept in private storage that only the people in that chat can open.
+What we store. What you write, photos you send, replies, reactions, edits and deletions, who sent each message, which chat it is in, when it was sent and how far each person has read. A group's name, picture, emoji, look and its members, including who runs it (its admins), are stored too, with the name the chat gives its GoBe and whether everyone or only admins can change these things and add people. Photos you send are kept in private storage that only the people in that chat can open.
 
 Link previews. When you write a link to a web page in a message, the App opens that page from your phone to make a preview of it: the page's title, a line about it, the site's name and a small copy of its picture. The site, and wherever that picture is kept, sees a visit from your phone as it would if you opened the page yourself, including your IP address, but no cookies and nothing about your GoBe account. The preview is sent and stored with your message, its picture in the chat's private photo storage, so the people in the chat see it without visiting the site. You can take a preview off before you send, and it is deleted with the message.
 
@@ -51,7 +52,7 @@ Who can read them. A direct chat can be read by the two of you. A group chat can
 
 Read receipts. In a direct chat, GoBe shows when your message has been read. You can switch read receipts off in Settings, in which case you will not see others' either.
 
-Leaving and deleting. If you leave a group, its chat closes to you. If you delete a chat, it goes from your side only; the other people in it keep their copy. If the only person running a group deletes their account, the group is handed to whoever has been in it longest. Every message you have sent is deleted with your account.
+Leaving and deleting. If you leave a group, its chat closes to you. If you delete a chat, it goes from your side only; the other people in it keep their copy. If the only person running a group deletes their account, the group is handed to whoever has been in it longest. Every message you have sent, and any group picture you chose, is hidden from everyone else as soon as you delete your account, and deleted for good 30 days later (section 12).
 
 Suggestions worked out on your phone. GoBe can suggest turning a chat into an app when the messages look like a plan being made. That suggestion is worked out on your phone from the messages already on it; nothing is sent to us or anyone else to make it. You can switch suggestions off in Settings.
 
@@ -101,7 +102,7 @@ GoBe can help you find people you already know who are also on GoBe.
 
 - Being findable. Once your phone number has been confirmed by a code (section 3), people who already have that number in their contacts can find you on GoBe. A number that has not been confirmed is not used for this. This is on by default, and you can switch it off at any time in the App's Settings. For this, our servers keep an irreversible scrambled version of your number (a salted cryptographic hash), and that is what the matching uses: it never shows your number to anyone. Switching it off deletes that value.
 - Finding others. If you ask GoBe to check your contacts, the App asks for access to your address book and reads it on your device only. Your contacts are never uploaded. The App downloads a deliberately incomplete list of scrambled values, compares it against your contacts on the device, and sends back only the small number of entries that already appear to match, in scrambled form, so that we can tell you who they are. Contacts that do not match are never disclosed to us in any form.
-- Choosing who to invite. If you pick somebody from your contacts to raise a GoBe with you, the App shows you your contacts' names, pictures and numbers on your device only, and opens a text to that person in Messages. You see it before it goes, and it is you who sends it. We are never told who you looked at or who you asked. Your phone remembers the first names of the people you asked, to show you who they are. We are told only how many invites were sent and by what kind of app.
+- Choosing who to invite. If you pick somebody from your contacts to message, or to raise a GoBe with you, the App shows you your contacts' names, pictures and numbers on your device only, and opens a text to that person in Messages. You see it before it goes, and it is you who sends it. It carries a link to a chat made for the two of you, and anything you write in that chat waits there until they join. We are never told who you looked at or who you asked. Your phone remembers the first names of the people you asked, to show you who they are. We are told only how many invites were sent and by what kind of app.
 
 We use this only to show you people you may know and to let you invite the ones you pick. We do not build a picture of people who are not GoBe users, we do not keep your address book, and we do not share any of it. Because being findable is on by default, we rely on our legitimate interest in helping people who already know each other find one another on GoBe; you can object at any time by switching it off.
 
@@ -125,7 +126,7 @@ We use the information described above to: provide GoBe's features (messages, gr
 
 Notifications. If notifications are on, we tell you about new messages in your chats (each chat can be muted) and when someone asks to add you or adds you back. The current version of GoBe does not send reminders to go anywhere or do anything, and does not send marketing by notification. The App's icon shows how many messages you have not read.
 
-Email. If your account has an email address, we use it for service email, which we send because you have an account: codes to sign in or to reset a password, security notices, a reply when you contact us, and notice of a material change to this policy or our Terms. Earlier versions let people choose to receive occasional marketing email. The App no longer offers that, and anyone who chose it can stop it with the one-click unsubscribe link in any such email, which works without signing in. We keep a dated record of that choice and every change to it.
+Email. If your account has an email address, we use it for service email, which we send because you have an account: codes to sign in, security notices, a reply when you contact us, and notice of a material change to this policy or our Terms. Earlier versions let people choose to receive occasional marketing email. The App no longer offers that, and anyone who chose it can stop it with the one-click unsubscribe link in any such email, which works without signing in. We keep a dated record of that choice and every change to it.
 
 We do not sell your personal information, we do not share it with advertisers or data brokers, and we do not use your messages, pages or app contents for advertising.
 
@@ -153,7 +154,7 @@ We share information with a limited number of service providers who help us run 
 
 - Apple: provides Sign in with Apple, push notification delivery, and App Store purchases of GoBe Plus.
 - Supabase: provides our database, file storage, server functions and sign-in, and stores the data described in this policy on our behalf, hosted in the EU. Like any host, it also processes your IP address to answer requests and keep the service secure.
-- Twilio: sends the one-time codes that confirm your phone number and sign you in, by text message. Twilio receives your phone number and the code you type, keeps a record of the texts it sends, and checks requests for fraud. We give it nothing else about your account. Twilio is based in the United States.
+- Prelude: sends the one-time codes that confirm your phone number and sign you in, by text message. Prelude receives your phone number, the code, your IP address and whether you are using the App or our website, keeps a record of the texts it sends, and checks requests for fraud. We give it nothing else about your account.
 - Stripe: takes payment when you buy GoBe Plus on our website instead of in the App. Stripe collects your card details itself, and we never see them. We give Stripe your account's internal ID, and your email address if your account has one, so the subscription is linked to your account, and Stripe tells us whether it is active. If your account has no email address, Stripe asks you for one.
 - Anthropic: provides the AI model that builds group apps from “@GoBe” requests and answers when you talk to a GoBe, as described in section 5. Anthropic is based in the United States.
 - PostHog: provides usage statistics and crash reports, hosted in the EU. We record a small, fixed set of app events (for example that a message was sent or a group app was made, never what it said) and, if the App crashes, where in the code it happened. These events are linked to your account's internal ID so that we can tell how many people use a feature and fix problems that affect particular accounts. They never include your name, email, phone number, contacts, messages, photos or anything you type. We do not record your screen. PostHog is used in the iPhone app only, not in the web app or for guests. Your analytics history is deleted from PostHog when you delete your account.
@@ -164,11 +165,11 @@ We do not share your personal information with advertisers or data brokers. We m
 
 ## 12. Data Retention
 
-We keep your account, profile, page, messages and the rest of the information described here for as long as your account is active. If you delete your account, which you can do at any time in Settings in the iPhone app, or by emailing contact@gobeapp.co.uk if you only use the web, we delete your account and everything linked to it: your profile, your page and everything on it, every message and photo you have sent, your votes and entries in group apps (or, where they belong to a group, their link to you), your connections, your block list and your analytics history. Some of this is deleted at once and the rest within 30 days. Groups you were in carry on without you. We keep limited records longer only where we must for legal, security or fraud-prevention purposes, such as a report under review, and only for as long as that requires.
+We keep your account, profile, page, messages and the rest of the information described here for as long as your account is active. If you delete your account, which you can do at any time in Settings, in the iPhone app or on the web, it is hidden from everyone else at once and kept for 30 days. If you sign in again in that time, it comes back as you left it. After 30 days we delete your account for good, with everything linked to it: your profile, your page and everything on it, every message and photo you have sent, your votes and entries in group apps (or, where they belong to a group, their link to you), your connections, your block list and your analytics history. If you want it deleted sooner, email contact@gobeapp.co.uk. Versions of the App from before December 2026 delete your account straight away instead. Groups you were in carry on without you. We keep limited records longer only where we must for legal, security or fraud-prevention purposes, such as a report under review, and only for as long as that requires.
 
 Guest chats are kept for much less time. Section 4a sets out how long.
 
-Apple keeps its own record of any GoBe Plus purchase, which you manage with Apple. Cancelling GoBe Plus does not delete your account, and deleting your account does not cancel a subscription: cancel it in your Apple account settings.
+Apple keeps its own record of any GoBe Plus purchase, which you manage with Apple. Cancelling GoBe Plus does not delete your account, and deleting your account does not cancel a subscription: cancel it in your Apple account settings. GoBe Plus bought on our website is different: it stops renewing when you delete your account, and does not start again by itself if you come back.
 
 ## 13. Your Rights & Choices
 
@@ -190,7 +191,7 @@ We use reasonable technical and organisational measures to protect your informat
 
 ## 16. International Data Transfers
 
-Our primary servers are hosted in the EU (Frankfurt). Information may also be processed in other countries by the providers listed above, in particular in the United States by Anthropic when a group asks GoBe to build an app, by Twilio when it texts you a code, and by Apple. Depending on the originating country, we rely on adequacy decisions (including the UK Extension to the EU-US Data Privacy Framework where a provider is certified), contractual safeguards such as approved standard contractual clauses or the UK International Data Transfer Agreement/Addendum, or another lawful transfer mechanism. You may contact us for information about the safeguard relevant to your data.
+Our primary servers are hosted in the EU (Frankfurt). Information may also be processed in other countries by the providers listed above, in particular in the United States by Anthropic when a group asks GoBe to build an app, by Prelude when it texts you a code, and by Apple. Depending on the originating country, we rely on adequacy decisions (including the UK Extension to the EU-US Data Privacy Framework where a provider is certified), contractual safeguards such as approved standard contractual clauses or the UK International Data Transfer Agreement/Addendum, or another lawful transfer mechanism. You may contact us for information about the safeguard relevant to your data.
 
 ## 17. Changes to This Policy
 

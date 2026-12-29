@@ -2,112 +2,123 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'sha256-zWOCVfMQpjgDe2ngFFw07My4arMEFV1kEXB3VCUsHkk='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'sha256-Xthv5im7at6XxKLc6C5jbCj2krErk/Y9aeVkIphJ64M='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>You&#x27;re invited · GoBe</title>
-<meta name="description" content="Join me and others looking after a GoBe. There&#x27;s a place for you in the group chat.">
+<meta name="theme-color" content="#15162a">
+<title>You're invited · GoBe</title>
+<meta name="description" content="Join me and others looking after a GoBe. There's a place for you in the group chat.">
 <meta property="og:site_name" content="GoBe">
 <meta property="og:type" content="website">
 <meta property="og:title" content="join the group chat on GoBe">
 <meta property="og:description" content="join me and others looking after a GoBe">
-<meta property="og:image" content="https://gobeapp.co.uk/assets/invite/join.jpg">
+<meta property="og:image" content="https://gobeapp.co.uk/assets/invite/group.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A GoBe egg and a crowd of friends by a torn foil packet that says: join me and others looking after a GoBe">
+<meta property="og:video" content="https://gobeapp.co.uk/assets/invite/group.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1200">
+<meta property="og:video:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="256x256" href="/assets/icon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="preload" as="image" href="/assets/invite/foil.webp">
+<link rel="stylesheet" href="/assets/invite/invite.css">
 <script>(function(){
-  var STORE = "https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391";
-  var q = new URLSearchParams(location.search);
-  // Accept both shapes: /i/?t=<token> (what we send) and /i/<token>.
-  var raw = q.get('t');
-  if (!raw) {
-    try { raw = decodeURIComponent(location.pathname.replace(/^\/i\/?/, '')); }
-    catch (e) { raw = ''; }
-  }
-  var token = (raw || '').trim().replace(/\/+$/, '');
-  var ok = /^[A-Za-z0-9_-]{16,128}$/.test(token);
-  var appURL = ok ? 'gobe://i/?t=' + encodeURIComponent(token) : null;
-  var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-  function reach(event) {
-    if (!appURL) return;
-    if (event) event.preventDefault();
-    var timer = setTimeout(function () {
-      if (document.visibilityState !== 'hidden') location.replace(STORE);
-    }, 1400);
-    function cancel() { clearTimeout(timer); }
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) cancel();
-    });
-    window.addEventListener('pagehide', cancel);
-    location.href = appURL;
-  }
+  var root = document.documentElement;
+  var STORE = "https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391", SITE = 'https://www.gobeapp.co.uk', WEB = "https://app.gobeapp.co.uk";
+  var token = (new URLSearchParams(location.search).get('t') || '').trim().replace(/\/+$/, '');
+  var ok = /^[A-Za-z0-9_-]{16,128}$/.test(token), chat = ok && token.indexOf('c_') === 0;
+  var two = /^\/i\/two\b/.test(location.pathname);
+  var tail = (two ? '/i/two/?t=' : '/i/?t=') + encodeURIComponent(token);
+  var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // The app would have opened instead of this, if it was there.
+  var missed = iOS && ok && location.hostname === 'www.gobeapp.co.uk';
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var to = !ok ? null : iOS ? (missed ? STORE : SITE + tail) : chat ? WEB + tail : null;
+  root.className = 'shut';
 
   function start() {
-    var openBtn = document.getElementById('open-in-app');
-    if (openBtn) {
-      if (appURL) openBtn.href = appURL;
-      openBtn.addEventListener('click', reach);
+    function at(id) { return document.getElementById(id); }
+    function say(id, words) { at(id).textContent = words; }
+    var go = at('in'), ask = at('ask'), logo = ask.querySelector('img');
+    if (ok && chat) { at('web').href = WEB + tail; at('web').hidden = !iOS; }
+    if (!ok) {
+      ask.textContent = "that link isn't an invite";
+      say('line', 'ask whoever sent it for a new one');
+      say('in', "what's GoBe?");
+      go.href = '/index.html';
+    } else if (missed || !to) {
+      logo.parentNode.firstChild.textContent = 'get ';
+      ask.replaceChildren(logo.parentNode, two ? ' to say hi' : ' to join the chat');
+      say('line', missed ? 'then press the link in your messages again' : 'this one only opens in the app, on an iPhone');
+      say('in', 'get the app');
+      at('store').hidden = true;
+      if (missed) { at('again').href = 'gobe:/' + tail.replace('/two', ''); at('again').hidden = false; }
+      if (missed) say('web', 'Join in your browser instead');
+    } else {
+      go.href = to;
+      if (!iOS) say('store', 'Got an iPhone? Get the app');
     }
-    var web = document.getElementById('open-on-web');
-    if (web && ok && token.indexOf('c_') === 0) {
-      web.href = 'https://app.gobeapp.co.uk/i/?t=' + encodeURIComponent(token);
-      web.hidden = false;
-    }
-    if (iOS && appURL && !q.has('noauto')) reach();
+
+    go.addEventListener('click', function (event) {
+      if (still || missed || !to || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      if (root.classList.contains('going')) return;
+      root.classList.add('going');
+      // Under a second, or it stops being a press and the app isn't opened.
+      setTimeout(function () { location.href = to; }, 900);
+    });
+    // Back from the app, or from wherever it went: as it was before the press.
+    function reset() { if (document.visibilityState === 'visible') root.classList.remove('going'); }
+    window.addEventListener('pageshow', function (event) { if (event.persisted) reset(); });
+    document.addEventListener('visibilitychange', reset);
+
+    // Sealed until every piece of it is here, or for two seconds at most.
+    var opened = false;
+    function open() { if (!opened) { opened = true; root.className = missed || !ok ? '' : 'open'; } }
+    var pictures = [].slice.call(document.querySelectorAll('.card img')), left = pictures.length;
+    function one() { if (--left === 0) open(); }
+    pictures.forEach(function (img) {
+      if (img.complete) return one();
+      img.addEventListener('load', one);
+      img.addEventListener('error', one);
+    });
+    setTimeout(open, 2000);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
-  } else {
-    start();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();</script>
 </head>
 <body>
-<main class="col">
-<header class="site"><div class="bar">
-<a class="brand" href="/index.html"><img src="/assets/gobe-logo.png" alt="GoBe" width="520" height="231"></a>
-<nav class="top"><a href="/index.html#how">How it works</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a><a class="get" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Get the app</a></nav>
-</div></header>
-<section class="handoff">
-<img class="handoff-people" src="/assets/invite/people.webp" width="720" height="581" alt="A crowd of friends with a GoBe egg">
-<p class="eyebrow">You've been invited</p>
-<h1>come and join <mark>the group chat</mark></h1>
-<p class="lede">Open the invite in <span class="gobe">GoBe</span> and you're in. If you don't have the app yet,
-get it first and then tap the link again.</p>
-<div class="hero-cta">
-<a class="btn primary" id="open-in-app" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Open the app</a>
-<a class="btn" id="open-on-web" href="https://app.gobeapp.co.uk/" hidden>Open in your browser</a>
-<a class="btn" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Get the app</a>
+<div class="page">
+<main class="card">
+<img class="crowd" src="/assets/invite/crowd.webp" width="1080" height="732" alt="">
+<img class="egg" src="/assets/invite/egg.webp" width="462" height="519" alt="">
+<img class="packet" src="/assets/invite/packet.webp" width="781" height="580" alt="">
+<img class="lid" src="/assets/invite/packet-top.webp" width="781" height="600" alt="">
+<img class="whole" src="/assets/invite/packet-whole.webp" width="781" height="1000" alt="">
+<div class="words">
+<h1 id="ask">join me and others looking after <span>a <img src="/assets/invite/logo.webp" width="508" height="239" alt="GoBe"></span></h1>
+<p id="line">there's a place for you in the group chat</p>
 </div>
-<p class="note">Free on the App Store. For ages 16 and over.</p>
-<p class="note"><a href="/index.html">What is <span class="gobe">GoBe</span>?</a> &nbsp; <a href="/support.html">Help</a></p>
-</section>
-
-<div class="card">
-<h2>What is <span class="gobe">GoBe</span>?</h2>
-<p>A messaging app where every chat raises a <span class="gobe">GoBe</span> together. It starts as an egg and
-hatches when a second person joins in. It's free.</p>
-<h2>Who sent this?</h2>
-<p>Someone in the chat. We don't show their name or the chat's here, because links
-get forwarded and anyone could open this page.</p>
-<p class="flush">There's more on your data in our <a href="/privacy.html">Privacy Policy</a>.</p>
-</div>
-
+<a class="in" id="in" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">join</a>
 </main>
-<footer class="site"><div class="bar">
-<p>GoBe is operated by Hamed Bakayoko, sole trader trading as GoBe, 124 City Road, London EC1V 2NX, United Kingdom.
-Contact: <a href="mailto:contact@gobeapp.co.uk">contact@gobeapp.co.uk</a> · Governing law: England &amp; Wales.</p>
-<nav><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/support.html">Support</a></nav>
-</div></footer>
+<nav class="ways" aria-label="Other ways in">
+<a id="web" href="https://app.gobeapp.co.uk/" hidden>Open in your browser</a>
+<a id="store" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391">Get the app</a>
+<a id="again" href="https://apps.apple.com/gb/app/gobe-a-local-social-network/id6779702391" hidden>I've got the app now</a>
+</nav>
+<footer>
+<p>We don't say here who it's from, because anyone with the link can open this page. GoBe is free to download, and for ages 16 and over.</p>
+<p><a href="/index.html">What is GoBe?</a> <a href="/support.html">Help</a> <a href="/privacy.html">Privacy</a></p>
+</footer>
+</div>
+<div class="through" aria-hidden="true"></div>
 </body>
 </html>

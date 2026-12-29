@@ -1,0 +1,73 @@
+/* An invite's page (/i/, /i/two/): the app's own invite card (`InviteCard` in the app
+   repo), as a packet that comes sealed, rips open, and is gone into through its egg.
+   Everything on the card is placed as it is there, 360 by 480 points. */
+@font-face{font-family:'GoBe Pressed';font-style:normal;font-weight:400;font-display:swap;
+  src:url('/assets/gobe-pressed-Bsa3yUNk.woff2') format('woff2')}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--w:max(250px,min(100vw - 20px,430px,(100vh - 178px)*.75));
+  font-family:'GoBe Pressed','Arial Narrow',Arial,sans-serif; color:#fff; background:#15162a}
+@supports (height:1svh){:root{--w:max(250px,min(100vw - 20px,430px,(100svh - 178px)*.75))}}
+body{margin:0}
+/* Nothing that flies off it makes the page any wider. */
+.page{position:relative; overflow:hidden; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:url('ground.webp') center/cover}
+a{color:inherit}
+img{display:block; height:auto}
+.card{position:relative; width:var(--w); height:calc(var(--w)*4/3); margin-top:calc(var(--w)*.05)}
+.card > *{position:absolute}
+.crowd{left:0; top:.8%; width:100%}
+.egg{left:49%; top:27.4%; width:33%; transform-origin:50% 94%; filter:drop-shadow(0 calc(var(--w)*.011) calc(var(--w)*.012) rgba(0,0,0,.42))}
+/* As the app draws them, a little taller than they are. */
+.packet{left:1.67%; top:34.7%; width:96.66%; height:64.04%; filter:drop-shadow(0 -2px 5px rgba(0,0,0,.45))}
+.lid{left:1.67%; top:-11.67%; width:96.66%; height:66.25%; transform-origin:97% 95%; filter:drop-shadow(0 3px 5px rgba(0,0,0,.35)); visibility:hidden}
+.whole{left:1.67%; top:-11.67%; width:96.66%; height:110.4%; filter:drop-shadow(0 3px 6px rgba(0,0,0,.4)); visibility:hidden}
+.words{left:8.9%; top:54%; width:82.8%; height:26%; display:flex; flex-direction:column; justify-content:flex-end; color:#111114;
+  text-shadow:0 0 3px rgba(255,255,255,.95),0 0 9px rgba(255,255,255,.65)}
+h1{margin:0; font-weight:400; font-size:calc(var(--w)*.103); line-height:1.08; letter-spacing:-.01em; text-wrap:balance}
+h1 span{white-space:nowrap}
+h1 img{display:inline; width:auto; height:1.12em; vertical-align:-.32em; margin:-.1em 0}
+.words p{margin:.32em 0 0; font-size:calc(var(--w)*.05); line-height:1.15}
+.in{left:7.8%; top:81.7%; width:84.4%; height:11.7%; display:flex; align-items:center; justify-content:center; border-radius:999px;
+  background:#2331b8; color:#fff; font-size:calc(var(--w)*.08); line-height:1; text-decoration:none; box-shadow:0 2px 5px rgba(0,0,0,.3);
+  transition:transform .12s}
+.in:active{transform:scale(.97)}
+.in:focus-visible,.ways a:focus-visible,footer a:focus-visible{outline:3px solid #b4e02e; outline-offset:3px}
+.ways{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 26px; margin-top:12px; font-size:18px}
+.ways a{padding:8px 2px; text-underline-offset:4px; text-decoration-thickness:1px}
+.ways a,footer{text-shadow:0 1px 4px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.6)}
+footer{margin:6px 22px 14px; text-align:center; font:400 13px/1.45 'Avenir Next','Helvetica Neue',Helvetica,Arial,sans-serif}
+footer p{margin:0 auto; max-width:42em}
+footer a{margin:0 7px}
+/* Inside the egg: the foil the app opens on, with nothing on it yet (`PageFoil` in the
+   app repo, which its splash starts from). */
+.through{position:fixed; inset:0; z-index:9; background:url('foil.webp') center/cover; pointer-events:none; visibility:hidden}
+
+/* Before it's all here, and before it opens. */
+.shut .card,.shut .ways{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  /* It lands, something in it wants to get out, and the top's off. */
+  .open .card{animation:land .5s cubic-bezier(.2,.9,.3,1.15) both}
+  .open .packet,.open .words,.open .in{animation:shake .34s .5s both}
+  .open .whole{visibility:visible; animation:shake .34s .5s,gone .01s .84s forwards}
+  .open .lid{visibility:visible; animation:rip .56s .84s cubic-bezier(.45,0,.85,.55) forwards}
+  .open .crowd{animation:up .6s .98s cubic-bezier(.2,1.25,.35,1) both; --from:88%}
+  .open .egg{animation:up .62s 1.16s cubic-bezier(.2,1.45,.35,1) both,rock 3.4s 2.6s ease-in-out infinite; --from:112%}
+  .open .ways{animation:show .4s 1.5s both}
+  .going .card{pointer-events:none}
+  /* The egg jumps out, the rest falls away, and it comes at you until you're in it. */
+  .going .crowd,.going .packet,.going .words,.going .in{animation:drop .4s .1s cubic-bezier(.5,0,.9,.5) forwards}
+  .going .egg{z-index:3; transform-origin:50% 50%; animation:in .9s forwards}
+  .going .ways,.going footer{animation:none; opacity:0; transition:opacity .2s}
+  .going .through{visibility:visible; animation:show .2s .68s ease-in both}
+}
+@keyframes land{from{transform:translateY(-105vh) rotate(-13deg)}70%{transform:translateY(1.2%) rotate(1.4deg)}to{transform:none}}
+@keyframes shake{20%{transform:translateX(-1.4%) rotate(-.9deg)}45%{transform:translateX(1.5%) rotate(1deg)}70%{transform:translateX(-1%) rotate(-.6deg)}}
+@keyframes rip{0%{transform:none}30%{transform:translate(.6%,-1%) rotate(4deg)}99%{visibility:visible}to{transform:translate(64%,-150%) rotate(58deg); visibility:hidden}}
+@keyframes gone{to{visibility:hidden}}
+@keyframes up{0%{transform:translateY(var(--from)) scale(.76)}100%{transform:none}}
+@keyframes rock{0%,46%,100%{transform:none}6%{transform:rotate(5deg)}13%{transform:rotate(-7deg)}21%{transform:rotate(8deg)}29%{transform:rotate(-5deg)}35%{transform:scale(1.03,.95)}40%{transform:translateY(-11%) scale(.98,1.04)}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@keyframes drop{to{transform:translateY(100vh) rotate(4deg)}}
+@keyframes in{0%{transform:none; animation-timing-function:ease-out}13%{transform:translateY(6%) scale(1.1,.86); animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+  40%{transform:translateY(-44%) scale(1.45) rotate(-8deg); animation-timing-function:cubic-bezier(.6,0,.95,.5)}82%,100%{transform:translateY(0) scale(30) rotate(6deg)}}

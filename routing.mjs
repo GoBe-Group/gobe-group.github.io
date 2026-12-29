@@ -4,6 +4,9 @@ const SITE = "gobeapp.co.uk";
 const appPath = /^\/(apps|try|start|chats|friends|me|make|strangers|(?:c|m|round|u)\/[^/]+)\/?$/;
 // A chat's invite: the app's own page in the web app, the way into the app or the browser everywhere else.
 const invitePath = /^\/i(?:\/two)?\/?$/;
+// Which links iOS gives straight to the app. An invite's go to the website first, and from
+// there to www, so gobeapp.co.uk has its own list without them (build.py, /i/).
+const appLinks = "/.well-known/apple-app-site-association";
 const sitePath = /^\/(?:index|privacy|terms|support|plus|film)(?:\.html)?\/?$/;
 
 export default {
@@ -22,6 +25,9 @@ export default {
       return Response.redirect(url.href, 301);
     }
 
+    if (path === appLinks && url.hostname === SITE) {
+      return env.ASSETS.fetch(new Request(new URL("/.well-known/app-links-gobeapp.json", url), request));
+    }
     if ((onSite && isAppPath) || (onApp && isFile)) {
       url.hostname = APP;
       if (isFile) url.pathname = "/apps";

@@ -1,6 +1,6 @@
 # GoBe — Terms of Service
 
-**Last updated:** 28 December 2026
+**Last updated:** 29 December 2026
 
 > This is the hosted version of GoBe's Terms of Service. It is generated from and kept in sync with the in-app version.
 
@@ -14,7 +14,7 @@ You must be at least 16 years old to create a GoBe account or use the App. You m
 
 ## 3. Description of the Service
 
-GoBe is a messaging app and a user-to-user service. You can message people you have both added, one to one or in groups, and invite people into a group with a link. Someone with GoBe Plus can ask GoBe to turn a chat into a small app for what the group is sorting out, such as a vote, a rota, a sign-up list or a game, by starting a message with “@GoBe” (section 8). Ready-made apps are free for everyone. You can also make a page about yourself that other people on GoBe can visit, sign and ask questions on. You use GoBe signed in, with an Apple ID or a verified email address, except that on the web you can meet a stranger as a guest, without an account (section 5b). If you add and confirm a phone number, you can sign in with that too. GoBe Plus is an optional paid subscription for talking to the GoBes your chats raise and for having GoBe make apps for your chats. In the web app it is also needed for a few other things, which section 9 lists. Everything else is free.
+GoBe is a messaging app and a user-to-user service. You can message people you have both added, one to one or in groups, and invite people into a group with a link. Someone with GoBe Plus can ask GoBe to turn a chat into a small app for what the group is sorting out, such as a vote, a rota, a sign-up list or a game, by starting a message with “@GoBe” (section 8). You can also make a page about yourself that other people on GoBe can visit, sign and ask questions on. You use GoBe signed in, with a verified phone number, except that on the web you can meet a stranger as a guest, without an account (section 5b). An account made with an email address or an Apple ID in an earlier version can still be opened with it. GoBe Plus is an optional paid subscription for talking to the GoBes your chats raise and for having GoBe make apps for your chats. In the web app it is also needed for a few other things, which section 9 lists. Everything else is free.
 
 ## 4. Your Account
 
@@ -41,7 +41,7 @@ There is no tolerance on GoBe for objectionable content or abusive users. You ca
 
 ## 5a. Groups, Invites & Your Page
 
-Whoever starts a group runs it, and may add and remove people and rename it; if the only person running a group leaves or deletes their account, it passes to whoever has been in it longest. Anyone with an invite link to a group can join it, so share one only with people you want in it; whoever made a link can withdraw it. What you say in a group can be read by everyone in it, including people who join later.
+Whoever starts a group runs it as its admin, and can make other people admins. Admins can add and remove people, and change the group's name and picture and its GoBe's name; they can also let everyone in the group add people or change those things. If the only person running a group leaves or deletes their account, it passes to whoever has been in it longest. Anyone with an invite link to a group can join it, so share one only with people you want in it; whoever made a link can withdraw it. What you say in a group can be read by everyone in it, including people who join later.
 
 Your page is visible to other signed-in GoBe users. You are responsible for what you put on it, and for what you keep on it from others: you can take down any guestbook entry and choose which questions to answer. Do not use a page to target or expose another person. GoBe is not the organiser of anything arranged in a chat: any real-world plan or gathering is yours, and its safety, permissions and legality are yours too.
 
@@ -85,7 +85,7 @@ GoBe Plus is an optional subscription. With it you can talk to the GoBes your ch
 
 GoBe Plus is bought, billed and renewed through Apple's App Store, under Apple's terms. Your subscription renews automatically at the end of each period, at the price shown when you subscribed, unless you cancel at least 24 hours before the end of the current period. You can manage or cancel it at any time in your Apple account settings; deleting the App or your GoBe account does not cancel it. If you cancel, GoBe Plus stays on until the end of the period you have paid for. If you started a free trial, you will be charged when it ends unless you cancel before then, and GoBe reminds you before it does. Refunds are handled by Apple under its policies and your consumer rights.
 
-If you buy GoBe Plus on our website instead, it is billed through Stripe and renews automatically in the same way. You can change or cancel it at any time at gobeapp.co.uk/plus, and deleting your GoBe account cancels it.
+If you buy GoBe Plus on our website instead, it is billed through Stripe and renews automatically in the same way. You can change or cancel it at any time at gobeapp.co.uk/plus, and it stops renewing if you delete your GoBe account.
 
 We may change what GoBe Plus includes or its price. A price change applies only from your next renewal, after Apple has told you about it and, where required, asked for your agreement.
 
@@ -105,7 +105,7 @@ As a consumer, you have legal rights that these Terms do not affect. In the UK, 
 
 ## 13. Termination
 
-You may stop using the App and delete your account at any time using “Delete account” in the iPhone app's Settings, or by emailing contact@gobeapp.co.uk if you only use the web. A guest has no account to delete: leave the chat, and it is deleted as the Privacy Policy describes. We may suspend or terminate your access to the App if we reasonably believe you have violated these Terms, where necessary to comply with the law, or if we discontinue the App. Where it is reasonable to do so, we will give you notice. If we close your account for reasons that are not your fault while you have GoBe Plus, you may ask Apple for a refund of the unused period. Sections of these Terms that by their nature should survive termination, such as content licences already granted, disclaimers, and limitations of liability, will survive.
+You may stop using the App and delete your account at any time using “Delete account” in Settings, in the iPhone app or on the web. A deleted account is hidden from everyone else at once and kept for 30 days, in case you change your mind: signing in again in that time brings it back. After that it is deleted for good. A guest has no account to delete: leave the chat, and it is deleted as the Privacy Policy describes. We may suspend or terminate your access to the App if we reasonably believe you have violated these Terms, where necessary to comply with the law, or if we discontinue the App. Where it is reasonable to do so, we will give you notice. If we close your account for reasons that are not your fault while you have GoBe Plus, you may ask Apple for a refund of the unused period. Sections of these Terms that by their nature should survive termination, such as content licences already granted, disclaimers, and limitations of liability, will survive.
 
 ## 14. Changes to These Terms
 

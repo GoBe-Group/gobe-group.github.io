@@ -34,20 +34,24 @@ Note Workers serves pages without the `.html` suffix: `/privacy.html` 307s to
   reach an installed GoBe, and if the page is still open ~1.4s later (nothing
   took the scheme, so the app isn't there) it goes to the App Store product
   page. `?noauto=1` turns the automatic attempt off for looking at the page.
-- `i/index.html` and `i/two/index.html` — where an invite to a group chat
-  (`/i/?t=<token>`) and to a chat for two (`/i/two/?t=<token>`) land when iOS
-  didn't hand them to the app. They work the same; the second is there so that
-  its link preview is the friend's card. The previews are the app's own invite
-  cards (`InviteCard` in the app repo) laid out at 1200 by 630 with nobody's
-  name on them, in `assets/invite/`: `join.jpg` for a group and `say-hi.jpg` for
-  a friend. Both have the crowd and an egg, as nobody can tell from a link
-  whether its GoBe has hatched. If the cards change in the app, remake these
-  under new names (chat apps keep a picture by its address), and keep them under
-  300 KB or WhatsApp may leave the picture out.
-  Each is a secret, so the page says nothing about it. It tries the app like
-  `/u/`, and offers GoBe in the browser (`app.gobeapp.co.uk/i/?t=…`) for a
-  chat's own invite (`c_…`). On the app host the same path is the web app's
-  join page (`routing.mjs`).
+- `i/index.html` and `i/two/index.html` (`templates/invite.html`,
+  `assets/invite/`) — where an invite to a group chat (`/i/?t=<token>`) and to a
+  chat for two (`/i/two/?t=<token>`) lands, app or no app. A foil packet rips
+  open, and pressing its button sends the egg up to fill the screen, then goes
+  to the same path on `www.gobeapp.co.uk`, which opens the app. If GoBe isn't
+  there, that page offers the App Store and GoBe in the browser
+  (`app.gobeapp.co.uk/i/?t=…`). It takes a press because iOS won't let a page
+  open an app by itself. A token is a secret, so the page says nothing about it.
+  The two only differ in their words and link preview.
+- `.well-known/apple-app-site-association` lists `/i/`, and
+  `.well-known/app-links-gobeapp.json` doesn't. `routing.mjs` serves the second
+  one on `gobeapp.co.uk`, so an invite there opens this site first. iPhones that
+  already have the app keep the old list until iOS reads it again.
+- `assets/invite/{group,two}.{jpg,mp4}` — the link previews, made from
+  `templates/invite-preview.html` by `templates/invite-preview.mjs`. Messages
+  plays the film. Chat apps keep a picture by its address, so give new ones new
+  names, and keep the pictures under 300 KB or WhatsApp may leave them out.
+  `join.jpg` and `say-hi.jpg` stay for links already sent.
 - `g/index.html` — a group from before GoBe 2.0, whose chat is still in the app.
 - `gift/`, `f/` and `t/` — links GoBe 1.x handed out. The app has nowhere to
   open them now, so they aren't in the association file, and each page says

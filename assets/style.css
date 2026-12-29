@@ -239,7 +239,6 @@ main.col blockquote{margin:0 0 16px; padding:4px 0 4px 18px; border-left:3px sol
 /* ---------- Handoff pages (/u/, /g/, /i/, /f/, 404) ---------- */
 .handoff{text-align:center; padding:12px 0 18px}
 .handoff-icon{width:108px; height:108px; margin:0 auto 22px}
-.handoff-people{width:min(100%,460px); margin:0 auto 18px}
 main.col .handoff h1{font-size:clamp(46px,9vw,76px); line-height:.98; letter-spacing:-.04em; margin:0 0 20px}
 .handoff .lede{margin:0 auto 22px}
 .hero-cta{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:24px 0 18px}

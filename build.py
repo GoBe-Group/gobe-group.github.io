@@ -296,7 +296,6 @@ main.col blockquote{margin:0 0 16px; padding:4px 0 4px 18px; border-left:3px sol
 /* ---------- Handoff pages (/u/, /g/, /i/, /f/, 404) ---------- */
 .handoff{text-align:center; padding:12px 0 18px}
 .handoff-icon{width:108px; height:108px; margin:0 auto 22px}
-.handoff-people{width:min(100%,460px); margin:0 auto 18px}
 main.col .handoff h1{font-size:clamp(46px,9vw,76px); line-height:.98; letter-spacing:-.04em; margin:0 0 20px}
 .handoff .lede{margin:0 auto 22px}
 .hero-cta{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:24px 0 18px}
@@ -413,11 +412,6 @@ WAY_IN = f"""<div class="hero-cta">
 <a class="btn primary" id="open-in-app" href="{APP_STORE_URL}">Open the app</a>
 <a class="btn" href="{APP_STORE_URL}">Get the app</a>
 </div>"""
-
-# The film's cut-out people and a GoBe's egg, as on the app's invite cards.
-PEOPLE = ('<img class="handoff-people" src="/assets/invite/people.webp" width="720" height="581" '
-          'alt="A crowd of friends with a GoBe egg">')
-
 
 def with_logo(body):
     """The logo wherever the words on a page say GoBe. Not inside a tag, not
@@ -605,8 +599,8 @@ wk.mkdir(exist_ok=True)
 # instead of opening Safari. Must be served at this exact path, with no file
 # extension, over HTTPS, with no redirect. `.nojekyll` above is what stops
 # GitHub Pages hiding the dot-directory.
-(wk / "apple-app-site-association").write_text(
-    json.dumps(
+def app_links(invites):
+    return json.dumps(
         {
             "applinks": {
                 "details": [
@@ -622,17 +616,22 @@ wk.mkdir(exist_ok=True)
                             {"/": "/u/*", "comment": "profile links (path form)"},
                             {"/": "/g/", "comment": "gathering links"},
                             {"/": "/g/*", "comment": "gathering links (path form)"},
+                        ] + ([
                             {"/": "/i/", "comment": "invite links"},
                             {"/": "/i/*", "comment": "invite links (path form)"},
-                        ],
+                        ] if invites else []),
                     }
                 ]
             }
         },
         indent=2,
-    ),
-    encoding="utf-8",
-)
+    )
+
+
+(wk / "apple-app-site-association").write_text(app_links(invites=True), encoding="utf-8")
+# gobeapp.co.uk's own, which `routing.mjs` answers with there: an invite opens on the
+# website first, and its button goes to www, which has them (see /i/ below).
+(wk / "app-links-gobeapp.json").write_text(app_links(invites=False), encoding="utf-8")
 # Apple requires the association file to be served as application/json. GitHub
 # Pages sends application/octet-stream for extensionless files and gives no way
 # to change it, which is what has kept universal links from working. Hosts that
@@ -656,6 +655,9 @@ wk.mkdir(exist_ok=True)
     "\n"
     "/.well-known/apple-app-site-association\n"
     "  Content-Type: application/json\n"
+    "  Cache-Control: public, max-age=3600\n"
+    "\n"
+    "/.well-known/app-links-gobeapp.json\n"
     "  Cache-Control: public, max-age=3600\n",
     encoding="utf-8",
 )
@@ -1078,71 +1080,99 @@ who's in it to invite you.</p>""",
 )
 print("wrote g/index.html")
 
-# --- /i/ : an invitation to a chat ------------------------------------------
+# --- /i/ and /i/two/ : an invitation to a chat -------------------------------
 #
-# The same handoff as /g/, and one important difference: the thing in the URL is
-# a secret rather than an identifier. Opening this link inside the app spends it
-# and puts the holder into the chat, so this page is careful in two ways
-# /g/ does not have to be.
+# 28 Dec 2026, the user: "invite link needs to go to website and then a animation
+# happens for going into app". So this page always comes first, app or no app, and it's
+# the app's invite card come to life (`InviteCard` in the app repo): a sealed packet
+# lands and rips open, its people and an egg get out, and pressing the button goes
+# through the egg into the app.
 #
-# It renders nothing about the invitation — not the chat, not who sent it,
-# not the token — and it sets no referrer, so the secret cannot leak sideways
-# into an analytics request or a referer header on the way to the App Store.
-# (`meta name="referrer" content="no-referrer"` is already on every page here.)
+# How it gets into the app. An app link opens the app only from a press, and only from
+# another address than the page's own. So gobeapp.co.uk leaves invites out of its
+# association file, which brings everybody here, and www.gobeapp.co.uk has them in
+# (`routing.mjs`), which is where the button goes. The press still counts when the page
+# moves on within a second of it, which is how long the egg takes. Where there's no
+# app, the same page comes up on www, and says to get it. `gobe://` would work from
+# here too, but iOS asks first, and shows an error where there's no app, which is most
+# people who are sent one of these.
 #
-# The token is validated as URL-safe base64 before it is handed anywhere, so
-# nothing from the URL can steer the scheme link.
+# The thing in the URL is a secret: opening it inside the app spends it and puts the
+# holder into the chat. So the page renders nothing about the invitation, not the chat,
+# not who sent it and not the token, and sets no referrer. The token is checked as
+# URL-safe base64 before it is handed anywhere, so nothing from the URL can steer where
+# the button goes.
 #
-# A chat's invite (`c_`: an egg sent to a friend) also opens in GoBe on the web,
-# so it has a button for that. An older group's can only be opened by the app.
+# A chat's invite (`c_`) also opens in GoBe on the web, which is where the button goes
+# on anything but an iPhone or iPad. An older group's can only be opened by the app.
+#
+# /i/two/ is the same for a chat made for one friend: two people aren't a group. The
+# app reads both the same.
 INVITE_JS = f"""(function(){{
-  var STORE = {json.dumps(APP_STORE_URL)};
-  var q = new URLSearchParams(location.search);
-  // Accept both shapes: /i/?t=<token> (what we send) and /i/<token>.
-  var raw = q.get('t');
-  if (!raw) {{
-    try {{ raw = decodeURIComponent(location.pathname.replace(/^\\/i\\/?/, '')); }}
-    catch (e) {{ raw = ''; }}
-  }}
-  var token = (raw || '').trim().replace(/\\/+$/, '');
-  var ok = /^[A-Za-z0-9_-]{{16,128}}$/.test(token);
-  var appURL = ok ? '{APP_SCHEME}://i/?t=' + encodeURIComponent(token) : null;
-  var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-  function reach(event) {{
-    if (!appURL) return;
-    if (event) event.preventDefault();
-    var timer = setTimeout(function () {{
-      if (document.visibilityState !== 'hidden') location.replace(STORE);
-    }}, 1400);
-    function cancel() {{ clearTimeout(timer); }}
-    document.addEventListener('visibilitychange', function () {{
-      if (document.hidden) cancel();
-    }});
-    window.addEventListener('pagehide', cancel);
-    location.href = appURL;
-  }}
+  var root = document.documentElement;
+  var STORE = {json.dumps(APP_STORE_URL)}, SITE = 'https://www.gobeapp.co.uk', WEB = {json.dumps(WEB_APP)};
+  var token = (new URLSearchParams(location.search).get('t') || '').trim().replace(/\\/+$/, '');
+  var ok = /^[A-Za-z0-9_-]{{16,128}}$/.test(token), chat = ok && token.indexOf('c_') === 0;
+  var two = /^\\/i\\/two\\b/.test(location.pathname);
+  var tail = (two ? '/i/two/?t=' : '/i/?t=') + encodeURIComponent(token);
+  var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // The app would have opened instead of this, if it was there.
+  var missed = iOS && ok && location.hostname === 'www.gobeapp.co.uk';
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var to = !ok ? null : iOS ? (missed ? STORE : SITE + tail) : chat ? WEB + tail : null;
+  root.className = 'shut';
 
   function start() {{
-    var openBtn = document.getElementById('open-in-app');
-    if (openBtn) {{
-      if (appURL) openBtn.href = appURL;
-      openBtn.addEventListener('click', reach);
+    function at(id) {{ return document.getElementById(id); }}
+    function say(id, words) {{ at(id).textContent = words; }}
+    var go = at('in'), ask = at('ask'), logo = ask.querySelector('img');
+    if (ok && chat) {{ at('web').href = WEB + tail; at('web').hidden = !iOS; }}
+    if (!ok) {{
+      ask.textContent = "that link isn't an invite";
+      say('line', 'ask whoever sent it for a new one');
+      say('in', "what's GoBe?");
+      go.href = '/index.html';
+    }} else if (missed || !to) {{
+      logo.parentNode.firstChild.textContent = 'get ';
+      ask.replaceChildren(logo.parentNode, two ? ' to say hi' : ' to join the chat');
+      say('line', missed ? 'then press the link in your messages again' : 'this one only opens in the app, on an iPhone');
+      say('in', 'get the app');
+      at('store').hidden = true;
+      if (missed) {{ at('again').href = '{APP_SCHEME}:/' + tail.replace('/two', ''); at('again').hidden = false; }}
+      if (missed) say('web', 'Join in your browser instead');
+    }} else {{
+      go.href = to;
+      if (!iOS) say('store', 'Got an iPhone? Get the app');
     }}
-    var web = document.getElementById('open-on-web');
-    if (web && ok && token.indexOf('c_') === 0) {{
-      web.href = '{WEB_APP}/i/?t=' + encodeURIComponent(token);
-      web.hidden = false;
-    }}
-    if (iOS && appURL && !q.has('noauto')) reach();
+
+    go.addEventListener('click', function (event) {{
+      if (still || missed || !to || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      if (root.classList.contains('going')) return;
+      root.classList.add('going');
+      // Under a second, or it stops being a press and the app isn't opened.
+      setTimeout(function () {{ location.href = to; }}, 900);
+    }});
+    // Back from the app, or from wherever it went: as it was before the press.
+    function reset() {{ if (document.visibilityState === 'visible') root.classList.remove('going'); }}
+    window.addEventListener('pageshow', function (event) {{ if (event.persisted) reset(); }});
+    document.addEventListener('visibilitychange', reset);
+
+    // Sealed until every piece of it is here, or for two seconds at most.
+    var opened = false;
+    function open() {{ if (!opened) {{ opened = true; root.className = missed || !ok ? '' : 'open'; }} }}
+    var pictures = [].slice.call(document.querySelectorAll('.card img')), left = pictures.length;
+    function one() {{ if (--left === 0) open(); }}
+    pictures.forEach(function (img) {{
+      if (img.complete) return one();
+      img.addEventListener('load', one);
+      img.addEventListener('error', one);
+    }});
+    setTimeout(open, 2000);
   }}
 
-  if (document.readyState === 'loading') {{
-    document.addEventListener('DOMContentLoaded', start);
-  }} else {{
-    start();
-  }}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 }})();"""
 
 INVITE_CSP = (
@@ -1150,86 +1180,38 @@ INVITE_CSP = (
     "script-src 'sha256-{hash}'; base-uri 'none'; form-action 'none'"
 ).format(hash=base64.b64encode(hashlib.sha256(INVITE_JS.encode("utf-8")).digest()).decode())
 
-# As WAY_IN, with the browser too. The script shows that one for a chat's own
-# invite, which is the kind the web app can open.
-INVITE_WAY_IN = f"""<div class="hero-cta">
-<a class="btn primary" id="open-in-app" href="{APP_STORE_URL}">Open the app</a>
-<a class="btn" id="open-on-web" href="{WEB_APP}/" hidden>Open in your browser</a>
-<a class="btn" href="{APP_STORE_URL}">Get the app</a>
-</div>"""
-
-invite = handoff(
-    "You've been invited",
-    "come and join <mark>the group chat</mark>",
-    f"""<p class="lede">Open the invite in GoBe and you're in. If you don't have the app yet,
-get it first and then tap the link again.</p>
-{INVITE_WAY_IN}""",
-    """<h2>What is GoBe?</h2>
-<p>A messaging app where every chat raises a GoBe together. It starts as an egg and
-hatches when a second person joins in. It's free.</p>
-<h2>Who sent this?</h2>
-<p>Someone in the chat. We don't show their name or the chat's here, because links
-get forwarded and anyone could open this page.</p>""",
-    PEOPLE,
-)
-# The app's two invite cards (`InviteCard` in the app repo) as link previews, for
-# when a chat app makes its own from the link instead of showing the one the
-# invite was sent with. Both have the crowd. Anybody can see these, so they
-# don't say who either is from.
-(HERE / "i").mkdir(exist_ok=True)
-(HERE / "i" / "index.html").write_text(
-    page(
-        "You're invited",
-        invite,
-        base="/",
-        description="Join me and others looking after a GoBe. There's a place for you in the group chat.",
-        csp=INVITE_CSP,
-        head=f"<script>{INVITE_JS}</script>\n",
-        preview=(
-            "join the group chat on GoBe",
-            "join me and others looking after a GoBe",
-            "assets/invite/join.jpg",
-            "A GoBe egg and a crowd of friends by a torn foil packet that says: join me and others looking after a GoBe",
-        ),
-    ),
-    encoding="utf-8",
-)
-print("wrote i/index.html")
-
-# --- /i/two/ : the same, for a chat made for one friend ---------------------
-#
-# Only so that its preview is the friend's card: two people aren't a group. The
-# link is /i/two/?t=<token>, which the app reads exactly as it reads /i/?t=.
-invite_two = handoff(
-    "You've been invited",
-    "come and <mark>say hi</mark>",
-    f"""<p class="lede">A friend made a chat for the two of you, with a GoBe to look after.
-If you don't have the app yet, get it first and then tap the link again.</p>
-{INVITE_WAY_IN}""",
-    """<h2>Who sent this?</h2>
-<p>We don't show their name here, because links get forwarded and anyone could open
-this page.</p>""",
-    PEOPLE,
-)
-(HERE / "i" / "two").mkdir(exist_ok=True)
-(HERE / "i" / "two" / "index.html").write_text(
-    page(
-        "Invite",
-        invite_two,
-        base="/",
-        description="Help me look after a GoBe. It's a chat for the two of us.",
-        csp=INVITE_CSP,
-        head=f"<script>{INVITE_JS}</script>\n",
-        preview=(
-            "come and chat on GoBe",
-            "help me look after a GoBe",
-            "assets/invite/say-hi.jpg",
-            "A GoBe egg and a crowd of friends by a torn foil packet that says: help me look after a GoBe",
-        ),
-    ),
-    encoding="utf-8",
-)
-print("wrote i/two/index.html")
+# The previews are the card with nobody's name on it, for when a chat app makes its own
+# from the link. Anybody can see these, so they don't say who either is from. Messages
+# plays the film of one; the rest show the picture, which is how the film starts.
+LOGO = '<img src="/assets/invite/logo.webp" width="508" height="239" alt="GoBe">'
+for folder, words in {
+    "i": {
+        "TITLE": "join the group chat on GoBe",
+        "LINE": "join me and others looking after a GoBe",
+        "SAID": "Join me and others looking after a GoBe. There's a place for you in the group chat.",
+        "PICTURE": "group",
+        "SEEN": "A GoBe egg and a crowd of friends by a torn foil packet that says: join me and others looking after a GoBe",
+        "ASK": f"join me and others looking after <span>a {LOGO}</span>",
+        "UNDER": "there's a place for you in the group chat",
+        "BUTTON": "join",
+    },
+    "i/two": {
+        "TITLE": "come and chat on GoBe",
+        "LINE": "help me look after a GoBe",
+        "SAID": "Help me look after a GoBe. It's a chat for the two of us.",
+        "PICTURE": "two",
+        "SEEN": "A GoBe egg and a crowd of friends by a torn foil packet that says: help me look after a GoBe",
+        "ASK": f"help me look after <span>a {LOGO}</span>",
+        "UNDER": "it's a chat for the two of us",
+        "BUTTON": "say hi",
+    },
+}.items():
+    shell = (HERE / "templates" / "invite.html").read_text(encoding="utf-8")
+    for name, value in {**words, "ORIGIN": ORIGIN, "STORE": APP_STORE_URL, "WEB": WEB_APP, "CSP": INVITE_CSP, "SCRIPT": INVITE_JS}.items():
+        shell = shell.replace(f"__{name}__", value)
+    (HERE / folder).mkdir(parents=True, exist_ok=True)
+    (HERE / folder / "index.html").write_text(shell, encoding="utf-8")
+    print(f"wrote {folder}/index.html")
 
 # --- /gift/, /f/ and /t/ : links from before GoBe 2.0 ------------------------
 #
