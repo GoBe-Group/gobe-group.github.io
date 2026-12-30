@@ -1,6 +1,6 @@
 # GoBe — Terms of Service
 
-**Last updated:** 29 December 2026
+**Last updated:** 30 December 2026
 
 > This is the hosted version of GoBe's Terms of Service. It is generated from and kept in sync with the in-app version.
 
@@ -24,7 +24,7 @@ You are responsible for maintaining the confidentiality of your account and for 
 
 When using GoBe, you agree not to:
 
-- Send, post or put in a message, group, page, guestbook, question, group app, username, display name or photo anything that is illegal, harassing, threatening, hateful, sexually explicit, or otherwise violates the rights of others;
+- Send, post or put in a message, group, page, guestbook, question, group app, username, display name, photo or video anything that is illegal, harassing, threatening, hateful, sexually explicit, or otherwise violates the rights of others;
 - Send messages or invites that are unwanted, repeated or automated (spam), or add people to groups to harass them;
 - Impersonate any person or entity, or misrepresent your affiliation with one;
 - Share another person's private information, including where they live or are, without their consent;
@@ -65,9 +65,9 @@ If we remove content, restrict features, or suspend or close an account, we will
 
 ## 7. Your Content & Licence to GoBe
 
-You retain ownership of the messages, photos, pages, guestbook entries, questions, requests and other content you create in GoBe (“Your Content”). By submitting Your Content, you grant Hamed Bakayoko a non-exclusive, worldwide, royalty-free licence to host, store, reproduce, adapt and display Your Content as necessary to operate and provide the App's features: for example, delivering a message to the people in a chat, showing your page to the people who visit it, or turning a “@GoBe” request into an app. This licence ends when you delete the content or your account, except for content that others in a chat already hold (such as an app you asked for, which stays with its group) or that we must retain to comply with the law.
+You retain ownership of the messages, photos, videos, pages, guestbook entries, questions, requests and other content you create in GoBe (“Your Content”). By submitting Your Content, you grant Hamed Bakayoko a non-exclusive, worldwide, royalty-free licence to host, store, reproduce, adapt and display Your Content as necessary to operate and provide the App's features: for example, delivering a message to the people in a chat, showing your page to the people who visit it, or turning a “@GoBe” request into an app. This licence ends when you delete the content or your account, except for content that others in a chat already hold (such as an app you asked for, which stays with its group) or that we must retain to comply with the law.
 
-You are solely responsible for Your Content and for ensuring you have the rights to share it. As described in our Privacy Policy, photos you upload are stored privately and can only be opened by the people they were shared with.
+You are solely responsible for Your Content and for ensuring you have the rights to share it. As described in our Privacy Policy, photos and videos you upload are stored privately and can only be opened by the people they were shared with.
 
 ## 8. Group Apps & GoBe's AI
 
