@@ -1181,28 +1181,28 @@ INVITE_CSP = (
 ).format(hash=base64.b64encode(hashlib.sha256(INVITE_JS.encode("utf-8")).digest()).decode())
 
 # The previews are the card with nobody's name on it, for when a chat app makes its own
-# from the link. Anybody can see these, so they don't say who either is from. Messages
-# plays the film of one; the rest show the picture, which is how the film starts.
+# from the link. Anybody can see these, so they don't say who either is from. They're one
+# still picture each (31 Dec 2026, the user: "remove gif for invite just have image").
 LOGO = '<img src="/assets/invite/logo.webp" width="508" height="239" alt="GoBe">'
 for folder, words in {
     "i": {
-        "TITLE": "join the group chat on GoBe",
-        "LINE": "join me and others looking after a GoBe",
-        "SAID": "Join me and others looking after a GoBe. There's a place for you in the group chat.",
-        "PICTURE": "group",
-        "SEEN": "A GoBe egg and a crowd of friends by a torn foil packet that says: join me and others looking after a GoBe",
-        "ASK": f"join me and others looking after <span>a {LOGO}</span>",
+        "TITLE": "an exclusive pass to enter GoBe",
+        "LINE": "a friend has given this group chat a pass",
+        "SAID": "A friend has given this group chat an exclusive pass to enter GoBe.",
+        "PICTURE": "group-pass",
+        "SEEN": "A GoBe egg and a crowd of friends by a torn foil packet that says: an exclusive pass to enter GoBe",
+        "ASK": f"an exclusive pass to <span>enter {LOGO}</span>",
         "UNDER": "there's a place for you in the group chat",
         "BUTTON": "join",
     },
     "i/two": {
-        "TITLE": "come and chat on GoBe",
-        "LINE": "help me look after a GoBe",
-        "SAID": "Help me look after a GoBe. It's a chat for the two of us.",
-        "PICTURE": "two",
-        "SEEN": "A GoBe egg and a crowd of friends by a torn foil packet that says: help me look after a GoBe",
-        "ASK": f"help me look after <span>a {LOGO}</span>",
-        "UNDER": "it's a chat for the two of us",
+        "TITLE": "an exclusive pass to enter GoBe",
+        "LINE": "a friend has given you a pass",
+        "SAID": "A friend has given you an exclusive pass to enter GoBe. It starts a chat for the two of you.",
+        "PICTURE": "two-pass",
+        "SEEN": "A GoBe egg and a crowd of friends by a torn foil packet that says: an exclusive pass to enter GoBe",
+        "ASK": f"an exclusive pass to <span>enter {LOGO}</span>",
+        "UNDER": "it starts a chat for the two of you",
         "BUTTON": "say hi",
     },
 }.items():

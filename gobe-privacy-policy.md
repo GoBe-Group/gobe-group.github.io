@@ -1,6 +1,6 @@
 # GoBe — Privacy Policy
 
-**Last updated:** 30 December 2026
+**Last updated:** 31 December 2026
 
 > This is the hosted version of GoBe's Privacy Policy. It is generated from and kept in sync with the in-app version.
 
@@ -102,7 +102,7 @@ GoBe can help you find people you already know who are also on GoBe.
 
 - Being findable. Once your phone number has been confirmed by a code (section 3), people who already have that number in their contacts can find you on GoBe. A number that has not been confirmed is not used for this. This is on by default, and you can switch it off at any time in the App's Settings. For this, our servers keep an irreversible scrambled version of your number (a salted cryptographic hash), and that is what the matching uses: it never shows your number to anyone. Switching it off deletes that value.
 - Finding others. If you ask GoBe to check your contacts, the App asks for access to your address book and reads it on your device only. Your contacts are never uploaded. The App downloads a deliberately incomplete list of scrambled values, compares it against your contacts on the device, and sends back only the small number of entries that already appear to match, in scrambled form, so that we can tell you who they are. Contacts that do not match are never disclosed to us in any form.
-- Choosing who to invite. If you pick somebody from your contacts to message, or to raise a GoBe with you, the App shows you your contacts' names, pictures and numbers on your device only, and opens a text to that person in Messages. You see it before it goes, and it is you who sends it. It carries a link to a chat made for the two of you, and anything you write in that chat waits there until they join. We are never told who you looked at or who you asked. Your phone remembers the first names of the people you asked, to show you who they are. We are told only how many invites were sent and by what kind of app.
+- Choosing who to invite. If you pick somebody from your contacts to message, or to raise a GoBe with you, the App shows you your contacts' names, pictures and numbers on your device only, and opens a text to that person in Messages. You see it before it goes, and it is you who sends it. It says that you have invited them, by your name and their first name, with a picture made on your device that has the same names and your profile photo on it, and it carries a link to a chat made for the two of you, and anything you write in that chat waits there until they join. We are never told who you looked at or who you asked. Your phone remembers the first names of the people you asked, to show you who they are. When you make an account, the App asks you to invite five people and a group chat before the rest of it opens. Whether you have done that is kept on your device, and stays there if you delete the App. We are told only how many invites were sent and by what kind of app.
 
 We use this only to show you people you may know and to let you invite the ones you pick. We do not build a picture of people who are not GoBe users, we do not keep your address book, and we do not share any of it. Because being findable is on by default, we rely on our legitimate interest in helping people who already know each other find one another on GoBe; you can object at any time by switching it off.
 
@@ -110,7 +110,7 @@ We use this only to show you people you may know and to let you invite the ones 
 
 Adding people. When you add someone, we store the request; when they add you back, we store the connection between your two accounts so you can message each other. Either of you can remove it.
 
-Invites. When you share an invite to a chat, the link carries a secret code. We store which chat it is for and who made it, and when someone joins with it, that they did. Whoever made it can withdraw it.
+Invites. When you share an invite to a chat, the link carries a secret code. The words and the picture that go with it are made on your device, and have your name and profile photo on them. We store which chat it is for and who made it, and when someone joins with it, that they did. Whoever made it can withdraw it.
 
 Reports and blocks. If you report a message, a page, a guestbook entry, a question or a person, we keep a record of the report: your account, a copy of what you reported and who wrote it, the reason you chose, and when. We keep the copy so the report can still be reviewed if the content is deleted afterwards. We use it to review the report and to meet our duties under the Online Safety Act 2023. Reports are visible only to us. If you block someone, we store your block list so that they cannot message you, see your page or find you. Your block list is private, and the people you block are not told. You can unblock people in Settings.
 
