@@ -117,8 +117,8 @@ built from the web app's own code (`webapp/src/site/` in the app repo) by its `t
 which stops if the words here and in the app differ, so change both. `index.html` and its
 pictures come from there too: change them in the app repo, or the next run puts the old ones
 back. Zorp, which people can play with on the page, is the web app's own code.
-The App Store's version can't raise one yet, and the page says so under the eggs. When it can,
-change that line, and the ones in `support.html`. `site/raise-a-gobe` has the page this
+The App Store's version raises them too since 2.1 (29 Dec 2026), and the line under the eggs and
+`support.html` say so. `site/raise-a-gobe` has the page this
 one's lower half came from, and its film.
 
 On 24 Dec 2026 the owner asked for the logo wherever a page mentions GoBe, and for
